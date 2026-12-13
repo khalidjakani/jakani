@@ -1,4 +1,7 @@
+import type { ComponentChildren } from 'preact';
+import { useLocation } from 'preact-iso';
 import { ErrorBoundary, LocationProvider, Route, Router, lazy } from 'preact-iso';
+import { BASE } from './lib/base';
 import { Shell } from './layout/Shell';
 import { NotFound } from './layout/NotFound';
 
@@ -23,43 +26,57 @@ const Library = lazy(() => import('./features/library/LibraryPage'));
 const Learn = lazy(() => import('./features/learn/LearnPage'));
 const Seerah = lazy(() => import('./features/seerah/SeerahPage'));
 
+/**
+ * The app's own location provider: preact-iso's LocationProvider, with every
+ * route() call prefixed by the app's base path. The screens keep using
+ * root-relative routes ('/mushaf'), and links rendered as `href="/x"` are
+ * followed by the browser under the base path too (see lib/base.ts).
+ */
+function AppLocation({ children }: { children: ComponentChildren }) {
+  const loc = useLocation();
+  const route = (to: string, replace?: boolean) => loc.route(BASE === '/' ? to : BASE.replace(/\/$/, '') + to, replace);
+  return <LocationProvider.ctx.Provider value={{ ...loc, route }}>{children}</LocationProvider.ctx.Provider>;
+}
+
 export function App() {
   return (
     <LocationProvider>
-      <ErrorBoundary>
-        <Shell>
-          <Router>
-            <Route path="/" component={Home} />
-            <Route path="/mushaf" component={Mushaf} />
-            <Route path="/mushaf/:page" component={Mushaf} />
-            <Route path="/listen" component={Listen} />
-            <Route path="/listen/mine" component={ListenMine} />
-            <Route path="/tafsir" component={Tafsir} />
-            <Route path="/tafsir/tasmee" component={Tasmee} />
-            <Route path="/tafsir/:surah" component={Tafsir} />
-            <Route path="/azkar" component={Azkar} />
-            <Route path="/azkar/:cat" component={Azkar} />
-            <Route path="/azkar/:cat/:id" component={Azkar} />
-            <Route path="/prayer" component={Prayer} />
-            <Route path="/qibla" component={Qibla} />
-            <Route path="/tasbeeh" component={Tasbeeh} />
-            <Route path="/asma" component={Asma} />
-            <Route path="/radio" component={Radio} />
-            <Route path="/hadith" component={Hadith} />
-            <Route path="/hadith/:book" component={Hadith} />
-            <Route path="/werd" component={Werd} />
-            <Route path="/search" component={Search} />
-            <Route path="/library" component={Library} />
-            <Route path="/learn" component={Learn} />
-            <Route path="/learn/:course" component={Learn} />
-            <Route path="/seerah" component={Seerah} />
-            <Route path="/seerah/:book" component={Seerah} />
-            <Route path="/seerah/:book/:n" component={Seerah} />
-            <Route path="/settings" component={Settings} />
-            <Route default component={NotFound} />
-          </Router>
-        </Shell>
-      </ErrorBoundary>
+      <AppLocation>
+        <ErrorBoundary>
+          <Shell>
+            <Router>
+              <Route path="/" component={Home} />
+              <Route path="/mushaf" component={Mushaf} />
+              <Route path="/mushaf/:page" component={Mushaf} />
+              <Route path="/listen" component={Listen} />
+              <Route path="/listen/mine" component={ListenMine} />
+              <Route path="/tafsir" component={Tafsir} />
+              <Route path="/tafsir/tasmee" component={Tasmee} />
+              <Route path="/tafsir/:surah" component={Tafsir} />
+              <Route path="/azkar" component={Azkar} />
+              <Route path="/azkar/:cat" component={Azkar} />
+              <Route path="/azkar/:cat/:id" component={Azkar} />
+              <Route path="/prayer" component={Prayer} />
+              <Route path="/qibla" component={Qibla} />
+              <Route path="/tasbeeh" component={Tasbeeh} />
+              <Route path="/asma" component={Asma} />
+              <Route path="/radio" component={Radio} />
+              <Route path="/hadith" component={Hadith} />
+              <Route path="/hadith/:book" component={Hadith} />
+              <Route path="/werd" component={Werd} />
+              <Route path="/search" component={Search} />
+              <Route path="/library" component={Library} />
+              <Route path="/learn" component={Learn} />
+              <Route path="/learn/:course" component={Learn} />
+              <Route path="/seerah" component={Seerah} />
+              <Route path="/seerah/:book" component={Seerah} />
+              <Route path="/seerah/:book/:n" component={Seerah} />
+              <Route path="/settings" component={Settings} />
+              <Route default component={NotFound} />
+            </Router>
+          </Shell>
+        </ErrorBoundary>
+      </AppLocation>
     </LocationProvider>
   );
 }

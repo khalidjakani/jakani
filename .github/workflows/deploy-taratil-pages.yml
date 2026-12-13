@@ -1,0 +1,64 @@
+name: Deploy Taratil to GitHub Pages
+
+# Publishes the app under docs/taratil/ of the site's branch (GitHub Pages serves
+# gh-pages from /docs), so it lives beside the existing Noor app at
+# https://khalidjakani.github.io/jakani/taratil/ .
+#
+# The build uses `npm run build:pages` (base = /jakani/taratil/); routing, the
+# service worker, the manifest and every data path follow that base — see
+# vite.config.ts and src/lib/base.ts.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/b3a37b02-jakani, main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'vite.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/deploy-taratil-pages.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: taratil-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the app
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build for GitHub Pages
+        run: npm run build:pages
+
+      # GitHub Pages has no SPA rewrites: a deep link such as
+      # /jakani/taratil/mushaf/50 gets 404.html, which is the app again, so the
+      # router starts on the right screen.
+      - name: Make 404.html the app shell
+        run: cp dist/index.html dist/404.html
+
+      - name: Publish docs/taratil on the site's branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: ${{ github.event.repository.default_branch }}
+          publish_dir: ./dist
+          destination_dir: docs/taratil
+          keep_files: true
+          commit_message: 'نشر تراتيل — Khalid Jakani — على GitHub Pages'

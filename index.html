@@ -225,13 +225,15 @@
           d.dataset.shape = p.shape || 'rounded';
           if (p.fontScale) d.style.setProperty('--font-scale', p.fontScale);
           // Opening the mushaf directly: fetch its page layout right away (it is tiny).
-          var m = /^\/mushaf(?:\/(\d+))?/.exec(location.pathname);
+          // BASE: '/' on Vercel, '/jakani/taratil/' on GitHub Pages (see vite.config.ts).
+          var BASE = location.pathname.replace(/\/mushaf(\/.*)?$/, '/').replace(/^\/(index\.html)?$/, '/');
+          var m = /\/mushaf(?:\/(\d+))?$/.exec(location.pathname);
           if (m) {
             var last = JSON.parse(localStorage.getItem('taratil:lastRead') || '{}');
             var pg = Math.min(604, Math.max(1, +(m[1] || last.page || 1)));
             var l = document.createElement('link');
             l.rel = 'preload';
-            l.href = '/data/mushaf/' + pg + '.json';
+            l.href = BASE + 'data/mushaf/' + pg + '.json';
             l.as = 'fetch';
             l.crossOrigin = 'anonymous';
             document.head.appendChild(l);

@@ -52,7 +52,9 @@ export function Shell({ children }: { children: ComponentChildren }) {
   }, [title]);
   useEffect(() => {
     // Each address is its own page for search engines.
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://taratil-jakani.vercel.app${path}`);
+    // Canonical to wherever this copy is served (Vercel, or the GitHub Pages mirror),
+    // so the two copies never claim each other's addresses.
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${location.origin}${path}`);
   }, [path]);
 
   const primary = NAV.filter((n) => n.primary);

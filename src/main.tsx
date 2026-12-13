@@ -11,6 +11,7 @@ import './styles/art.css';
 
 import { render } from 'preact';
 import { App } from './app';
+import { href } from './lib/base';
 import { startPrayerNight } from './features/prayer/night';
 import { initAchievements } from './features/werd/achievements';
 import { updateReady } from './layout/UpdateBanner';
@@ -44,7 +45,7 @@ if ('serviceWorker' in navigator) {
   // The service worker asks us to open a screen (e.g. a tapped prayer reminder).
   navigator.serviceWorker.addEventListener('message', (e: MessageEvent) => {
     if (e.data?.type === 'NAVIGATE' && typeof e.data.url === 'string' && e.data.url.startsWith('/')) {
-      history.pushState(null, '', e.data.url);
+      history.pushState(null, '', href(e.data.url));
       window.dispatchEvent(new PopStateEvent('popstate'));
     }
   });
@@ -52,7 +53,7 @@ if ('serviceWorker' in navigator) {
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   void import('workbox-window').then(({ Workbox }) => {
-    const wb = new Workbox('/sw.js');
+    const wb = new Workbox(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL });
     wb.addEventListener('waiting', () => {
       updateReady.value = () => {
         wb.addEventListener('controlling', () => location.reload());

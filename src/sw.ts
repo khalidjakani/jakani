@@ -106,29 +106,40 @@ clientsClaim();
 cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);
 
+/**
+ * The worker may be served under a sub-path (GitHub Pages puts the app at
+ * /<repo>/taratil/), so every route below is relative to where sw.js lives.
+ * On an origin root BASE is '/', which keeps the Vercel deployment identical.
+ */
+const BASE = new URL(self.registration.scope).pathname;
+
 // SPA navigation → app shell (works offline).
-registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/data\//, /^\/sw\.js/, /^\/api\//] }));
+registerRoute(
+  new NavigationRoute(createHandlerBoundToURL(`${BASE}index.html`), {
+    denylist: [/\/data\//, /\/sw\.js$/, /\/api\//],
+  }),
+);
 
 const ok = new CacheableResponsePlugin({ statuses: [0, 200] });
 
 // Warsh and Qalun pages (604 each) and their font: their own cache, so reading them
 // doesn't push the Hafs pages out of the data cache.
 registerRoute(
-  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/data/riwayat/'),
+  ({ url }) => url.origin === self.location.origin && url.pathname.includes('/data/riwayat/'),
   new StaleWhileRevalidate({
     cacheName: 'taratil-riwayat-v1',
     plugins: [new CacheableResponsePlugin({ statuses: [200] }), new ExpirationPlugin({ maxEntries: 1300, purgeOnQuotaError: true })],
   }),
 );
 registerRoute(
-  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/fonts/riwayat/'),
+  ({ url }) => url.origin === self.location.origin && url.pathname.includes('/fonts/riwayat/'),
   new CacheFirst({ cacheName: 'taratil-riwayat-fonts-v1', plugins: [new CacheableResponsePlugin({ statuses: [200] })] }),
 );
 
 // Static Quran data shipped with the app: instant from cache, refreshed in the
 // background so corrections reach installed apps.
 registerRoute(
-  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/data/'),
+  ({ url }) => url.origin === self.location.origin && url.pathname.includes('/data/'),
   new StaleWhileRevalidate({
     cacheName: 'taratil-quran-data-v2',
     plugins: [new CacheableResponsePlugin({ statuses: [200] }), new ExpirationPlugin({ maxEntries: 1000 })],
@@ -137,7 +148,7 @@ registerRoute(
 
 // Reciter portraits and banner photos: kept once seen, so they work offline.
 registerRoute(
-  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/img/'),
+  ({ url }) => url.origin === self.location.origin && url.pathname.includes('/img/'),
   new CacheFirst({
     cacheName: 'taratil-images-v1',
     plugins: [new CacheableResponsePlugin({ statuses: [200] }), new ExpirationPlugin({ maxEntries: 120, purgeOnQuotaError: true })],

@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -18,10 +18,55 @@ const notFoundPage = () => ({
   },
 });
 
+/**
+ * Two deployments, one code base:
+ *   npm run build        → Vercel (site at /, as before)
+ *   npm run build:pages  → GitHub Pages, under /jakani/taratil/ (base below)
+ * The Pages copy needs no rewrites: it is a 404.html SPA and every asset and
+ * data path is relative to BASE_URL.
+ */
+const PAGES = process.env.PAGES_BUILD === '1';
+const BASE = PAGES ? '/jakani/taratil/' : '/';
+
+/** root-relative URLs in index.html (favicon, splash screens, manifest, preloads) */
+const baseUrls = () => ({
+  name: 'taratil-base-urls',
+  apply: 'build' as const,
+  transformIndexHtml(html: string) {
+    // Vite already prefixes what it recognizes; only stray root paths need it.
+    return PAGES ? html.replace(/(href|content|src)="\/(?!\/)(?!jakani\/taratil\/)/g, `$1="${BASE}`) : html;
+  },
+});
+
+/** public/manifest.webmanifest is hand-written: same treatment. */
+const baseManifest = () => ({
+  name: 'taratil-base-manifest',
+  apply: 'build' as const,
+  writeBundle(options: { dir?: string }) {
+    if (!PAGES) return;
+    const dir = options.dir ?? 'dist';
+    const file = join(dir, 'manifest.webmanifest');
+    const m = JSON.parse(readFileSync(file, 'utf8'));
+    const fix = (u: string) => (u.startsWith('/') && !u.startsWith('//') ? BASE + u.slice(1) : u);
+    m.start_url = fix(m.start_url);
+    m.scope = BASE;
+    m.id = BASE;
+    for (const icon of m.icons ?? []) icon.src = fix(icon.src);
+    for (const sc of m.shortcuts ?? []) {
+      sc.url = fix(sc.url);
+      for (const icon of sc.icons ?? []) icon.src = fix(icon.src);
+    }
+    writeFileSync(file, JSON.stringify(m, null, 2) + '\n');
+  },
+});
+
 export default defineConfig({
+  base: BASE,
   plugins: [
     preact(),
     notFoundPage(),
+    baseUrls(),
+    baseManifest(),
     VitePWA({
       strategies: 'injectManifest',
       srcDir: 'src',

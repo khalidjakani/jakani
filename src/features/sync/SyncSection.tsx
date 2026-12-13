@@ -2,6 +2,7 @@
  * «المزامنة» in Settings: link this device with the user's other devices by a
  * short code, see when it last synced, and keep the recovery code.
  */
+import { href } from '../../lib/base';
 import { useSignal } from '@preact/signals';
 import { useEffect, useMemo } from 'preact/hooks';
 import { plural } from '../../lib/arabic';
@@ -29,7 +30,7 @@ import {
 import './sync.css';
 
 /** Opens Settings › المزامنة on the other device with the code filled in. */
-const pairLink = (code: string) => `${location.origin}/settings?pair=${code}#set-sync`;
+const pairLink = (code: string) => `${location.origin}${href('/settings')}?pair=${code}#set-sync`;
 
 const message = (err: unknown) => (err instanceof SyncError ? err.message : 'حدث خطأ غير متوقع. حاول مرة أخرى.');
 

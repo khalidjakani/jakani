@@ -13,6 +13,7 @@
   "scripts": {
     "dev": "vite --port 5180 --host",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "PAGES_BUILD=1 vite build",
     "preview": "vite preview --port 5181 --host",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
