@@ -98,10 +98,19 @@ jobs:
           ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee gradle.log | tail -40 || true
           if [ -f gradle.log ] && ! grep -q "BUILD SUCCESSFUL" gradle.log; then
             # اسحب أول رسالة خطأ حقيقية واعرضها كإشعار (السجلات قد تكون محجوبة)
-            MSG=$(grep -A6 -m1 -iE "What went wrong" gradle.log | tr '\n' ' ' | tr -s ' ' | cut -c1-450)
-            if [ -z "$MSG" ]; then MSG=$(grep -m1 -iE "error:|Caused by|FAILURE" gradle.log | cut -c1-450); fi
-            echo "::error title=Gradle:${MSG}"
-            tail -30 gradle.log
+            {
+              echo "## ❌ فشل بناء Gradle"
+              echo ''
+              echo '```'
+              grep -A12 -m1 -iE "What went wrong" gradle.log | head -16
+              echo '```'
+              echo ''
+              echo '### أول أسطر الخطأ'
+              echo '```'
+              grep -iE "error:|Caused by|FAILURE|not found" gradle.log | head -12
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            tail -25 gradle.log
             exit 1
           fi
           echo "BUILD SUCCESSFUL ✓"
