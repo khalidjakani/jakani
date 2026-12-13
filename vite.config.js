@@ -12,6 +12,9 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // معرّف فريد: يضمن أن أي نسخة منشورة جديدة تحلّ محل القديمة في متصفحات الزوار
+      injectRegister: 'auto',
+      selfDestroying: false,
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
         name: 'نُور | رفيقك في كل يوم',
@@ -19,8 +22,8 @@ export default defineConfig({
         description: 'مساحتك الهادئة لتكون أقرب إلى الله: مواقيت الصلاة، القرآن الكريم، الأذكار، القبلة والمسبحة.',
         lang: 'ar',
         dir: 'rtl',
-        theme_color: '#1f493d',
-        background_color: '#f7f8f4',
+        theme_color: '#14507d',
+        background_color: '#f2f6fa',
         display: 'standalone',
         orientation: 'portrait',
         start_url: base,

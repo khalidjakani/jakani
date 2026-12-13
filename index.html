@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#1f493d" />
+    <meta name="theme-color" content="#12456b" />
     <meta name="description" content="نُور — رفيقك اليومي: مواقيت الصلاة، القرآن الكريم مع الترجمة والتلاوة، الأذكار، اتجاه القبلة، المسبحة والتقويم الهجري." />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -22,11 +22,12 @@
           var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
           document.documentElement.dataset.theme = dark ? 'dark' : 'light';
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', dark ? '#101a16' : '#1f493d');
+          if (meta) meta.setAttribute('content', dark ? '#0b1622' : '#12456b');
         } catch (e) {}
       })();
     </script>
     <title>نُور | رفيقك في كل يوم</title>
+    <style>html{background:#f2f6fa}html[data-theme="dark"]{background:#08131f}</style>
   </head>
   <body>
     <div id="root"></div>
