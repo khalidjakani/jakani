@@ -99,7 +99,7 @@ jobs:
           path: out/noor.apk
           retention-days: 90
 
-      - name: Publish release (asset: noor.apk)
+      - name: Publish release with noor.apk
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
