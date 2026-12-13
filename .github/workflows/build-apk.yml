@@ -90,11 +90,18 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Write local.properties (SDK path)
+        working-directory: android
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+
       - name: Build signed release APK
         working-directory: android
         run: |
           set -o pipefail
-          gradle wrapper --gradle-version 8.7 --distribution-type bin 2>&1 | tail -5
+          java -version 2>&1 | head -2
+          cat local.properties
+          chmod +x ./gradlew
+          ./gradlew --version 2>&1 | tail -12
           ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee gradle.log | tail -40 || true
           if [ -f gradle.log ] && ! grep -q "BUILD SUCCESSFUL" gradle.log; then
             # اسحب أول رسالة خطأ حقيقية واعرضها كإشعار (السجلات قد تكون محجوبة)
