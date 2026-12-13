@@ -116,6 +116,16 @@ jobs:
           fi
           echo "BUILD SUCCESSFUL ✓"
 
+      - name: Upload gradle log for diagnosis
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f android/gradle.log ]; then
+            tail -c 3000 android/gradle.log > /tmp/tail.txt
+            gh gist create /tmp/tail.txt --public --desc "noor-apk-gradle-log" 2>&1 | tee /tmp/gist_url.txt || true
+            echo "GIST: $(cat /tmp/gist_url.txt)"
+          fi
       - name: Collect APK
         run: |
           set -e
