@@ -225,7 +225,7 @@
           d.dataset.shape = p.shape || 'rounded';
           if (p.fontScale) d.style.setProperty('--font-scale', p.fontScale);
           // Opening the mushaf directly: fetch its page layout right away (it is tiny).
-          // BASE: '/' on Vercel, '/jakani/taratil/' on GitHub Pages (see vite.config.ts).
+          // BASE: '/' on Vercel, the project site's path on GitHub Pages (see vite.config.ts).
           var BASE = location.pathname.replace(/\/mushaf(\/.*)?$/, '/').replace(/^\/(index\.html)?$/, '/');
           var m = /\/mushaf(?:\/(\d+))?$/.exec(location.pathname);
           if (m) {
