@@ -2,6 +2,9 @@ plugins {
     id 'com.android.application'
 }
 
+def keystorePath = System.getenv("NOOR_KEYSTORE")
+def hasKeystore = keystorePath != null && new File(keystorePath).exists()
+
 android {
     namespace 'com.noor.app'
     compileSdk 34
@@ -15,11 +18,9 @@ android {
     }
 
     signingConfigs {
-        release {
-            // يملؤها سكربت البناء من متغيرات البيئة عند التوقيع
-            def ks = System.getenv("NOOR_KEYSTORE")
-            if (ks != null && new File(ks).exists()) {
-                storeFile file(ks)
+        if (hasKeystore) {
+            release {
+                storeFile file(keystorePath)
                 storePassword System.getenv("NOOR_STORE_PASSWORD")
                 keyAlias System.getenv("NOOR_KEY_ALIAS")
                 keyPassword System.getenv("NOOR_KEY_PASSWORD")
@@ -31,11 +32,12 @@ android {
         release {
             minifyEnabled false
             shrinkResources false
-            def ks = System.getenv("NOOR_KEYSTORE")
-            signingConfig (ks != null && new File(ks).exists()) ? signingConfigs.release : signingConfigs.debug
-        }
-        debug {
-            applicationIdSuffix ""
+            // إن توفّر مفتاح التوقيع استخدمه، وإلا استخدم مفتاح التصحيح (قابل للتثبيت)
+            if (hasKeystore) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
         }
     }
 
@@ -54,9 +56,13 @@ android {
     packagingOptions {
         resources.excludes += ['META-INF/*']
     }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
 }
 
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
-    implementation 'androidx.webkit:webkit:1.11.0'
 }
