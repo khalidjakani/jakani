@@ -97,12 +97,13 @@ jobs:
       - name: Build signed release APK
         working-directory: android
         run: |
-          set -o pipefail
-          java -version 2>&1 | head -2
-          cat local.properties
+          java -version 2>&1 | head -2 || true
+          echo "SDK: $ANDROID_HOME"; cat local.properties || true
           chmod +x ./gradlew
-          ./gradlew --version 2>&1 | tail -12
-          ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee gradle.log | tail -40 || true
+          ./gradlew --version > gv.log 2>&1 || true
+          tail -12 gv.log
+          ./gradlew assembleRelease --no-daemon --stacktrace > gradle.log 2>&1 || true
+          echo "exit-status recorded; log lines: $(wc -l < gradle.log)" 
           if [ -f gradle.log ] && ! grep -q "BUILD SUCCESSFUL" gradle.log; then
             # اسحب أول رسالة خطأ حقيقية واعرضها كإشعار (السجلات قد تكون محجوبة)
             # اسحب رسالة الخطأ الأولى واحذف الرموز التي تُفشل صيغة الإشعار
