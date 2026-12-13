@@ -105,19 +105,12 @@ jobs:
           ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee gradle.log | tail -40 || true
           if [ -f gradle.log ] && ! grep -q "BUILD SUCCESSFUL" gradle.log; then
             # اسحب أول رسالة خطأ حقيقية واعرضها كإشعار (السجلات قد تكون محجوبة)
-            {
-              echo "## ❌ فشل بناء Gradle"
-              echo ''
-              echo '```'
-              grep -A12 -m1 -iE "What went wrong" gradle.log | head -16
-              echo '```'
-              echo ''
-              echo '### أول أسطر الخطأ'
-              echo '```'
-              grep -iE "error:|Caused by|FAILURE|not found" gradle.log | head -12
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-            tail -25 gradle.log
+            # اسحب رسالة الخطأ الأولى واحذف الرموز التي تُفشل صيغة الإشعار
+            RAW=$(grep -A8 -m1 -iE "What went wrong" gradle.log | tr '\n' ' ')
+            [ -z "$RAW" ] && RAW=$(grep -m1 -iE "error:|Caused by|FAILURE:" gradle.log)
+            CLEAN=$(printf '%s' "$RAW" | tr -d ':\n\r' | tr -s ' ' | cut -c1-160)
+            echo "::error title=GRADLE_FAIL ${CLEAN}"
+            tail -20 gradle.log
             exit 1
           fi
           echo "BUILD SUCCESSFUL ✓"
