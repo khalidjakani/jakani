@@ -14,6 +14,18 @@
     <meta property="og:description" content="مواقيت الصلاة، القرآن الكريم، الأذكار، القبلة والمسبحة في تطبيق واحد هادئ." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/pwa-512.png" />
+    <script>
+      // تطبيق الوضع الليلي قبل أول رسم للصفحة لمنع الوميض الأبيض
+      (function () {
+        try {
+          var pref = localStorage.getItem('noor-theme') || 'system';
+          var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#101a16' : '#1f493d');
+        } catch (e) {}
+      })();
+    </script>
     <title>نُور | رفيقك في كل يوم</title>
   </head>
   <body>
