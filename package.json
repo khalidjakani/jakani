@@ -4,7 +4,7 @@
   "version": "5.0.0",
   "description": "تراتيل — تطبيق إسلامي شامل: المصحف، الاستماع بتظليل الآيات، التفسير، الأذكار، المواقيت والقبلة",
   "author": "Khalid Jakani <https://github.com/khalidjakani>",
-  "homepage": "https://taratil-jakani.vercel.app",
+  "homepage": "https://khalidjakani.github.io/jakani/",
   "repository": {
     "type": "git",
     "url": "https://github.com/khalidjakani/taratil.git"

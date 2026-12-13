@@ -16,9 +16,9 @@
   "vars": {
     // Public half of the VAPID pair; the private half is the VAPID_PRIVATE secret.
     "VAPID_PUBLIC": "BBDZyAbx-otZ26bTrZWv-M2vfL7U479CXlhmH_r49KeIm5znLdAjjP5YszeAx65GbkYpXo6XtoDNc8_xge9rKZU",
-    "VAPID_SUBJECT": "https://taratil-jakani.vercel.app",
+    "VAPID_SUBJECT": "https://khalidjakani.github.io",
     "BATCH": "30",
-    "ALLOWED_ORIGINS": "https://taratil-jakani.vercel.app,https://taratil-quran.vercel.app,http://localhost:5180,http://localhost:5181"
+    "ALLOWED_ORIGINS": "https://khalidjakani.github.io,http://localhost:5180,http://localhost:5181"
   },
   "observability": { "enabled": true }
 }

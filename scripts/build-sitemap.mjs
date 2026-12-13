@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://taratil-jakani.vercel.app';
+const SITE = 'https://khalidjakani.github.io/jakani';
 const SECTIONS = ['', 'mushaf', 'listen', 'tafsir', 'azkar', 'azkar/morning', 'azkar/evening', 'azkar/hisn', 'prayer', 'qibla', 'tasbeeh', 'asma', 'radio', 'hadith', 'werd', 'search', 'library', 'learn', 'seerah', 'seerah/fusul'];
 
 const catalog = readFileSync(join(ROOT, 'src/features/hadith/catalog.ts'), 'utf8');

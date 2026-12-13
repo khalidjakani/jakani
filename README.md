@@ -2,7 +2,7 @@
   <img src="public/icons/icon.svg" width="112" height="112" alt="Taratil logo">
   <h1>تراتيل · Taratil</h1>
   <p>
-    <a href="https://taratil-jakani.vercel.app/"><img src="https://img.shields.io/badge/Open_the_app-taratil--jakani.vercel.app-2f4fb0?style=for-the-badge" alt="Open the app"></a>
+    <a href="https://khalidjakani.github.io/jakani/"><img src="https://img.shields.io/badge/Open_the_app-khalidjakani.github.io/jakani-2f4fb0?style=for-the-badge" alt="Open the app"></a>
   </p>
   <p>
     <img src="https://img.shields.io/badge/version-5.0.0-2f4fb0?style=flat-square" alt="Version 5.0.0">

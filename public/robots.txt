@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://taratil-jakani.vercel.app/sitemap.xml
+Sitemap: https://khalidjakani.github.io/jakani/sitemap.xml
