@@ -1,0 +1,8 @@
+// مشروع بناء تطبيق نُور — نسخة تعمل دون إنترنت بالكامل
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}
+
+task clean(type: Delete) {
+    delete rootProject.layout.buildDirectory
+}

@@ -1,12 +1,18 @@
 import React, {useState,useEffect,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Home, BookOpen, HandHeart, Compass, Settings, Search, Bell, MapPin, ChevronLeft, ChevronDown, Sun, Moon, Sunrise, Sunset, CloudSun, BookMarked, Heart, CalendarDays, CircleDot, ArrowLeft, RotateCcw, Plus, Minus, Check, Menu, X, Globe, Volume2, Pause, SkipBack, SkipForward, Play, Mic2, Bookmark, Star, Trash2, Navigation, Sparkles, Flame} from 'lucide-react';
+import {Home, BookOpen, HandHeart, Compass, Settings, Search, Bell, MapPin, ChevronLeft, ChevronDown, Sun, Moon, Sunrise, Sunset, CloudSun, BookMarked, Heart, CalendarDays, CircleDot, ArrowLeft, RotateCcw, Plus, Minus, Check, Menu, X, Globe, Volume2, Pause, SkipBack, SkipForward, Play, Mic2, Bookmark, Star, Trash2, Navigation, Sparkles, Flame, Square, Download, ShieldCheck} from 'lucide-react';
 import {Coordinates, CalculationMethod, PrayerTimes} from 'adhan';
 import {azkar,tasbihPresets,reciters,dailyGoal as DEFAULT_GOAL} from './data.js';
 import './style.css';
 
-const nav=[['الرئيسية',Home],['القرآن الكريم',BookOpen],['الأذكار',HandHeart],['المسبحة',CircleDot],['القبلة',Compass],['الإعدادات',Settings]];
+const nav=[['الرئيسية',Home],['القرآن الكريم',BookOpen],['الأذكار',HandHeart],['المسبحة',CircleDot],['القبلة',Compass],['تحميل التطبيق',Download],['الإعدادات',Settings]];
 const verses=[['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.'],['الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ','Louange à Allah, Seigneur de l’univers.'],['الرَّحْمَٰنِ الرَّحِيمِ','Le Tout Miséricordieux, le Très Miséricordieux.'],['مَالِكِ يَوْمِ الدِّينِ','Maître du Jour de la rétribution.'],['إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ','C’est Toi que nous adorons, et c’est Toi dont nous implorons secours.'],['اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ','Guide-nous dans le droit chemin.'],['صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ','Le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.']];
+// مسار الأصول (يعمل على GitHub Pages وVercel وAPK)
+const BASE=import.meta.env.BASE_URL||'/';
+const qpath=f=>`${BASE}quran/${f}`.replace(/\/+/g,'/');
+const OFFLINE_URL='https://cdn.islamic.network/quran/audio/128/';
+// رابط ملف APK المنشور على GitHub Releases
+const APK_URL=(import.meta.env.VITE_APK_URL)||'https://github.com/khalidjakani/jakani/releases/latest/download/noor.apk';
 const fmt=t=>t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -19,6 +25,7 @@ function App(){
  // ===== الميزات الجديدة =====
  const [reciter,setReciter]=useState(()=>ls('noor-reciter','ar.alafasy'));
  const [goal,setGoal]=useState(()=>ls('noor-goal',DEFAULT_GOAL));
+ const [auto,setAuto]=useState(false),[autoSpeed,setAutoSpeed]=useState(()=>ls('noor-autospeed',1));
  const [ayahQuery,setAyahQuery]=useState('');
  const [bookmarks,setBookmarks]=useState(()=>ls('noor-bookmarks',[]));           // [{n,name}]
  const [lastRead,setLastRead]=useState(()=>ls('noor-lastread',null));            // {n,name,ayah}
@@ -28,17 +35,48 @@ function App(){
  const audioRef=useRef(null);
 
  useEffect(()=>{let t=setInterval(()=>setNow(new Date()),60000);return()=>clearInterval(t)},[]);
- useEffect(()=>{fetch('https://api.alquran.cloud/v1/surah').then(r=>r.json()).then(d=>setSurahs(d.data||[])).catch(()=>{});},[]);
+ useEffect(()=>{
+  // فهرس السور من الحزمة المحلية — يعمل دون إنترنت دائماً
+  fetch(qpath('index.json')).then(r=>r.json())
+    // توحيد أسماء الحقول مع ما يتوقعه الواجهة
+    .then(d=>setSurahs((d||[]).map(c=>({number:c.n,name:c.name,englishName:c.en,numberOfAyahs:c.count,type:c.type,start:c.start}))))
+    .catch(()=>{});
+ },[]);
  // الوضع الليلي
- useEffect(()=>{const mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');const apply=()=>{const dark=theme==='dark'||(theme==='system'&&!!(mq&&mq.matches));document.documentElement.dataset.theme=dark?'dark':'light';const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#0b1622':'#12456b')};apply();try{localStorage.setItem('noor-theme',theme)}catch(e){}if(theme==='system'&&mq&&mq.addEventListener){mq.addEventListener('change',apply);return()=>mq.removeEventListener('change',apply)}},[theme]);
+ useEffect(()=>{const mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');const apply=()=>{const dark=theme==='dark'||(theme==='system'&&!!(mq&&mq.matches));document.documentElement.dataset.theme=dark?'dark':'light';const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#121110':'#8a6a2f')};apply();try{localStorage.setItem('noor-theme',theme)}catch(e){}if(theme==='system'&&mq&&mq.addEventListener){mq.addEventListener('change',apply);return()=>mq.removeEventListener('change',apply)}},[theme]);
  useEffect(()=>{sv('noor-reciter',reciter)},[reciter]);
  useEffect(()=>{sv('noor-bookmarks',bookmarks)},[bookmarks]);
  useEffect(()=>{sv('noor-lastread',lastRead)},[lastRead]);
  useEffect(()=>{sv('noor-dhikr',dhikrCounts)},[dhikrCounts]);
  useEffect(()=>{sv('noor-tasbih',tasbih)},[tasbih]);
+ // ===== التسبيح التلقائي =====
+ useEffect(()=>{sv('noor-autospeed',autoSpeed)},[autoSpeed]);
+ useEffect(()=>{
+  if(!auto) return;
+  // كل نبضة = نصف ثانية × معامل السرعة (١ = أسرع، ٤ = أبطأ)
+  const ms=500*autoSpeed;
+  const id=setInterval(()=>{
+    setTasbih(t=>{
+      const day=todayKey();
+      return {...t,total:t.total+1,today:(t.day===day?t.today:0)+1,day};
+    });
+  },ms);
+  return ()=>clearInterval(id);
+ },[auto,autoSpeed]);
 
  const openSurah=async s=>{
   setSelected(s);setAyahs(null);setLoading(true);
+  // 1) النص والترجمة من الحزمة المحلية (يعمل دون إنترنت)
+  let local=null;
+  try{const r=await fetch(qpath(s.number+'.json'));if(r.ok)local=await r.json()}catch(e){}
+  if(local&&local.v){
+   const start=local.start||1;
+   setAyahs(local.v.map((v,i)=>({text:v.t,translation:v.f,audio:`${OFFLINE_URL}${reciter}/${start+i}.mp3`})));
+   setLastRead({n:s.number,name:local.name,ayah:1});
+   setLoading(false);
+   return;
+  }
+  // 2) احتياطي: الشبكة
   try{let [a,b]=await Promise.all([
     fetch(`https://api.alquran.cloud/v1/surah/${s.number}/${reciter}`).then(r=>r.json()),
     fetch(`https://api.alquran.cloud/v1/surah/${s.number}/fr.hamidullah`).then(r=>r.json())]);
@@ -108,6 +146,11 @@ function App(){
    </header>
    <main className="content">
     {page==='الرئيسية'&&<>
+      <a className="apk-banner" href={APK_URL} target="_blank" rel="noopener noreferrer" download>
+       <span className="apk-ico"><Download size={22}/></span>
+       <span className="apk-txt"><b>حمّل تطبيق نُور للأندرويد (APK)</b><small>يعمل دون إنترنت · القرآن كاملاً والأذكار والمسبحة داخل التطبيق</small></span>
+       <span className="apk-cta">تحميل <ChevronLeft size={15}/></span>
+      </a>
      <div className="welcome"><div><div className="eyebrow"><span>✦</span> السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</div><h1>أهلاً بك في <em>نُور</em> <span>✦</span></h1><p>مساحتك الهادئة لتكون أقرب إلى الله، كل يوم.</p></div><div className="date-box"><CalendarDays size={19}/><div><b>{hijri}</b><span>{greg} م</span></div></div></div>
      <section className="hero"><div className="hero-image"></div><div className="hero-content"><div className="hero-top"><span className="live-dot"></span> مواقيت الصلاة <span className="hero-location"><MapPin size={14}/> {location.name}</span></div><p>الصلاة القادمة</p><div className="next-prayer">{next[0]} <span>{fmt(next[1])}</span></div><div className="countdown">متبقي على الصلاة <b>{hh}:{mm}</b></div><button onClick={useLocation}>تحديث الموقع <ChevronLeft size={15}/></button></div><div className="hero-decoration">✧</div></section>{locMsg&&<div className="location-message">{locMsg}</div>}
      <div className="prayer-strip">{prayers.map(([n,t,I])=><div className={'prayer '+(n===next[0]?'upcoming':'')} key={n}><I size={21}/><span>{n}</span><b>{fmt(t)}</b>{n===next[0]&&<small>القادمة</small>}</div>)}</div>
@@ -165,6 +208,11 @@ function App(){
      </div>)}
 
      {page==='المسبحة'&&<div className="tasbih-page">
+       <div className={"auto-panel "+(auto?"on":"")}>
+         <button className="auto-main" onClick={()=>setAuto(a=>!a)} aria-label={auto?"إيقاف":"تشغيل"}>{auto?<Square size={20}/>:<Play size={20}/>}</button>
+         <div className="auto-info"><b>{auto?"جارٍ التسبيح التلقائي":"التسبيح التلقائي"}</b><span>{auto?`نبضة كل ${(autoSpeed*0.5).toFixed(1)} ثانية`:"اضغط للتشغيل وتُرصد التسبيحات تلقائياً"}</span></div>
+         <label className="auto-speed"><span>السرعة {autoSpeed===1?"١":autoSpeed===2?"٢":autoSpeed===3?"٣":"٤"}</span><input type="range" min="1" max="4" step="1" value={autoSpeed} onChange={e=>setAutoSpeed(+e.target.value)} /><span className="hint-mini">{autoSpeed===1?"سريع":"بطيء"}</span></label>
+       </div>
        <div className="preset-row">{tasbihPresets.map((p,i)=><button key={i} className={'preset '+(tasbih.preset===i?'on':'')} onClick={()=>setTasbih(t=>({...t,preset:i,today:0}))}>{p.label}</button>)}</div>
        <div className="simple-card tasbih">
          <div className="feature-icon beads"><CircleDot size={26}/></div>
@@ -182,6 +230,34 @@ function App(){
      {page==='مواقيت الصلاة'&&<div className="simple-card"><h2>مواقيت الصلاة اليوم</h2><p>{greg} · {location.name}</p><div className="prayer-strip expanded">{prayers.map(([n,t,I])=><div className="prayer" key={n}><I size={22}/><span>{n}</span><b>{fmt(t)}</b></div>)}</div><button className="outline" onClick={useLocation}><MapPin size={16}/> تحديث الموقع</button><p>{locMsg}</p></div>}
 
      {page==='التقويم الهجري'&&<div className="simple-card"><CalendarDays size={35}/><h2>{hijri}</h2><p>{greg} م</p></div>}
+
+     {page==='تحميل التطبيق'&&<div className="download-page">
+       <div className="dl-hero">
+         <div className="dl-icon"><Download size={34}/></div>
+         <h2>تطبيق نُور للأندرويد</h2>
+         <p className="dl-sub">نسخة كاملة تعمل <b>دون إنترنت</b> — القرآن الكريم كاملاً بترجمته، الأذكار، المسبحة والقبلة داخل التطبيق.</p>
+         <a className="dl-btn" href={APK_URL} target="_blank" rel="noopener noreferrer" download><Download size={19}/> تحميل APK</a>
+         <p className="dl-meta">الحجم ≈ ٦ ميجابايت · أندرويد ٦.٠ فأحدث · لا يحتاج متجر Play</p>
+       </div>
+       <div className="dl-grid">
+         {[[BookOpen,'القرآن دون إنترنت','١١٤ سورة و٦٢٣٦ آية مع الترجمة الفرنسية مضمّنة داخل التطبيق'],
+           [HandHeart,'٥٥ ذكراً','أذكار الصباح والمساء والنوم مع عدّاد لكل ذكر'],
+           [CircleDot,'مسبحة رقمية','تسبيح يدوي وتلقائي مع سرعة قابلة للتغيير'],
+           [Compass,'قبلة ومواقيت','اتجاه القبلة ومواقيت الصلاة تعمل دون إنترنت'],
+           [Volume2,'التلاوة عند الحاجة','١٨ قارئاً — الصوت يحتاج إنترنت مرة واحدة فقط'],
+           [ShieldCheck,'بلا إعلانات','لا تتبّع ولا إعلانات، وكل بياناتك على جهازك']].map(([I,t,d],i)=>
+           <div className="dl-card" key={i}><span className="dl-card-ico"><I size={20}/></span><div><b>{t}</b><small>{d}</small></div></div>)}
+       </div>
+       <div className="dl-steps">
+         <h3>طريقة التثبيت</h3>
+         <ol>
+           <li><b>اضغط زر التحميل</b> أعلاه — سيُنزَّل ملف APK.</li>
+           <li>افتح الملف من إشعار التنزيل. إن ظهر تحذير، اختر <b>«تثبيت على أي حال»</b> ثم فعّل السماح من هذا المصدر.</li>
+           <li>افتح التطبيق واستمتع — يعمل دون إنترنت من أول تشغيل.</li>
+         </ol>
+         <p className="dl-note">ملاحظة: بعض الأجهزة تُظهر «تحذير أمان» لأن التطبيق غير منشور على Google Play. هذا طبيعي للتطبيقات المثبّتة يدوياً.</p>
+       </div>
+     </div>}
 
      {page==='الإعدادات'&&<div className="list-card settings"><div className="list-title">تفضيلات التطبيق</div>
        <button className="list-row" onClick={()=>setShowTranslation(!showTranslation)}><Globe/><div><b>الترجمة الفرنسية</b><small>إظهار ترجمة مع آيات القرآن</small></div><span className={'switch '+(showTranslation?'on':'')}></span></button>

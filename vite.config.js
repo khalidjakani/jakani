@@ -13,7 +13,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       // معرّف فريد: يضمن أن أي نسخة منشورة جديدة تحلّ محل القديمة في متصفحات الزوار
-      injectRegister: 'auto',
+      injectRegister: process.env.VITE_APK ? false : 'auto',
+      // في بناء APK لا نحتاج Service Worker (الأصول مضمّنة أصلاً)
+      disable: !!process.env.VITE_APK,
       selfDestroying: false,
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
@@ -22,8 +24,8 @@ export default defineConfig({
         description: 'مساحتك الهادئة لتكون أقرب إلى الله: مواقيت الصلاة، القرآن الكريم، الأذكار، القبلة والمسبحة.',
         lang: 'ar',
         dir: 'rtl',
-        theme_color: '#14507d',
-        background_color: '#f2f6fa',
+        theme_color: '#8a6a2f',
+        background_color: '#f8f6f1',
         display: 'standalone',
         orientation: 'portrait',
         start_url: base,

@@ -1,0 +1,114 @@
+name: Build Noor APK
+
+# يبني APK حقيقياً لتطبيق نُور (يعمل دون إنترنت) ويوقّعه وينشره كإصدار قابل للتحميل.
+on:
+  push:
+    branches: [arena/60d1c7ed-jakani]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'android/**'
+      - 'index.html'
+      - 'vite.config.js'
+      - 'package.json'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Build web bundle (relative base for APK)
+        run: VITE_APK=1 VITE_BASE=./ npm run build
+
+      - name: Copy web assets into Android assets
+        run: |
+          set -e
+          rm -rf android/app/src/main/assets/www
+          mkdir -p android/app/src/main/assets/www
+          cp -r dist/. android/app/src/main/assets/www/
+          # ملفات محلية: لا نحتاج Service Worker داخل التطبيق
+          rm -f android/app/src/main/assets/www/sw.js \
+                android/app/src/main/assets/www/registerSW.js \
+                android/app/src/main/assets/www/workbox-*.js
+          # التأكد من وجود القرآن المضمّن
+          test -f android/app/src/main/assets/www/quran/index.json
+          du -sh android/app/src/main/assets/www
+
+      - name: Generate upload keystore
+        run: |
+          set -e
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/noor-release.jks" \
+            -alias noor -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass noor-release-pass -keypass noor-release-pass \
+            -dname "CN=Noor, OU=App, O=Noor, L=Berlin, C=DE"
+          echo "NOOR_KEYSTORE=$RUNNER_TEMP/noor-release.jks" >> "$GITHUB_ENV"
+          echo "NOOR_STORE_PASSWORD=noor-release-pass" >> "$GITHUB_ENV"
+          echo "NOOR_KEY_ALIAS=noor" >> "$GITHUB_ENV"
+          echo "NOOR_KEY_PASSWORD=noor-release-pass" >> "$GITHUB_ENV"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build signed release APK
+        working-directory: android
+        run: |
+          set -e
+          gradle wrapper --gradle-version 8.7 --distribution-type bin
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Collect APK
+        run: |
+          set -e
+          mkdir -p out
+          APK=$(find android/app/build/outputs/apk/release -name '*.apk' | head -1)
+          echo "APK=$APK"
+          cp "$APK" out/noor.apk
+          ls -lh out/
+          # تحقّق أن الملف APK سليم وموقّع
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs out/noor.apk | head -5
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: noor-apk
+          path: out/noor.apk
+          retention-days: 90
+
+      - name: Publish release (asset: noor.apk)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          TAG="apk-latest"
+          # احذف الإصدار القديم وأعد إنشاءه ليبقى الرابط ثابتاً
+          gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create "$TAG" out/noor.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "تطبيق نُور — أحدث إصدار" \
+            --notes "تطبيق نُور للأندرويد: يعمل دون إنترنت. القرآن كاملاً والأذكار والمسبحة داخل التطبيق." \
+            --latest
