@@ -36,4 +36,8 @@ function App(){
  {page==='الإعدادات'&&<div className="list-card settings"><div className="list-title">تفضيلات التطبيق</div><button className="list-row" onClick={()=>setShowTranslation(!showTranslation)}><Globe/><div><b>الترجمة الفرنسية</b><small>إظهار ترجمة مع آيات القرآن</small></div><span className={'switch '+(showTranslation?'on':'')}></span></button><button className="list-row" onClick={useLocation}><MapPin/><div><b>الموقع</b><small>{location.name} · اضغط لتحديث الموقع</small></div><ChevronLeft/></button><p className="setting-note">{locMsg} مواقيت الصلاة محسوبة بطريقة رابطة العالم الإسلامي. قد تختلف عن المواقيت المحلية.</p></div>}
  </>}</main><div className="mobile-nav">{nav.map(([n,I])=><button key={n} className={page===n?'active':''} onClick={()=>go(n)}><I size={20}/><span>{n==='القرآن الكريم'?'القرآن':n}</span></button>)}</div></div></div>
 }
+// PWA: تسجيل عامل الخدمة ليعمل التطبيق دون إنترنت ويُثبَّت على الجوال
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
 createRoot(document.getElementById('root')).render(<App/>);
