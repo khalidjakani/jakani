@@ -1,2 +1,26 @@
+# deps & builds
 node_modules/
 dist/
+dev-dist/
+coverage/
+test-results/
+playwright-report/
+.vercel
+
+# push server (Cloudflare Worker): local secrets and state
+push/.dev.vars
+push/.wrangler/
+.wrangler/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# logs
+*.log
+npm-debug.log*
