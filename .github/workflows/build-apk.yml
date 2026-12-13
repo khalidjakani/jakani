@@ -93,9 +93,17 @@ jobs:
       - name: Build signed release APK
         working-directory: android
         run: |
-          set -e
-          gradle wrapper --gradle-version 8.7 --distribution-type bin
-          ./gradlew assembleRelease --no-daemon --stacktrace
+          set -o pipefail
+          gradle wrapper --gradle-version 8.7 --distribution-type bin 2>&1 | tail -5
+          ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee gradle.log | tail -40 || true
+          if [ -f gradle.log ] && ! grep -q "BUILD SUCCESSFUL" gradle.log; then
+            # اطبع الخطأ الحقيقي في سجل التشغيل كإشعار
+            echo "::group::Gradle errors"
+            grep -n -iE "what went wrong|caused by|error:|failed|exception|not found|could not" gradle.log | head -40
+            echo "::endgroup::"
+            exit 1
+          fi
+          echo "BUILD SUCCESSFUL ✓"
 
       - name: Collect APK
         run: |
