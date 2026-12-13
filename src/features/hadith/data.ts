@@ -1,4 +1,4 @@
-import { HttpError } from '../../lib/net';
+import { HttpError, assetUrl } from '../../lib/net';
 import { normalizeArabic } from '../../lib/arabic';
 import { matches, queryTerms } from '../../lib/highlight';
 import { HADITH_CACHE, bookUrl, type RawEdition, type RawGrade } from './api';
@@ -94,7 +94,9 @@ export function onBookProgress(slug: string, fn: (p: number) => void): () => voi
   return () => p?.listen?.delete(fn);
 }
 
-async function fetchText(url: string, expected: number, onProgress: (p: number) => void): Promise<string> {
+async function fetchText(rawUrl: string, expected: number, onProgress: (p: number) => void): Promise<string> {
+  // Local books live in public/data: follow the app's base path (GitHub Pages).
+  const url = assetUrl(rawUrl);
   let lastErr: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {

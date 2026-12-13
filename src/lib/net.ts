@@ -10,6 +10,17 @@ export class HttpError extends Error {
   }
 }
 
+/**
+ * Resolve an in-app URL against the app's base path: '/data/x' becomes
+ * '/jakani/taratil/data/x' when the app is served from a sub-path (GitHub Pages),
+ * and stays '/data/x' on Vercel. Absolute http(s) URLs pass through untouched.
+ */
+export function assetUrl(url: string): string {
+  const base = import.meta.env.BASE_URL;
+  if (base === '/' || !url.startsWith('/') || url.startsWith('//')) return url;
+  return base.replace(/\/$/, '') + url;
+}
+
 interface FetchOptions {
   timeout?: number;
   retries?: number;
@@ -22,7 +33,8 @@ interface FetchOptions {
  * fetch + JSON with timeout, retry on network/5xx errors, request de-duplication
  * and an in-memory cache. Offline persistence is the service worker's job.
  */
-export async function fetchJSON<T>(url: string, opts: FetchOptions = {}): Promise<T> {
+export async function fetchJSON<T>(rawUrl: string, opts: FetchOptions = {}): Promise<T> {
+  const url = assetUrl(rawUrl);
   const { timeout = 15_000, retries = 2, memo: useMemo = true, signal } = opts;
   if (useMemo && memo.has(url)) return memo.get(url) as T;
   const pending = inflight.get(url);

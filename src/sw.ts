@@ -17,6 +17,13 @@ import { PUSH_API } from './features/notify/config';
 
 declare const self: ServiceWorkerGlobalScope;
 
+/**
+ * The app may be served from a sub-path (GitHub Pages: /jakani/taratil/), so
+ * every URL this worker builds is relative to its own scope. On an origin root
+ * SCOPE is '/', which leaves the Vercel deployment identical.
+ */
+const SCOPE = new URL(self.registration.scope).pathname;
+
 const AUDIO_CACHE = 'taratil-audio-offline';
 const LEGACY = [/^taratil-pwa-v\d+$/, /^taratil-api-cache-v\d+$/, /^mushaf-pages-v\d+$/];
 
@@ -90,7 +97,8 @@ self.addEventListener('pushsubscriptionchange', (event: Event) => {
 // Tapping a notification opens its screen (prayer reminders open the prayer screen).
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const target = (event.notification.data as { url?: string } | null)?.url ?? '/prayer';
+  const path = (event.notification.data as { url?: string } | null)?.url ?? '/prayer';
+  const target = SCOPE + path.replace(/^\//, '');
   event.waitUntil(
     self.clients.matchAll({ type: 'window' }).then(async (clients) => {
       const c = clients[0];
@@ -111,7 +119,7 @@ precacheAndRoute(self.__WB_MANIFEST);
  * /<repo>/taratil/), so every route below is relative to where sw.js lives.
  * On an origin root BASE is '/', which keeps the Vercel deployment identical.
  */
-const BASE = new URL(self.registration.scope).pathname;
+const BASE = SCOPE;
 
 // SPA navigation → app shell (works offline).
 registerRoute(

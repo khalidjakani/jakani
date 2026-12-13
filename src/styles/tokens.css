@@ -196,6 +196,6 @@
 
 @font-face {
   font-family: 'Uthmanic Hafs';
-  src: url('/fonts/UthmanicHafs.woff2') format('woff2');
+  src: url('/fonts/UthmanicHafs.woff2') format('woff2'); /* Vite prefixes it with BASE_URL */
   font-display: swap;
 }
