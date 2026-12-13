@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f493d" />
+    <meta name="description" content="نُور — رفيقك اليومي: مواقيت الصلاة، القرآن الكريم مع الترجمة والتلاوة، الأذكار، اتجاه القبلة، المسبحة والتقويم الهجري." />
+    <link rel="icon" type="image/png" href="/jakani/favicon.png" />
+    <link rel="apple-touch-icon" href="/jakani/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="نُور" />
+    <meta property="og:title" content="نُور | رفيقك في كل يوم" />
+    <meta property="og:description" content="مواقيت الصلاة، القرآن الكريم، الأذكار، القبلة والمسبحة في تطبيق واحد هادئ." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/jakani/pwa-512.png" />
+    <script>
+      // تطبيق الوضع الليلي قبل أول رسم للصفحة لمنع الوميض الأبيض
+      (function () {
+        try {
+          var pref = localStorage.getItem('noor-theme') || 'system';
+          var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#101a16' : '#1f493d');
+        } catch (e) {}
+      })();
+    </script>
+    <title>نُور | رفيقك في كل يوم</title>
+    <script type="module" crossorigin src="/jakani/assets/index-CdCez-hc.js"></script>
+    <link rel="stylesheet" crossorigin href="/jakani/assets/index-CSue90FE.css">
+  <link rel="manifest" href="/jakani/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/jakani/registerSW.js"></script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
