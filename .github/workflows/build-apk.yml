@@ -116,27 +116,6 @@ jobs:
           fi
           echo "BUILD SUCCESSFUL ✓"
 
-      - name: Upload gradle log for diagnosis
-        if: always()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if [ -f android/gradle.log ] && ! grep -q "BUILD SUCCESSFUL" android/gradle.log; then
-            {
-              echo '# Gradle failure'
-              echo '```'
-              tail -c 4000 android/gradle.log
-              echo '```'
-            } > /tmp/report.md
-            # انشر التشخيص في فرع منفصل (debug-log) في نفس المستودع
-            git config user.email "ci@noor"
-            git config user.name "Noor CI"
-            git checkout --orphan debug-log 2>/dev/null || git checkout debug-log
-            cp /tmp/report.md GRADLE-FAILURE.md
-            git add -f GRADLE-FAILURE.md
-            git commit -q -m "gradle failure log" || true
-            git push -f origin debug-log 2>&1 | tail -2 || true
-          fi
       - name: Collect APK
         run: |
           set -e
