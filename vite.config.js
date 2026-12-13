@@ -2,12 +2,17 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// Base path is configurable so the same build works on Vercel (root)
+// and on GitHub Pages (served from /<repo>/).
+const base = process.env.VITE_BASE || '/';
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.png', 'apple-touch-icon.png', 'mosque.webp'],
+      includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
         name: 'نُور | رفيقك في كل يوم',
         short_name: 'نُور',
@@ -18,15 +23,17 @@ export default defineConfig({
         background_color: '#f7f8f4',
         display: 'standalone',
         orientation: 'portrait',
+        start_url: base,
+        scope: base,
         icons: [
-          { src: '/pwa-192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/pwa-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: `${base}pwa-192.png`, sizes: '192x192', type: 'image/png' },
+          { src: `${base}pwa-512.png`, sizes: '512x512', type: 'image/png' },
+          { src: `${base}pwa-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,webp,svg,woff2}'],
-        navigateFallback: '/index.html',
+        navigateFallback: `${base}index.html`,
         runtimeCaching: [
           {
             // سور القرآن: تُخزَّن بعد أول قراءة وتعمل دون إنترنت

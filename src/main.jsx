@@ -38,6 +38,6 @@ function App(){
 }
 // PWA: تسجيل عامل الخدمة ليعمل التطبيق دون إنترنت ويُثبَّت على الجوال
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js', { scope: import.meta.env.BASE_URL }).catch(() => {}));
 }
 createRoot(document.getElementById('root')).render(<App/>);
