@@ -19,14 +19,18 @@ const notFoundPage = () => ({
 });
 
 /**
- * Two deployments, one code base:
- *   npm run build        → Vercel (site at /, as before)
- *   npm run build:pages  → GitHub Pages, under /jakani/taratil/ (base below)
- * The Pages copy needs no rewrites: it is a 404.html SPA and every asset and
- * data path is relative to BASE_URL.
+ * Three deployments, one code base:
+ *   npm run build           → Vercel / any origin root (site at /)
+ *   npm run build:pages     → GitHub Pages at the project site's root
+ *                             (https://khalidjakani.github.io/jakani/)
+ *   npm run build:pages:sub → GitHub Pages beside another app, under
+ *                             /jakani/taratil/ (set PAGES_BASE to change it)
+ * The Pages copies need no rewrites: they are a 404.html SPA and every asset
+ * and data path is relative to BASE_URL.
  */
-const PAGES = process.env.PAGES_BUILD === '1';
-const BASE = PAGES ? '/jakani/taratil/' : '/';
+const PAGES_BASE = process.env.PAGES_BASE ?? ''; // '' = root deployment
+const PAGES = PAGES_BASE !== '';
+const BASE = PAGES ? (PAGES_BASE.endsWith('/') ? PAGES_BASE : `${PAGES_BASE}/`) : '/';
 
 /** root-relative URLs in index.html (favicon, splash screens, manifest, preloads) */
 const baseUrls = () => ({
@@ -34,7 +38,9 @@ const baseUrls = () => ({
   apply: 'build' as const,
   transformIndexHtml(html: string) {
     // Vite already prefixes what it recognizes; only stray root paths need it.
-    return PAGES ? html.replace(/(href|content|src)="\/(?!\/)(?!jakani\/taratil\/)/g, `$1="${BASE}`) : html;
+    if (!PAGES) return html;
+    const escaped = BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return html.replace(new RegExp(`(href|content|src)="\\/(?!\\/)(?!${escaped.slice(1)})`, 'g'), `$1="${BASE}`);
   },
 });
 

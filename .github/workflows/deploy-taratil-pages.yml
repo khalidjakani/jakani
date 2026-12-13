@@ -1,12 +1,15 @@
 name: Deploy Taratil to GitHub Pages
 
-# Publishes the app under docs/taratil/ of the site's branch (GitHub Pages serves
-# gh-pages from /docs), so it lives beside the existing Noor app at
-# https://khalidjakani.github.io/jakani/taratil/ .
+# Publishes the app at the root of the project site
+#   https://khalidjakani.github.io/jakani/
+# GitHub Pages serves that branch from /docs, so the app's build output replaces
+# the old files there (the previous app, Noor, is retired from the site; its
+# history remains in this repository).
 #
-# The build uses `npm run build:pages` (base = /jakani/taratil/); routing, the
-# service worker, the manifest and every data path follow that base — see
-# vite.config.ts and src/lib/base.ts.
+# The build uses `npm run build:pages` (base = /jakani/); routing, the service
+# worker, the manifest and every data path follow that base — see vite.config.ts
+# and src/lib/base.ts. `npm run build:pages:sub` still builds the optional
+# /jakani/taratil/ copy if one is ever wanted.
 
 on:
   workflow_dispatch:
@@ -47,18 +50,20 @@ jobs:
       - name: Build for GitHub Pages
         run: npm run build:pages
 
-      # GitHub Pages has no SPA rewrites: a deep link such as
-      # /jakani/taratil/mushaf/50 gets 404.html, which is the app again, so the
-      # router starts on the right screen.
+      # GitHub Pages has no SPA rewrites: a deep link such as /mushaf/50 gets
+      # 404.html, which is the app again, so the router starts on the right
+      # screen.
       - name: Make 404.html the app shell
         run: cp dist/index.html dist/404.html
 
-      - name: Publish docs/taratil on the site's branch
+      # The site lives at /docs of the site's branch. The app now owns that
+      # whole directory, so its old files are replaced rather than kept.
+      - name: Publish the app at the site root
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: ${{ github.event.repository.default_branch }}
           publish_dir: ./dist
-          destination_dir: docs/taratil
-          keep_files: true
+          destination_dir: docs
+          keep_files: false
           commit_message: 'نشر تراتيل — Khalid Jakani — على GitHub Pages'
