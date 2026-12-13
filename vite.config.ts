@@ -15,6 +15,9 @@ const notFoundPage = () => ({
   writeBundle(options: { dir?: string }) {
     const dir = options.dir ?? 'dist';
     copyFileSync(join(dir, 'index.html'), join(dir, '404.html'));
+    // GitHub Pages must serve the files as they are (no Jekyll pass), or the
+    // site build fails on paths like /data with underscore-less but dot-prefixed
+    // files. public/.nojekyll carries to dist through Vite's copy step.
   },
 });
 
