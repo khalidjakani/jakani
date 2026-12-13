@@ -1,0 +1,68 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keystorePath = System.getenv("NOOR_KEYSTORE")
+def hasKeystore = keystorePath != null && new File(keystorePath).exists()
+
+android {
+    namespace 'com.noor.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.noor.app"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        if (hasKeystore) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv("NOOR_STORE_PASSWORD")
+                keyAlias System.getenv("NOOR_KEY_ALIAS")
+                keyPassword System.getenv("NOOR_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            // إن توفّر مفتاح التوقيع استخدمه، وإلا استخدم مفتاح التصحيح (قابل للتثبيت)
+            if (hasKeystore) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // ضمّ حزمة الويب المبنية مسبقاً داخل التطبيق
+    sourceSets {
+        main {
+            assets.srcDirs += ['src/main/assets']
+        }
+    }
+
+    packagingOptions {
+        resources.excludes += ['META-INF/*']
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+}

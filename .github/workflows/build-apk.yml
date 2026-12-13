@@ -1,0 +1,170 @@
+name: Build Noor APK
+
+# يبني APK حقيقياً لتطبيق نُور (يعمل دون إنترنت) ويوقّعه وينشره كإصدار قابل للتحميل.
+on:
+  push:
+    branches: [arena/60d1c7ed-jakani]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'android/**'
+      - 'index.html'
+      - 'vite.config.js'
+      - 'package.json'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK (command line tools)
+        run: |
+          set -e
+          echo "ANDROID_HOME=$HOME/android-sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$HOME/android-sdk" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/android-sdk/cmdline-tools"
+          cd "$HOME/android-sdk"
+          # أدوات سطر الأوامر الرسمية
+          curl -sSL -o cmdline.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q cmdline.zip -d cmdline-tools-tmp
+          mv cmdline-tools-tmp/cmdline-tools cmdline-tools/latest
+          rm -rf cmdline-tools-tmp cmdline.zip
+          export PATH="$HOME/android-sdk/cmdline-tools/latest/bin:$PATH"
+          echo "$HOME/android-sdk/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "--- ملاحظة: الصورة تحتوي SDK مسبقاً في الغالب ---"
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          echo "Android SDK ready: $(ls "$HOME/android-sdk/platforms")"
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Build web bundle (relative base for APK)
+        run: VITE_APK=1 VITE_BASE=./ npm run build
+
+      - name: Copy web assets into Android assets
+        run: |
+          set -e
+          rm -rf android/app/src/main/assets/www
+          mkdir -p android/app/src/main/assets/www
+          cp -r dist/. android/app/src/main/assets/www/
+          # ملفات محلية: لا نحتاج Service Worker داخل التطبيق
+          rm -f android/app/src/main/assets/www/sw.js \
+                android/app/src/main/assets/www/registerSW.js \
+                android/app/src/main/assets/www/workbox-*.js
+          # التأكد من وجود القرآن المضمّن
+          test -f android/app/src/main/assets/www/quran/index.json
+          du -sh android/app/src/main/assets/www
+
+      - name: Generate upload keystore
+        run: |
+          set -e
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/noor-release.jks" \
+            -alias noor -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass noor-release-pass -keypass noor-release-pass \
+            -dname "CN=Noor, OU=App, O=Noor, L=Berlin, C=DE"
+          echo "NOOR_KEYSTORE=$RUNNER_TEMP/noor-release.jks" >> "$GITHUB_ENV"
+          echo "NOOR_STORE_PASSWORD=noor-release-pass" >> "$GITHUB_ENV"
+          echo "NOOR_KEY_ALIAS=noor" >> "$GITHUB_ENV"
+          echo "NOOR_KEY_PASSWORD=noor-release-pass" >> "$GITHUB_ENV"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Write local.properties (SDK path)
+        working-directory: android
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - name: Build signed release APK
+        working-directory: android
+        run: |
+          java -version 2>&1 | head -2 || true
+          echo "SDK: $ANDROID_HOME"; cat local.properties || true
+          chmod +x ./gradlew
+          ./gradlew --version > gv.log 2>&1 || true
+          tail -12 gv.log
+          ./gradlew assembleRelease --no-daemon --stacktrace > gradle.log 2>&1 || true
+          echo "exit-status recorded; log lines: $(wc -l < gradle.log)" 
+          if [ -f gradle.log ] && ! grep -q "BUILD SUCCESSFUL" gradle.log; then
+            # اسحب أول رسالة خطأ حقيقية واعرضها كإشعار (السجلات قد تكون محجوبة)
+            # اسحب رسالة الخطأ الأولى واحذف الرموز التي تُفشل صيغة الإشعار
+            RAW=$(grep -A8 -m1 -iE "What went wrong" gradle.log | tr '\n' ' ')
+            [ -z "$RAW" ] && RAW=$(grep -m1 -iE "error:|Caused by|FAILURE:" gradle.log)
+            CLEAN=$(printf '%s' "$RAW" | tr -d ':\n\r' | tr -s ' ' | cut -c1-160)
+            echo "::error title=GRADLE_FAIL ${CLEAN}"
+            tail -20 gradle.log
+            exit 1
+          fi
+          echo "BUILD SUCCESSFUL ✓"
+
+      - name: Upload gradle log for diagnosis
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f android/gradle.log ] && ! grep -q "BUILD SUCCESSFUL" android/gradle.log; then
+            {
+              echo '# Gradle failure'
+              echo '```'
+              tail -c 4000 android/gradle.log
+              echo '```'
+            } > /tmp/report.md
+            # انشر التشخيص في فرع منفصل (debug-log) في نفس المستودع
+            git config user.email "ci@noor"
+            git config user.name "Noor CI"
+            git checkout --orphan debug-log 2>/dev/null || git checkout debug-log
+            cp /tmp/report.md GRADLE-FAILURE.md
+            git add -f GRADLE-FAILURE.md
+            git commit -q -m "gradle failure log" || true
+            git push -f origin debug-log 2>&1 | tail -2 || true
+          fi
+      - name: Collect APK
+        run: |
+          set -e
+          mkdir -p out
+          APK=$(find android/app/build/outputs/apk/release -name '*.apk' | head -1)
+          echo "APK=$APK"
+          cp "$APK" out/noor.apk
+          ls -lh out/
+          # تحقّق أن الملف APK سليم وموقّع
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs out/noor.apk | head -5
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: noor-apk
+          path: out/noor.apk
+          retention-days: 90
+
+      - name: Publish release with noor.apk
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          TAG="apk-latest"
+          # احذف الإصدار القديم وأعد إنشاءه ليبقى الرابط ثابتاً
+          gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create "$TAG" out/noor.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "تطبيق نُور — أحدث إصدار" \
+            --notes "تطبيق نُور للأندرويد: يعمل دون إنترنت. القرآن كاملاً والأذكار والمسبحة داخل التطبيق." \
+            --latest
