@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "taratil-push",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Every minute: send what is due, then top up the queues.
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "taratil-push",
+      "database_id": "PUT_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Public half of the VAPID pair; the private half is the VAPID_PRIVATE secret.
+    "VAPID_PUBLIC": "PUT_YOUR_VAPID_PUBLIC_KEY",
+    "VAPID_SUBJECT": "https://taratil-jakani.vercel.app",
+    "BATCH": "30",
+    "ALLOWED_ORIGINS": "https://taratil-jakani.vercel.app,http://localhost:5180,http://localhost:5181"
+  },
+  "observability": { "enabled": true }
+}
