@@ -1,0 +1,124 @@
+/*
+ * depth.css — an opt-in layer of «fake 3D»: bevels, gradients and soft glows
+ * on the app's flat chrome. Pure CSS, zero bytes of imagery, works offline,
+ * and backs off when the user prefers reduced motion.
+ */
+
+/* ── 1) Bevel on every card: a hairline of light along the top edge ─────────── */
+.card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    var(--shadow-sm);
+}
+
+/* ── 2) Duotone icon tiles: coloured gradient + top light + tinted glow ─────── */
+.tone-lapis .quick-icon,
+.quick-item.tone-lapis .quick-icon,
+.home-card-icon.tone-lapis {
+  background: linear-gradient(
+    158deg,
+    color-mix(in srgb, var(--primary-soft) 100%, #fff 18%) 0%,
+    var(--primary-soft) 48%,
+    color-mix(in srgb, var(--primary-soft) 62%, var(--surface)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -8px 14px -10px color-mix(in srgb, var(--primary) 55%, transparent),
+    0 8px 16px -10px color-mix(in srgb, var(--primary) 60%, transparent);
+}
+
+.tone-saffron .quick-icon,
+.quick-item.tone-saffron .quick-icon,
+.home-card-icon.tone-saffron {
+  background: linear-gradient(
+    158deg,
+    color-mix(in srgb, var(--accent-soft) 100%, #fff 18%) 0%,
+    var(--accent-soft) 48%,
+    color-mix(in srgb, var(--accent-soft) 62%, var(--surface)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -8px 14px -10px color-mix(in srgb, var(--accent) 55%, transparent),
+    0 8px 16px -10px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.tone-vermilion .quick-icon,
+.quick-item.tone-vermilion .quick-icon,
+.home-card-icon.tone-vermilion {
+  background: linear-gradient(
+    158deg,
+    color-mix(in srgb, var(--vermilion) 26%, var(--surface)) 0%,
+    color-mix(in srgb, var(--vermilion) 14%, var(--surface)) 52%,
+    color-mix(in srgb, var(--vermilion) 7%, var(--surface)) 100%
+  );
+  color: var(--vermilion);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -8px 14px -10px color-mix(in srgb, var(--vermilion) 60%, transparent),
+    0 8px 16px -10px color-mix(in srgb, var(--vermilion) 55%, transparent);
+}
+
+.tone-ink .quick-icon,
+.quick-item.tone-ink .quick-icon,
+.home-card-icon.tone-ink {
+  background: linear-gradient(158deg, color-mix(in srgb, var(--deep) 82%, #fff 18%) 0%, var(--deep) 55%, color-mix(in srgb, var(--deep) 88%, #000 12%) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -10px 16px -10px rgba(0, 0, 0, 0.55),
+    0 10px 18px -10px color-mix(in srgb, var(--deep) 75%, transparent);
+}
+
+/* The icons inside the tiles get a faint cast shadow for a hair of depth. */
+.quick-icon > svg,
+.quick-icon .icon,
+.home-card-icon > svg,
+.home-card-icon .icon {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+}
+
+/* ── 3) Active nav chrome: gradient pills with a soft inner glow ────────────── */
+.bottom-link.active .bottom-icon {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--deep) 84%, #fff 16%) 0%, var(--deep) 58%, color-mix(in srgb, var(--deep) 88%, #000 12%) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -6px 10px -8px rgba(0, 0, 0, 0.6),
+    0 6px 14px -8px color-mix(in srgb, var(--deep) 80%, transparent);
+}
+
+@media (min-width: 1024px) {
+  .side-link.active .side-icon {
+    background: linear-gradient(158deg, color-mix(in srgb, var(--deep) 84%, #fff 16%) 0%, var(--deep) 58%, color-mix(in srgb, var(--deep) 88%, #000 12%) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 6px 12px -8px color-mix(in srgb, var(--deep) 80%, transparent);
+  }
+}
+
+/* ── 4) The read card lifts a touch: it is the app's money shot ─────────────── */
+.read-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    var(--shadow-md),
+    0 34px 60px -34px rgba(18, 16, 36, 0.55);
+}
+
+/* ── 5) Motion: a hair of lift on interactive cards, only for fine pointers ──── */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a.card,
+  button.card,
+  .quick-item {
+    transition:
+      transform var(--med) var(--ease),
+      box-shadow var(--med) var(--ease),
+      border-color var(--med);
+  }
+
+  a.card:hover,
+  button.card:hover,
+  .quick-item:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      var(--shadow-lg);
+  }
+}

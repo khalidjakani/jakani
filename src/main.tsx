@@ -7,6 +7,7 @@ import './styles/base.css';
 import './styles/layout.css';
 import './styles/components.css';
 import './styles/art.css';
+import './styles/depth.css'; // prototype: fake-3D bevels and duotone tiles — pending review
 
 import { render } from 'preact';
 import { App } from './app';
