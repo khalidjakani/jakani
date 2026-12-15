@@ -134,18 +134,10 @@
       }
       #splash .sp-name {
         margin: calc(var(--u) * -1) 0 0;
-        font: 700 min(calc(var(--u) * 9.2), 72px) / 1.5 'Aref Ruqaa', 'Noto Naskh Arabic', serif;
+        font: 700 min(calc(var(--u) * 15), 116px) / 1.4 'Aref Ruqaa', 'Noto Naskh Arabic', serif;
         text-align: center;
         max-width: 88vw;
         text-wrap: balance;
-        opacity: 0;
-      }
-      #splash .sp-city {
-        margin: calc(var(--u) * 0.6) 0 0;
-        font: 700 max(13px, min(calc(var(--u) * 3.4), 18px)) / 1 'Readex Pro Variable', system-ui, sans-serif;
-        letter-spacing: 0.6em;
-        text-indent: 0.6em;
-        color: #f0b94a;
         opacity: 0;
       }
       #splash .sp-tag {
@@ -166,9 +158,6 @@
       }
       #splash.sp-text .sp-name {
         animation: sp-rise 620ms 60ms var(--ease) both;
-      }
-      #splash.sp-text .sp-city {
-        animation: sp-rise 620ms 120ms var(--ease) both;
       }
       #splash.sp-text .sp-tag {
         animation: sp-rise 620ms 230ms var(--ease) both;
@@ -201,7 +190,6 @@
           animation: none !important;
         }
         #splash .sp-name,
-        #splash .sp-city,
         #splash .sp-tag {
           opacity: 1;
         }
@@ -279,8 +267,7 @@
           <span class="sp-glow"></span>
           <img class="sp-emblem" src="/img/brand/emblem.webp" alt="" width="290" height="290" fetchpriority="high" />
         </div>
-        <p class="sp-name">جامع باب سيدي عبد الوهاب</p>
-        <p class="sp-city">و ج د ة</p>
+        <p class="sp-name">مسجد وجدة</p>
         <p class="sp-tag">المصحف<i></i>التلاوة<i></i>الأذكار</p>
       </div>
     </div>
@@ -334,7 +321,7 @@
           s.className += ' sp-text';
         }
         try {
-          document.fonts.load('700 48px "Aref Ruqaa"', 'جامع باب سيدي عبد الوهاب').then(words, words);
+          document.fonts.load('700 48px "Aref Ruqaa"', 'مسجد وجدة').then(words, words);
         } catch (e) {
           words();
         }

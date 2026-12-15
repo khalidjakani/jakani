@@ -29,7 +29,7 @@ const og = `<!doctype html><html dir="rtl"><head><style>
 body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:radial-gradient(90% 90% at 68% 18%, #12291d 0%, #040d08 62%);color:#f4eee1;font-family:Readex,sans-serif}
 .field{position:absolute;inset:0;width:1200px;height:630px;-webkit-mask-image:radial-gradient(120% 100% at 50% 40%, #000 40%, transparent 78%)}
 .copy{position:absolute;inset-inline-start:96px;top:104px;width:600px}
-h1{font-family:Ruqaa,serif;font-weight:700;font-size:92px;line-height:1.45;margin:0}
+h1{font-family:Ruqaa,serif;font-weight:700;font-size:148px;line-height:1.15;margin:0;white-space:nowrap}
 .city{font:700 24px 'Readex';letter-spacing:0.5em;text-indent:0.5em;color:#f0b94a;margin:16px 0 0}
 .rule{display:flex;align-items:center;gap:14px;margin:26px 0 22px}
 .rule i{flex:1;height:1.5px;background:#d9a032;opacity:.6}
@@ -40,8 +40,7 @@ small{display:block;margin-top:16px;font-size:23px;font-weight:400;color:#a9a48d
 </style></head><body>
 <svg class="field" viewBox="0 0 1200 630"><defs><pattern id="arches" width="${40 * FIELD_SCALE}" height="${28 * FIELD_SCALE}" patternUnits="userSpaceOnUse"><path d="${ARCH_SCALES}" transform="scale(${FIELD_SCALE})" fill="none" stroke="#d9a032" stroke-width="${1.5 / FIELD_SCALE}"/></pattern></defs><rect width="1200" height="630" fill="url(#arches)" opacity=".16"/></svg>
 <div class="copy">
-  <h1>جامع باب سيدي<br />عبد الوهاب</h1>
-  <div class="city">و ج د ة</div>
+  <h1>مسجد وجدة</h1>
   <div class="rule"><i></i><svg width="26" height="26" viewBox="-13 -13 26 26"><path d="M-8.49 -8.49H8.49V8.49H-8.49Z M0 -12L12 0L0 12L-12 0Z" fill="#f0b94a"/></svg><i></i></div>
   <p>المصحف · التلاوة · التفسير · الأذكار · المواقيت</p>
   <small>مجاني، بلا إعلانات، ويعمل دون اتصال</small>

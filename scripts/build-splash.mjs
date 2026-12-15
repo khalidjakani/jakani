@@ -56,7 +56,7 @@ const page = (w, h) => `<!doctype html><html lang="ar" dir="rtl"><head><style>
 ${css}
 html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden}
 #splash *{animation:none!important}
-#splash .sp-name,#splash .sp-city,#splash .sp-tag{opacity:1}
+#splash .sp-name,#splash .sp-tag{opacity:1}
 </style></head><body>${markup}</body></html>`;
 
 mkdirSync(OUT, { recursive: true });

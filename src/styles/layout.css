@@ -79,16 +79,8 @@
 .brand-name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 1.28rem;
   white-space: nowrap;
-}
-
-.brand-city {
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.46em;
-  color: var(--accent);
-  padding-inline-start: 0.12em;
 }
 
 .hand {
