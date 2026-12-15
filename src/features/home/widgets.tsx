@@ -3,11 +3,13 @@ import { useEffect } from 'preact/hooks';
 import { arNum } from '../../lib/arabic';
 import { Icon } from '../../ui/Icon';
 import { Progress } from '../../ui/kit';
+import { t } from '../../lib/i18n';
 import { azkarMeta, azkarSummary, suggestedCategory } from '../azkar/azkar-state';
 
 export function AzkarWidget() {
   const cat = suggestedCategory();
   const meta = azkarMeta(cat);
+  const metaTitle = cat === 'morning' ? t('azkar.morning') : t('azkar.evening');
   const s = azkarSummary(cat);
   if (!meta) return null;
   return (
@@ -16,12 +18,12 @@ export function AzkarWidget() {
         <Icon name={s.complete ? 'check' : cat === 'morning' ? 'sun' : 'moon'} size={20} />
       </span>
       <span class="home-card-text">
-        <span class="home-card-label">{s.complete ? 'أتممتها اليوم، تقبّل الله' : 'حان وقتها'}</span>
-        <span class="home-card-title">{meta.title}</span>
+        <span class="home-card-label">{s.complete ? t('azkar.done') : t('azkar.due')}</span>
+        <span class="home-card-title">{metaTitle}</span>
         <span class="azkar-widget-progress">
-          <Progress value={s.done} max={s.total} label={meta.title} />
+          <Progress value={s.done} max={s.total} label={metaTitle} />
           <span class="home-card-sub">
-            {arNum(s.done)} من {arNum(s.total)}
+            {t('azkar.progress', { done: arNum(s.done), total: arNum(s.total) })}
           </span>
         </span>
       </span>
@@ -47,14 +49,14 @@ export function HadithWidget() {
   return (
     <a href={h.value.href} class="home-hadith card">
       <span class="home-hadith-head">
-        <Icon name="library" size={18} /> حديث اليوم
+        <Icon name="library" size={18} /> {t('hadith.today')}
         <span class="tag">
-          {h.value.bookName}، الحديث {arNum(h.value.number)}
+          {t('hadith.tag', { book: h.value.bookName, n: arNum(h.value.number) })}
         </span>
       </span>
       <span class="home-hadith-text">{h.value.text}</span>
       <span class="home-hadith-more">
-        اقرأ الحديث كاملًا <Icon name="chevronLeft" size={16} />
+        {t('hadith.more')} <Icon name="chevronLeft" size={16} />
       </span>
     </a>
   );

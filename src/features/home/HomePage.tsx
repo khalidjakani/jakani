@@ -11,11 +11,12 @@ import { chapterAtPage } from '../../quran/layout';
 import { prefs } from '../../state/prefs';
 import { lastRead, streak, todayLog, werdTarget } from '../../state/progress';
 import { ArchLattice, Khatam, StarRule } from '../../ui/art/Ornaments';
-import { GREETING, skyPhase, type SkyPhase } from '../../ui/art/sky';
+import { skyPhase, type SkyPhase } from '../../ui/art/sky';
 import { Skyline, skyStyle } from '../../ui/art/Skyline';
 import { SHELVES } from '../../audio/featured';
 import { Timeline } from '../../audio/Timeline';
-import { NAV, NAV_GROUPS } from '../../layout/nav';
+import { NAV, NAV_GROUPS, navShort, navGroupLabel } from '../../layout/nav';
+import { t } from '../../lib/i18n';
 import { Icon } from '../../ui/Icon';
 import { BannerImage, Ring } from '../../ui/kit';
 import { deviceTimeZone, timeParts } from '../prayer/calc';
@@ -147,10 +148,10 @@ function HomeHero({ season }: { season?: Season }) {
   const left = Math.max(0, (next.time.getTime() - now) / 1000);
   const forced = import.meta.env.DEV ? (new URLSearchParams(location.search).get('sky') as SkyPhase | null) : null;
   const phase = forced ?? skyPhase(next.key, left / 60);
-  const t = timeParts(next.time, loc.tz, prefs.value.hour12);
+  const nextT = timeParts(next.time, loc.tz, prefs.value.hour12);
   // The place keeps another clock than this device (e.g. Berlin seen from Cairo): say so.
   const devT = timeParts(next.time, deviceTimeZone(), prefs.value.hour12);
-  const mine = devT.time !== t.time || devT.period !== t.period ? devT : null;
+  const mine = devT.time !== nextT.time || devT.period !== nextT.period ? devT : null;
   const date = new Date(now);
 
   return (
@@ -164,12 +165,12 @@ function HomeHero({ season }: { season?: Season }) {
         <h1 class="sr-only">تراتيل</h1>
         {/* The streak sits in the greeting's row, so a long greeting wraps instead of hiding it. */}
         <div class="hero-greet-row">
-          <p class="hero-greet hand">{GREETING}</p>
+          <p class="hero-greet hand">{t('greeting')}</p>
           {streak.value > 0 && (
-            <a href="/werd" class="streak-pill" title="أيام متتالية من القراءة أو الذكر">
+            <a href="/werd" class="streak-pill" title={t('werd.streakTitle')}>
               <Icon name="flame" size={16} />
               <span>{arNum(streak.value)}</span>
-              <small>{streak.value === 1 ? 'يوم' : streak.value === 2 ? 'يومان' : streak.value <= 10 ? 'أيام' : 'يومًا'}</small>
+              <small>{streak.value === 1 ? t('streak.unit.one') : streak.value === 2 ? t('streak.unit.two') : streak.value <= 10 ? t('streak.unit.few') : t('streak.unit.many')}</small>
             </a>
           )}
         </div>
@@ -177,15 +178,15 @@ function HomeHero({ season }: { season?: Season }) {
         <p class="hero-sub">{gregorianDate(date)}</p>
         <a href="/prayer" class="hero-prayer">
           <span class="hero-prayer-name">
-            <small>{next.tomorrow ? 'غدًا' : 'الصلاة القادمة'}</small>
+            <small>{next.tomorrow ? t('home.tomorrow') : t('home.nextPrayer')}</small>
             {next.label}
             <span class="hero-prayer-time">
-              {t.time}
-              {t.period && <small> {t.period}</small>}
+              {nextT.time}
+              {nextT.period && <small> {nextT.period}</small>}
             </span>
           </span>
           <span class="hero-prayer-left">
-            <small>بعد</small>
+            <small>{t('home.after')}</small>
             <span role="timer">{Number.isFinite(left) ? countdown(left) : '—'}</span>
           </span>
         </a>
@@ -194,7 +195,7 @@ function HomeHero({ season }: { season?: Season }) {
         </p>
         {mine && (
           <p class="hero-place-tz">
-            <span>بتوقيت {loc.name}</span>، <span>يوافق {mine.time} {mine.period} بتوقيت جهازك</span>
+            <span>{t('home.tzLine', { name: loc.name, time: `${mine.time} ${mine.period}` })}</span>
           </p>
         )}
       </div>
@@ -232,27 +233,27 @@ export default function HomePage() {
         <section class="read-card">
           <ArchLattice scale={1.2} stroke="#d9a032" opacity={0.2} />
           <div class="read-text">
-            <span class="read-kicker">تابع القراءة</span>
-            <h2 class="read-title">سورة {c.ar}</h2>
+            <span class="read-kicker">{t('home.keepReading')}</span>
+            <h2 class="read-title">{t('home.surah', { name: c.ar })}</h2>
             <p class="read-meta">
-              صفحة {arNum(page)}، الجزء {arNum(juzAtPage(page))}
+              {t('home.pageJuz', { page: arNum(page), juz: arNum(juzAtPage(page)) })}
             </p>
             <div class="read-actions">
               <a class="btn btn-saffron" href={`/mushaf/${page}`}>
-                <Icon name="book" size={18} /> افتح المصحف
+                <Icon name="book" size={18} /> {t('home.openMushaf')}
               </a>
               <a class="btn btn-on-deep" href="/werd">
-                وردي
+                {t('home.myWord')}
               </a>
             </div>
           </div>
-          <a href="/werd" class="read-ring" title={`ورد اليوم: ${arNum(read)} من ${arNum(target)} صفحات`}>
+          <a href="/werd" class="read-ring" title={t('werd.title', { read: arNum(read), target: arNum(target) })}>
             <Ring value={read} max={target} size={104} stroke={8}>
               <span class="ring-num">
-                {werdDone ? <Icon name="check" size={28} /> : read ? arNum(read) : <small class="ring-start">ابدأ</small>}
+                {werdDone ? <Icon name="check" size={28} /> : read ? arNum(read) : <small class="ring-start">{t('werd.start')}</small>}
               </span>
             </Ring>
-            <span class="read-ring-label">{werdDone ? 'أتممت ورد اليوم' : `ورد اليوم ${arNum(target)} صفحات`}</span>
+            <span class="read-ring-label">{werdDone ? t('home.werdDone') : t('home.werdToday', { n: arNum(target) })}</span>
           </a>
         </section>
 
@@ -262,8 +263,8 @@ export default function HomePage() {
               <Icon name="play" size={18} />
             </span>
             <span class="home-card-text">
-              <span class="home-card-label">تابع الاستماع</span>
-              <span class="home-card-title">سورة {chapter(session.surah).ar}</span>
+              <span class="home-card-label">{t('home.resumeListen')}</span>
+              <span class="home-card-title">{t('home.surah', { name: chapter(session.surah).ar })}</span>
               {sessionRec && <span class="home-card-sub">{sessionRec.name}</span>}
             </span>
             <Icon name="chevronLeft" size={20} />
@@ -282,7 +283,7 @@ export default function HomePage() {
       <div class="home-reciters">
         <Timeline shelf={SHELVES[0]} compact />
         <a class="home-reciters-more" href="/listen">
-          كل القرّاء والسور <Icon name="chevronLeft" size={16} />
+          {t('home.recitersMore')} <Icon name="chevronLeft" size={16} />
         </a>
       </div>
 
@@ -290,19 +291,19 @@ export default function HomePage() {
 
       <section class="home-sections" aria-labelledby="home-sections-title">
         <h2 class="section-title" id="home-sections-title">
-          أقسام تراتيل
+          {t('home.sections')}
         </h2>
         {SECTIONS.map((g, gi) => (
           <div key={g.id} class="quick-group">
-            <h3 class="quick-group-title">{g.label}</h3>
-            <nav class="quick-grid" aria-label={g.label}>
+            <h3 class="quick-group-title">{navGroupLabel(g.id)}</h3>
+            <nav class="quick-grid" aria-label={navGroupLabel(g.id)}>
               {g.items.map((q, i) => (
                 <a key={q.path} href={q.path} class={`quick-item tone-${TONES[(gi + i) % TONES.length]}`}>
                   <span class="quick-icon">
                     <Icon name={q.icon} size={24} />
                     <Khatam size={10} class="quick-star" />
                   </span>
-                  <span class="quick-label">{q.short ?? q.label}</span>
+                  <span class="quick-label">{navShort(q)}</span>
                   {q.blurb && <small class="quick-hint">{q.blurb}</small>}
                 </a>
               ))}

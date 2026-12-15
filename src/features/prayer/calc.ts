@@ -8,6 +8,7 @@
  */
 import { CalculationMethod, Coordinates, HighLatitudeRule, Madhab, PolarCircleResolution, PrayerTimes, Qibla, SunnahTimes } from 'adhan';
 import { arNum } from '../../lib/arabic';
+import { prayerName } from '../../lib/i18n';
 
 export type PrayerKey = 'fajr' | 'sunrise' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
 /** The five obligatory prayers (sunrise is a time marker, not a prayer). */
@@ -25,9 +26,9 @@ export const PRAYER_NAMES: Record<PrayerKey, string> = {
   isha: 'العشاء',
 };
 
-/** Dhuhr is labelled «الجمعة» on Fridays. */
+/** Localized prayer name; Dhuhr is labelled «الجمعة» on Fridays. */
 export function prayerLabel(key: PrayerKey, friday = false): string {
-  return key === 'dhuhr' && friday ? 'الجمعة' : PRAYER_NAMES[key];
+  return prayerName(key, friday);
 }
 
 export type MethodKey =

@@ -5,6 +5,7 @@
  * prompt; never overrides a location the user already chose.
  */
 import { fetchJSON } from '../../lib/net';
+import { applyAutoLocale } from '../../lib/i18n';
 import { toast } from '../../ui/toast';
 import type { PrayerLocation } from './geo';
 import { savedLocation, setLocation } from './prayer-state';
@@ -65,6 +66,7 @@ export async function autoDetectLocation(): Promise<void> {
     return; // offline or rate-limited: the default (الدار البيضاء) stands
   }
   if (ip.success === false) return;
+  applyAutoLocale(ip.country_code);
   const lat = Number(ip.latitude);
   const lon = Number(ip.longitude);
   const tz = ip.timezone?.id ?? '';

@@ -1001,3 +1001,13 @@ input[type='range']::-moz-range-thumb {
 .atl-new .btn {
   flex: none;
 }
+
+/* Language switcher in the top bar: shows the active locale, cycles ar → fr → en */
+.lang-btn {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.lang-btn-text {
+  line-height: 1;
+}

@@ -1,4 +1,5 @@
 import { signal } from '@preact/signals';
+import { t } from '../lib/i18n';
 import { Icon } from '../ui/Icon';
 
 /** Set by main.tsx when a new service worker is waiting. */
@@ -16,16 +17,16 @@ export function UpdateBanner() {
       {updateReady.value && (
         <div class="banner" role="status">
           <Icon name="download" size={18} />
-          <span>نسخة جديدة من تراتيل جاهزة.</span>
+          <span>{t('banner.updateReady')}</span>
           <button class="btn btn-sm" onClick={() => updateReady.value?.()}>
-            تحديث الآن
+            {t('banner.updateNow')}
           </button>
         </div>
       )}
       {offline.value && (
         <div class="banner muted" role="status">
           <Icon name="wifiOff" size={18} />
-          <span>أنت غير متصل. المصحف والأذكار والمواقيت تعمل كالمعتاد.</span>
+          <span>{t('banner.offline')}</span>
         </div>
       )}
     </>

@@ -1,4 +1,5 @@
 import type { IconName } from '../ui/Icon';
+import { t } from '../lib/i18n';
 
 export type NavGroup = 'quran' | 'worship' | 'more';
 
@@ -89,4 +90,19 @@ const matches = (path: string, current: string) =>
 export function isActive(path: string, current: string): boolean {
   if (!matches(path, current)) return false;
   return !NAV.some((n) => n.path.length > path.length && n.path.startsWith(path) && matches(n.path, current));
+}
+
+const slug = (path: string) => (path === '/' ? 'home' : path.slice(1).replace(/\//g, '.'));
+
+/** Localized label for nav chrome; falls back to the Arabic label. */
+export function navLabel(n: NavItem): string {
+  return t(`nav.${slug(n.path)}`);
+}
+/** Localized short label (bottom bar / small slots); falls back to the label. */
+export function navShort(n: NavItem): string {
+  if (!n.short) return navLabel(n);
+  return t(`navShort.${slug(n.path)}`);
+}
+export function navGroupLabel(id: NavGroup): string {
+  return t(`navGroup.${id}`);
 }

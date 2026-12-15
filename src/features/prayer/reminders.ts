@@ -3,6 +3,7 @@
  * no background sync. Idempotent — call `startPrayerReminders()` from any screen.
  */
 import { timeOfDay } from '../../lib/format';
+import { t, uiLocale } from '../../lib/i18n';
 import { prefs } from '../../state/prefs';
 import { toast } from '../../ui/toast';
 import { pushCoversPrayers } from '../notify/state';
@@ -25,7 +26,8 @@ export function notificationPermission(): NotificationPermission | 'unsupported'
 
 async function show(title: string, body: string, tag: string) {
   if (notificationPermission() !== 'granted') return;
-  const opts: NotificationOptions = { body, tag, lang: 'ar', dir: 'rtl', icon: '/icons/icon-192.png', badge: '/icons/icon-192.png' };
+  const lang = uiLocale.value;
+  const opts: NotificationOptions = { body, tag, lang, dir: lang === 'ar' ? 'rtl' : 'ltr', icon: '/icons/icon-192.png', badge: '/icons/icon-192.png' };
   try {
     // Android Chrome only allows notifications through the service worker.
     const reg = await navigator.serviceWorker?.getRegistration();
@@ -54,15 +56,15 @@ function check(lastCheck: number, now: number) {
   for (const ymd of [addDaysYMD(today, -1), today]) {
     const day = computeDay(loc, settings, ymd, false);
     for (const key of SALAH_KEYS) {
-      const t = day.times[key];
-      if (!isValidDate(t)) continue;
-      const at = t.getTime();
+      const prayerTime = day.times[key];
+      if (!isValidDate(prayerTime)) continue;
+      const at = prayerTime.getTime();
       const id = `${ymdKey(ymd)}:${key}`;
       if (at > lastCheck && at <= now && now - at < LATE_MS && !fired.has(id)) {
         fired.add(id);
-        const text = `حان الآن وقت صلاة ${prayerLabel(key, day.friday)}`;
+        const text = t('prayer.timeNow', { prayer: prayerLabel(key, day.friday) });
         toast(text, undefined, 8000);
-        void show(text, `${timeOfDay(t, loc.tz, prefs.value.hour12)}، ${loc.name}`, `prayer-${key}`);
+        void show(text, `${timeOfDay(prayerTime, loc.tz, prefs.value.hour12)}، ${loc.name}`, `prayer-${key}`);
       }
     }
   }

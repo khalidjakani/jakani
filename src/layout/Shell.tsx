@@ -12,7 +12,8 @@ import { Toaster } from '../ui/toast';
 import { FullPlayer } from './FullPlayer';
 import { InstallBanner } from './InstallBanner';
 import { MiniPlayer } from './MiniPlayer';
-import { NAV, NAV_GROUPS, isActive } from './nav';
+import { NAV, NAV_GROUPS, isActive, navLabel, navShort, navGroupLabel } from './nav';
+import { t, uiLocale, cycleLocale } from '../lib/i18n';
 import { SiteFooter } from './SiteFooter';
 import { UpdateBanner } from './UpdateBanner';
 
@@ -72,15 +73,15 @@ export function Shell({ children }: { children: ComponentChildren }) {
   return (
     <div class={`app${track.value ? ' has-player' : ''}${immersive ? ' immersive' : ''}${scrolled.value ? ' is-scrolled' : ''}`}>
       <a class="skip-link" href="#main">
-        تخطَّ إلى المحتوى
+        {t('skip.content')}
       </a>
 
-      <aside class="sidebar" aria-label="التنقل الرئيسي">
+      <aside class="sidebar" aria-label={t('nav.mainNav')}>
         <Brand size={40} />
         <nav class="side-nav">
           {NAV_GROUPS.map((g) => (
             <div class="side-group" key={g.id}>
-              <p class="side-group-label">{g.label}</p>
+              <p class="side-group-label">{navGroupLabel(g.id)}</p>
               {NAV.filter((n) => n.group === g.id).map((n) => {
                 const on = isActive(n.path, path);
                 return (
@@ -88,7 +89,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
                     <span class="side-icon">
                       <Icon name={n.icon} size={19} />
                     </span>
-                    <span>{n.label}</span>
+                    <span>{navLabel(n)}</span>
                   </a>
                 );
               })}
@@ -104,6 +105,9 @@ export function Shell({ children }: { children: ComponentChildren }) {
       <header class="topbar">
         <Brand size={32} />
         <div class="topbar-actions">
+          <button class="icon-btn lang-btn" onClick={() => cycleLocale()} aria-label={t('topbar.lang')} title={t('topbar.lang')}>
+            <span class="lang-btn-text">{uiLocale.value.toUpperCase()}</span>
+          </button>
           <a href="/search" class="icon-btn" aria-label="البحث في القرآن">
             <Icon name="search" size={21} />
           </a>
@@ -123,7 +127,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
       <MiniPlayer />
       <FullPlayer />
 
-      <nav class="bottombar" aria-label="التنقل">
+      <nav class="bottombar" aria-label={t('nav.tabs')}>
         {primary.map((n) => {
           const on = isActive(n.path, path);
           return (
@@ -131,7 +135,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
               <span class="bottom-icon">
                 <Icon name={n.icon} size={22} />
               </span>
-              <span>{n.short ?? n.label}</span>
+              <span>{navShort(n)}</span>
             </a>
           );
         })}
@@ -143,17 +147,17 @@ export function Shell({ children }: { children: ComponentChildren }) {
           <span class="bottom-icon">
             <Icon name="grid" size={22} />
           </span>
-          <span>المزيد</span>
+          <span>{t('nav.more')}</span>
         </button>
       </nav>
 
-      <Sheet open={moreOpen.value} onClose={() => (moreOpen.value = false)} title="كل الأقسام">
+      <Sheet open={moreOpen.value} onClose={() => (moreOpen.value = false)} title={t('nav.allSections')}>
         {NAV_GROUPS.map((g) => {
           const items = secondary.filter((n) => n.group === g.id);
           if (!items.length) return null;
           return (
             <section class="more-group" key={g.id}>
-              <h3 class="more-group-label">{g.label}</h3>
+              <h3 class="more-group-label">{navGroupLabel(g.id)}</h3>
               <div class="more-grid">
                 {items.map((n) => (
                   <button
@@ -168,7 +172,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
                       <Icon name={n.icon} size={22} />
                     </span>
                     <span class="more-text">
-                      <strong>{n.short ?? n.label}</strong>
+                      <strong>{navShort(n)}</strong>
                       {n.blurb && <small>{n.blurb}</small>}
                     </span>
                   </button>

@@ -4,6 +4,7 @@
  * Hidden once the app is installed, or for two weeks after «لاحقاً».
  */
 import { canPrompt, dismissInstallBanner, dismissedAt, installed, isIOS, isStandalone, promptInstall, SNOOZE_MS } from '../lib/install';
+import { t } from '../lib/i18n';
 import { Icon } from '../ui/Icon';
 
 export function InstallBanner() {
@@ -20,23 +21,14 @@ export function InstallBanner() {
         <Icon name="download" size={20} />
       </span>
       <span class="install-text">
-        {ios ? (
-          <>
-            ثبّت <b>تراتيل</b> على شاشتك الرئيسية كأي تطبيق: اضغط زر <b>المشاركة</b> بالأسفل ثم اختر{' '}
-            <b>«أضف إلى الشاشة الرئيسية»</b>.
-          </>
-        ) : (
-          <>
-            ثبّت <b>تراتيل</b> على هاتفك كتطبيق — تظهر أيقونته في شاشتك الرئيسية ويعمل بدون إنترنت.
-          </>
-        )}
+        {ios ? t('install.ios') : t('install.text')}
       </span>
       {!ios && (
         <button class="install-btn" onClick={() => void promptInstall()}>
-          تثبيت
+          {t('install.button')}
         </button>
       )}
-      <button class="install-close" onClick={dismissInstallBanner} aria-label="لاحقاً، لا تظهر الآن">
+      <button class="install-close" onClick={dismissInstallBanner} aria-label={t('install.later')}>
         <Icon name="x" size={18} />
       </button>
     </div>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { arNum } from '../../lib/arabic';
 import { countdown, gregorianDate, hijriDate, timeOfDay } from '../../lib/format';
 import { prefs } from '../../state/prefs';
+import { t } from '../../lib/i18n';
 import { Icon } from '../../ui/Icon';
 import { PageHeader } from '../../ui/kit';
 import { skyPhase } from '../../ui/art/sky';
@@ -46,8 +47,8 @@ function HeroTimer({ next, onDone }: { next: NextPrayer; onDone: () => void }) {
 
   return (
     <div class="pr-hero-timer">
-      <span class="pr-hero-kicker">متبقٍّ على الأذان</span>
-      <span class="pr-hero-count" role="timer" aria-label={`متبقٍّ ${Number.isFinite(left) ? countdown(left) : ''}`}>
+      <span class="pr-hero-kicker">{t('prayer.heroRemain')}</span>
+      <span class="pr-hero-count" role="timer" aria-label={`${t('prayer.heroRemain')} ${Number.isFinite(left) ? countdown(left) : ''}`}>
         {Number.isFinite(left) ? countdown(left) : '—'}
       </span>
       <div class="pr-hero-bar" aria-hidden="true">
@@ -79,8 +80,8 @@ function TimeCard({ k, day, next, tz, hour12 }: { k: PrayerKey; day: DayTimes; n
       </span>
       <span class="pr-time-name">{prayerLabel(k, day.friday)}</span>
       <TimeText date={day.times[k]} tz={tz} hour12={hour12} />
-      {isNext && <span class="tag tag-primary pr-time-tag">القادمة</span>}
-      {isCurrent && <span class="tag tag-accent pr-time-tag">الوقت الحالي</span>}
+      {isNext && <span class="tag tag-primary pr-time-tag">{t('prayer.next')}</span>}
+      {isCurrent && <span class="tag tag-accent pr-time-tag">{t('prayer.current')}</span>}
     </li>
   );
 }
@@ -119,15 +120,15 @@ export default function PrayerPage() {
   return (
     <div class="pr-page">
       <PageHeader
-        title="مواقيت الصلاة"
-        subtitle="تُحسب على جهازك وتعمل دون اتصال"
+        title={t('prayer.pageTitle')}
+        subtitle={t('prayer.subtitle')}
         actions={
           <>
             <button class="btn btn-ghost" onClick={() => setSheet('month')} aria-haspopup="dialog">
-              <Icon name="calendar" size={18} /> جدول الشهر
+              <Icon name="calendar" size={18} /> {t('prayer.monthTable')}
             </button>
             <button class="btn btn-ghost" onClick={() => setSheet('settings')} aria-haspopup="dialog">
-              <Icon name="sliders" size={18} /> الإعدادات
+              <Icon name="sliders" size={18} /> {t('prayer.settings')}
             </button>
           </>
         }
@@ -139,10 +140,10 @@ export default function PrayerPage() {
             <Icon name="mapPin" size={20} />
           </span>
           <p>
-            <strong>تُعرض مواقيت الدار البيضاء افتراضيًا.</strong> حدِّد موقعك لتحصل على مواقيت دقيقة لمدينتك.
+            {t('prayer.defaultHint', { name: loc.name })}
           </p>
           <button class="btn" onClick={() => setSheet('location')} aria-haspopup="dialog">
-            حدِّد موقعي
+            {t('prayer.setLocation')}
           </button>
         </div>
       )}
@@ -157,11 +158,11 @@ export default function PrayerPage() {
             class="pr-hero-place"
             onClick={() => setSheet('location')}
             aria-haspopup="dialog"
-            aria-label={`الموقع: ${placeLabel(loc)}. تغيير الموقع`}
+            aria-label={t('prayer.locationAria', { name: placeLabel(loc) })}
           >
             <Icon name="mapPin" size={18} />
             <span>{placeLabel(loc)}</span>
-            <span class="pr-hero-change">تغيير</span>
+            <span class="pr-hero-change">{t('prayer.change')}</span>
           </button>
           <div class="pr-hero-dates">
             <span class="pr-hero-hijri">{hijriDate(now, prefs.value.hijriAdjust, loc.tz)}</span>
@@ -171,7 +172,7 @@ export default function PrayerPage() {
 
         <div class="pr-hero-main">
           <div class="pr-hero-next" aria-live="polite" aria-atomic="true">
-            <span class="pr-hero-kicker">{next.tomorrow ? 'الصلاة القادمة، غدًا' : 'الصلاة القادمة'}</span>
+            <span class="pr-hero-kicker">{next.tomorrow ? t('prayer.nextKickerTomorrow') : t('prayer.nextKicker')}</span>
             <h2 id="pr-next-title" class="pr-hero-name">
               {next.label}
             </h2>
@@ -180,7 +181,7 @@ export default function PrayerPage() {
             </span>
             {deviceTime && (
               <span class="pr-hero-local">
-                <span>بتوقيت {loc.name}</span>، <span>يوافق {deviceTime.time} {deviceTime.period} بتوقيت جهازك</span>
+                <span>{t('home.tzLine', { name: loc.name, time: `${deviceTime.time} ${deviceTime.period}` })}</span>
               </span>
             )}
           </div>
@@ -196,10 +197,10 @@ export default function PrayerPage() {
       </section>
 
       <h2 class="section-title">
-        <span>مواقيت اليوم</span>
+        <span>{t('prayer.todayTimes')}</span>
         <span class="pr-method-line">{methodInfo(effectiveMethod.value).name}</span>
       </h2>
-      <ol class="pr-times" aria-label="مواقيت اليوم">
+      <ol class="pr-times" aria-label={t('prayer.todayTimes')}>
         {TIME_KEYS.map((k) => (
           <TimeCard key={k} k={k} day={day} next={next} tz={loc.tz} hour12={hour12} />
         ))}
