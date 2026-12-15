@@ -59,7 +59,7 @@ function useOnline() {
 function Offline() {
   return (
     <p class="lib-offline" role="status">
-      <Icon name="info" size={18} /> الدروس تحتاج إلى اتصال بالإنترنت، أما بقية تراتيل فتعمل دونه.
+      <Icon name="info" size={18} /> الدروس تحتاج إلى اتصال بالإنترنت، أما بقية إسلام وجدة فتعمل دونه.
     </p>
   );
 }

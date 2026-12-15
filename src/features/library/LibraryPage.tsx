@@ -206,7 +206,7 @@ export default function LibraryPage() {
 
       {!online.value && (
         <p class="lib-offline" role="status">
-          <Icon name="info" size={18} /> المقاطع تحتاج إلى اتصال بالإنترنت، أما بقية تراتيل فتعمل دونه.
+          <Icon name="info" size={18} /> المقاطع تحتاج إلى اتصال بالإنترنت، أما بقية إسلام وجدة فتعمل دونه.
         </p>
       )}
 

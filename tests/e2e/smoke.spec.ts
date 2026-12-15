@@ -1039,13 +1039,13 @@ test.describe('review fixes (December 2026)', () => {
   test('a wrong surah or azkar address is «not found», and each page names the tab', async ({ page }) => {
     await page.goto('/tafsir/115');
     await expect(page.getByText('الصفحة غير موجودة')).toBeVisible();
-    await expect(page).toHaveTitle('الصفحة غير موجودة — تراتيل');
+    await expect(page).toHaveTitle('الصفحة غير موجودة — إسلام وجدة');
     await page.goto('/azkar/foo');
     await expect(page.getByText('الصفحة غير موجودة')).toBeVisible();
     await page.goto('/tafsir/2');
-    await expect(page).toHaveTitle('تفسير سورة البقرة — تراتيل');
+    await expect(page).toHaveTitle('تفسير سورة البقرة — إسلام وجدة');
     await page.goto('/qibla');
-    await expect(page).toHaveTitle('اتجاه القبلة — تراتيل');
+    await expect(page).toHaveTitle('اتجاه القبلة — إسلام وجدة');
   });
 
   test('the Hafs page carries its real text for screen readers and the keyboard', async ({ page }) => {
@@ -1121,7 +1121,7 @@ test.describe('review fixes (December 2026)', () => {
 
   test('the mushaf tab names the page in the address, and a phone shows the whole juz and hizb line', async ({ page }, info) => {
     await page.goto('/mushaf/50');
-    await expect(page).toHaveTitle('سورة آل عمران، صفحة 50 — تراتيل');
+    await expect(page).toHaveTitle('سورة آل عمران، صفحة 50 — إسلام وجدة');
     if (info.project.name !== 'mobile') return;
     await page.goto('/mushaf/530');
     const meta = page.locator('.mushaf-meta');
@@ -1141,7 +1141,7 @@ test.describe('review fixes (December 2026)', () => {
   test('the home page heading names the app, not the date', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).toHaveText('تراتيل');
+    await expect(page.locator('h1')).toHaveText('إسلام وجدة');
     await expect(page.locator('.hero-date')).toBeVisible();
   });
 });

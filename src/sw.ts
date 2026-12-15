@@ -67,7 +67,7 @@ self.addEventListener('push', (event) => {
     timestamp: msg.ts,
     data: { url: typeof msg.url === 'string' && msg.url.startsWith('/') ? msg.url : '/' },
   } as NotificationOptions;
-  event.waitUntil(self.registration.showNotification(msg.title || 'تراتيل', options));
+  event.waitUntil(self.registration.showNotification(msg.title || 'إسلام وجدة', options));
 });
 
 // The browser replaced the subscription (expiry, key rotation): hand the new one to the server.

@@ -201,7 +201,7 @@ export function DataSection({ ask }: { ask: Ask }) {
           <>
             <div class="set-usage">
               <span>
-                يستخدم تراتيل <b>{bytes(u.usage)}</b>
+                يستخدم إسلام وجدة <b>{bytes(u.usage)}</b>
                 {u.quota > 0 && <> من أصل {bytes(u.quota)} متاحة</>}
               </span>
             </div>
@@ -260,7 +260,7 @@ export function DataSection({ ask }: { ask: Ask }) {
               </p>
             ) : (
               <p>
-                <b>لا يمكن التراجع عن هذا.</b> هل تريد فعلاً مسح كل بيانات تراتيل على هذا الجهاز؟
+                <b>لا يمكن التراجع عن هذا.</b> هل تريد فعلاً مسح كل بيانات إسلام وجدة على هذا الجهاز؟
               </p>
             )}
           </div>

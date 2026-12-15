@@ -210,7 +210,7 @@ function Linked({ st, ask }: { st: SyncState; ask: Ask }) {
     const url = pairLink(code);
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'ربط تراتيل', text: 'افتح هذا الرابط على جهازك الآخر لربط تراتيل', url });
+        await navigator.share({ title: 'ربط إسلام وجدة', text: 'افتح هذا الرابط على جهازك الآخر لربط إسلام وجدة', url });
         return;
       } catch {
         /* closed, or not allowed: copy instead */
@@ -289,7 +289,7 @@ function Linked({ st, ask }: { st: SyncState; ask: Ask }) {
         {!pair.value || expired ? (
           <>
             <span class="setting-hint">
-              أنشئ كود ربط، ثم افتح تراتيل على الجهاز الآخر واكتبه في الإعدادات ← المزامنة. يصلح الكود مرة واحدة خلال عشر
+              أنشئ كود ربط، ثم افتح إسلام وجدة على الجهاز الآخر واكتبه في الإعدادات ← المزامنة. يصلح الكود مرة واحدة خلال عشر
               دقائق.
             </span>
             <div class="set-actions">
@@ -311,7 +311,7 @@ function Linked({ st, ask }: { st: SyncState; ask: Ask }) {
                   {formatCode(pair.value.code)}
                 </output>
                 <span class="setting-hint">
-                  صالح حتى {timeOfDay(new Date(pair.value.expires), undefined, prefs.value.hour12)}، ومرة واحدة. إن كان تراتيل مثبّتًا
+                  صالح حتى {timeOfDay(new Date(pair.value.expires), undefined, prefs.value.hour12)}، ومرة واحدة. إن كان إسلام وجدة مثبّتًا
                   على الجهاز الآخر فافتحه واكتب الكود فيه، فالرمز قد يفتح الرابط في المتصفح.
                 </span>
               </div>

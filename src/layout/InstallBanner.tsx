@@ -1,5 +1,5 @@
 /**
- * The top «ثبّت تراتيل» banner. Chromium: a button that opens the install
+ * The top «ثبّت إسلام وجدة» banner. Chromium: a button that opens the install
  * dialog; iOS: the two steps (there is no programmatic prompt there).
  * Hidden once the app is installed, or for two weeks after «لاحقاً».
  */

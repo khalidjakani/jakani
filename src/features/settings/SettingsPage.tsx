@@ -31,7 +31,7 @@ const SECTIONS: { id: string; label: string; icon: IconName }[] = [
   { id: 'set-interaction', label: 'التفاعل', icon: 'zap' },
   { id: 'set-sync', label: 'المزامنة', icon: 'refresh' },
   { id: 'set-data', label: 'البيانات', icon: 'layers' },
-  { id: 'set-about', label: 'حول تراتيل', icon: 'info' },
+  { id: 'set-about', label: 'حول إسلام وجدة', icon: 'info' },
 ];
 
 const FATIHA_2 = 'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ';
@@ -71,7 +71,7 @@ export default function SettingsPage() {
 
   return (
     <div class="set">
-      <PageHeader title="الإعدادات" subtitle="خصّص تراتيل كما يناسبك، وتُحفظ اختياراتك على هذا الجهاز" />
+      <PageHeader title="الإعدادات" subtitle="خصّص إسلام وجدة كما يناسبك، وتُحفظ اختياراتك على هذا الجهاز" />
       <div class="set-layout">
         <nav class="set-toc" aria-label="أقسام الإعدادات">
           {SECTIONS.map((s) => (
@@ -259,7 +259,7 @@ function AppearanceSection() {
           display={pct(p.fontScale)}
           onInput={(v) => setPref('fontScale', round2(v))}
         />
-        <p class="set-preview">هكذا يظهر النص في تراتيل: القوائم والأزرار والشروح.</p>
+        <p class="set-preview">هكذا يظهر النص في إسلام وجدة: القوائم والأزرار والشروح.</p>
         {p.fontScale !== DEFAULT_PREFS.fontScale && (
           <button class="set-reset" onClick={() => setPref('fontScale', DEFAULT_PREFS.fontScale)}>
             <Icon name="refresh" size={14} /> الحجم الافتراضي
@@ -445,7 +445,7 @@ function TimeSection() {
   );
 }
 
-/* ── حول تراتيل ─────────────────────────────────────────────────────────── */
+/* ── حول إسلام وجدة ─────────────────────────────────────────────────────────── */
 
 const CREDITS: { what: string; who: ComponentChildren }[] = [
   {
@@ -664,7 +664,7 @@ function AboutSection() {
           <Mark size={40} />
         </span>
         <div>
-          <p class="set-about-name hand">تراتيل</p>
+          <p class="set-about-name hand">إسلام وجدة</p>
           <p class="setting-hint">الإصدار {arNum(APP_VERSION)}، مجاني ومفتوح المصدر، بلا إعلانات</p>
         </div>
       </div>

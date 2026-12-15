@@ -192,7 +192,7 @@ describe('city search', () => {
 
 describe('tab title', () => {
   it('names the page, or the app on the home page', () => {
-    expect(titleFor('التفسير والتسميع')).toBe('التفسير والتسميع — تراتيل');
+    expect(titleFor('التفسير والتسميع')).toBe('التفسير والتسميع — إسلام وجدة');
     expect(titleFor(null)).toBe(APP_TITLE);
   });
 });

@@ -76,10 +76,10 @@ export function parseBackup(text: string): ParseResult {
   } catch {
     return fail('الملف ليس بصيغة صحيحة.');
   }
-  if (!isObject(v) || v.app !== APP_ID) return fail('هذا الملف ليس نسخة احتياطية من تراتيل.');
+  if (!isObject(v) || v.app !== APP_ID) return fail('هذا الملف ليس نسخة احتياطية من إسلام وجدة.');
   if (typeof v.version !== 'string' || !/^\d+\.\d+/.test(v.version)) return fail('إصدار النسخة غير معروف.');
   if (Number.parseInt(v.version, 10) > Number.parseInt(APP_VERSION, 10)) {
-    return fail('هذه النسخة من إصدار أحدث من تراتيل. حدّث التطبيق ثم أعد المحاولة.');
+    return fail('هذه النسخة من إصدار أحدث من إسلام وجدة. حدّث التطبيق ثم أعد المحاولة.');
   }
   if (!isObject(v.data)) return fail('محتوى النسخة غير صالح.');
   const entries = Object.entries(v.data);

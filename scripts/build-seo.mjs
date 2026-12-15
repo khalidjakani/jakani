@@ -30,7 +30,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 const SITE_JSON = JSON.parse(readFileSync(join(ROOT, 'src/data/site.json'), 'utf8'));
 export const SITE = SITE_JSON.url.replace(/\/$/, '');
-const APP_TITLE = 'تراتيل — المصحف والتلاوة والأذكار';
+const APP_TITLE = 'إسلام وجدة — المصحف والتلاوة والأذكار';
 
 const json = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const DIGITS = '٠١٢٣٤٥٦٧٨٩';
@@ -76,8 +76,8 @@ const surahOf = (id) => chapters[id - 1];
 const placeWord = (c) => (c.place === 'makkah' ? 'مكية' : 'مدنية');
 const juzOfPage = (p) => [...meta.juz].reverse().find((j) => j.page <= p).juz;
 
-/** The tab title the app shows: «<page> — تراتيل», or the app's name on the home page. */
-const tabTitle = (t) => (t ? `${t} — تراتيل` : APP_TITLE);
+/** The tab title the app shows: «<page> — إسلام وجدة», or the app's name on the home page. */
+const tabTitle = (t) => (t ? `${t} — إسلام وجدة` : APP_TITLE);
 
 // ── Shared pieces of page text ───────────────────────────────────────────────
 const SECTIONS = [
@@ -96,12 +96,12 @@ const SECTIONS = [
   ['/sahaba', 'سير الصحابة'],
   ['/radio', 'إذاعات القرآن الكريم'],
 ];
-const sectionsNav = `<nav class="seo-sections" aria-label="أقسام تراتيل">${list(SECTIONS.map(([h, t]) => link(h, t)))}</nav>`;
+const sectionsNav = `<nav class="seo-sections" aria-label="أقسام إسلام وجدة">${list(SECTIONS.map(([h, t]) => link(h, t)))}</nav>`;
 const surahLinks = (href) => list(chapters.map((c) => link(href(c), `سورة ${c.ar}`)));
 
 // ── Pages ────────────────────────────────────────────────────────────────────
 /**
- * Each page: path, title (as in the tab, without « — تراتيل»), description, breadcrumbs
+ * Each page: path, title (as in the tab, without « — إسلام وجدة»), description, breadcrumbs
  * (name/path pairs after the home page), h1, body HTML, whether it goes in the sitemap, and
  * the canonical path when it is not the page's own.
  */
@@ -113,8 +113,8 @@ add({
   path: '/',
   title: null,
   description:
-    'تراتيل: تطبيق إسلامي مجاني ومفتوح المصدر. مصحف المدينة بخط واضح، تلاوات لأكثر من ٢٠٠ قارئ مع تظليل الآية، التفسير، الأذكار، مواقيت الصلاة والقبلة، ويعمل بدون إنترنت.',
-  h1: 'تراتيل',
+    'إسلام وجدة: تطبيق إسلامي مجاني ومفتوح المصدر. مصحف المدينة بخط واضح، تلاوات لأكثر من ٢٠٠ قارئ مع تظليل الآية، التفسير، الأذكار، مواقيت الصلاة والقبلة، ويعمل بدون إنترنت.',
+  h1: 'إسلام وجدة',
   body:
     `<p>المصحف والتلاوة والتفسير والأذكار ومواقيت الصلاة في تطبيق واحد مجاني بلا إعلانات، يعمل على الهاتف والحاسوب ويُثبَّت كتطبيق.</p>` +
     `<h2>سور القرآن الكريم وتفسيرها</h2>${surahLinks((c) => `/tafsir/${c.id}`)}`,
@@ -167,7 +167,7 @@ const TOOLS = [
   ['/qibla', 'اتجاه القبلة', 'اعرف اتجاه القبلة من مكانك بالبوصلة في هاتفك أو على الخريطة.'],
   ['/tasbeeh', 'السبحة', 'سبحة إلكترونية: عدّاد بلمسة واحدة للتسبيح والتحميد والتكبير والاستغفار.'],
   ['/radio', 'إذاعات القرآن الكريم', 'استمع إلى إذاعات القرآن الكريم بثًّا مباشرًا: إذاعة القرآن الكريم من القاهرة ومن السعودية، وإذاعة الشارقة، والزيتونة، والجزائر، وغيرها.'],
-  ['/library', 'المكتبة المرئية', 'المكتبة المرئية في تراتيل: تلاوات ودروس وخطب مختارة.'],
+  ['/library', 'المكتبة المرئية', 'المكتبة المرئية في إسلام وجدة: تلاوات ودروس وخطب مختارة.'],
   ['/werd', 'الورد والإنجازات', 'خطة لختم القرآن وخطة للحفظ، مع متابعة الورد اليومي وسلسلة الأيام والإنجازات.'],
 ];
 for (const [path, title, description] of TOOLS) {
@@ -176,7 +176,7 @@ for (const [path, title, description] of TOOLS) {
 add({
   path: '/settings',
   title: 'الإعدادات',
-  description: 'إعدادات تراتيل: المظهر والخط والقارئ والتنبيهات.',
+  description: 'إعدادات إسلام وجدة: المظهر والخط والقارئ والتنبيهات.',
   crumbs: [['الإعدادات', '/settings']],
   h1: 'الإعدادات',
   body: '',
@@ -285,7 +285,7 @@ for (const b of hadithBooks) {
   add({
     path: `/hadith/${b.slug}`,
     title: b.name,
-    description: `${b.name}، ${by}: عدد أحاديثه ${ar(b.count)}. اقرأ أحاديثه وابحث فيها في تراتيل.`,
+    description: `${b.name}، ${by}: عدد أحاديثه ${ar(b.count)}. اقرأ أحاديثه وابحث فيها في إسلام وجدة.`,
     crumbs: [
       ['الأحاديث', '/hadith'],
       [b.name, `/hadith/${b.slug}`],
@@ -452,8 +452,8 @@ const ld = (data) => `<script type="application/ld+json">${JSON.stringify(data).
 const WEBSITE = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'تراتيل',
-  alternateName: ['Taratil', 'تراتيل — المصحف والتلاوة والأذكار'],
+  name: 'إسلام وجدة',
+  alternateName: ['Islam Oujda', 'إسلام وجدة — المصحف والتلاوة والأذكار'],
   url: `${SITE}/`,
   inLanguage: 'ar',
   description: pages[0].description,
@@ -462,7 +462,7 @@ const WEBSITE = {
 function render(page) {
   const url = page.path === '/' ? `${SITE}/` : `${SITE}${page.canonical ?? page.path}`;
   const title = tabTitle(page.title);
-  const crumbs = [['تراتيل', '/'], ...page.crumbs];
+  const crumbs = [['إسلام وجدة', '/'], ...page.crumbs];
   const breadcrumbLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

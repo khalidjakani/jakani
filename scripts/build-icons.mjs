@@ -50,7 +50,7 @@ const og = `<!doctype html><html dir="rtl"><head><style>
 body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:#f4eee1;color:#1d1b2c;font-family:Readex,sans-serif}
 .field{position:absolute;inset:0 auto 0 0;width:640px;height:630px;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent)}
 .copy{position:absolute;inset-inline-start:84px;top:150px;width:580px}
-h1{font-family:Ruqaa,serif;font-weight:700;font-size:190px;line-height:1;margin:0}
+h1{font-family:Ruqaa,serif;font-weight:700;font-size:138px;line-height:1.15;margin:0;white-space:nowrap}
 .rule{display:flex;align-items:center;gap:14px;margin:26px 0 22px}
 .rule i{flex:1;height:2px;background:#d9a032;opacity:.7}
 .rule svg{flex:none}
@@ -60,7 +60,7 @@ small{display:block;margin-top:18px;font-size:24px;font-weight:400;color:#4a4760
 </style></head><body>
 <svg class="field" viewBox="0 0 640 630"><defs><pattern id="arches" width="${40 * FIELD_SCALE}" height="${28 * FIELD_SCALE}" patternUnits="userSpaceOnUse"><path d="${ARCH_SCALES}" transform="scale(${FIELD_SCALE})" fill="none" stroke="#26429b" stroke-width="${1.5 / FIELD_SCALE}"/></pattern></defs><rect width="640" height="630" fill="url(#arches)" opacity=".11"/></svg>
 <div class="copy">
-  <h1>تراتيل</h1>
+  <h1>إسلام وجدة</h1>
   <div class="rule"><i></i><svg width="26" height="26" viewBox="-13 -13 26 26"><path d="${star(0, 0, 12)}" fill="#d9a032"/></svg><i></i></div>
   <p>المصحف · التلاوة · التفسير · الأذكار · المواقيت</p>
   <small>مجاني، بلا إعلانات، ويعمل دون اتصال</small>
@@ -75,7 +75,7 @@ const badge = `<!doctype html><html><body style="margin:0;background:transparent
   .replace(/stroke="#[0-9a-f]{6}"/gi, 'stroke="#fff"')
   .replace(/stroke-width="4.6"/, 'stroke-width="5.4"')}</svg></body></html>`;
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : undefined);
 const page = await browser.newPage();
 if (process.argv.includes('--badge')) {
   await page.setViewportSize({ width: 96, height: 96 });

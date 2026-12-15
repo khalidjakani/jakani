@@ -28,9 +28,9 @@ export function Mark({ size = 32, star = 'var(--saffron)', class: cls }: { size?
 /** Mark + handwritten wordmark. */
 export function Brand({ size = 34, href = '/', class: cls }: { size?: number; href?: string; class?: string }) {
   return (
-    <a href={href} class={`brand${cls ? ` ${cls}` : ''}`} aria-label="تراتيل — الرئيسية">
+    <a href={href} class={`brand${cls ? ` ${cls}` : ''}`} aria-label="إسلام وجدة — الرئيسية">
       <Mark size={size} />
-      <span class="brand-name">تراتيل</span>
+      <span class="brand-name">إسلام وجدة</span>
     </a>
   );
 }

@@ -1,15 +1,15 @@
 /**
- * The browser tab's title: «<page> — تراتيل». The shell sets the section's name; a page
+ * The browser tab's title: «<page> — إسلام وجدة». The shell sets the section's name; a page
  * with more to say (a surah, a book) sets its own while it is shown.
  */
 import { signal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
-export const APP_TITLE = 'تراتيل — المصحف والتلاوة والأذكار';
+export const APP_TITLE = 'إسلام وجدة — المصحف والتلاوة والأذكار';
 export const pageTitle = signal<string | null>(null);
 
 export function titleFor(page: string | null | undefined): string {
-  return page ? `${page} — تراتيل` : APP_TITLE;
+  return page ? `${page} — إسلام وجدة` : APP_TITLE;
 }
 
 /** Use the given title for the tab while the calling page is shown. */

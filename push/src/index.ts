@@ -158,7 +158,7 @@ async function test(env: Env, endpoint: unknown, now: number): Promise<[unknown,
   await env.DB.prepare('UPDATE subs SET test_at = ? WHERE id = ?').bind(now, id).run();
   const status = await sendPush(
     { endpoint: row.endpoint, keys: { p256dh: row.p256dh, auth: row.auth } },
-    { title: 'تراتيل', body: 'هكذا تصلك التنبيهات بإذن الله، حتى والتطبيق مغلق.', url: '/settings#set-notify', tag: 'test', ts: now },
+    { title: 'إسلام وجدة', body: 'هكذا تصلك التنبيهات بإذن الله، حتى والتطبيق مغلق.', url: '/settings#set-notify', tag: 'test', ts: now },
     vapid(env),
     { ttl: 120, urgency: 'high' },
   );

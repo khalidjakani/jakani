@@ -162,7 +162,7 @@ function HomeHero({ season }: { season?: Season }) {
       {season && <SeasonDecor season={season} />}
       <div class="hero-copy">
         {/* The page's heading names the app; the date below is shown large but is not the heading. */}
-        <h1 class="sr-only">تراتيل</h1>
+        <h1 class="sr-only">إسلام وجدة</h1>
         {/* The streak sits in the greeting's row, so a long greeting wraps instead of hiding it. */}
         <div class="hero-greet-row">
           <p class="hero-greet hand">{t('greeting')}</p>

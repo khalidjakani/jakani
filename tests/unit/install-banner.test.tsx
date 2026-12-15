@@ -1,5 +1,5 @@
 /**
- * The top «ثبّت تراتيل» banner: hidden by default, shown once the browser
+ * The top «ثبّت إسلام وجدة» banner: hidden by default, shown once the browser
  * offers an install prompt, snoozed after «لاحقاً», replaced by the manual
  * iOS steps on iPhones, and gone for good once installed.
  */
@@ -36,7 +36,7 @@ describe('InstallBanner', () => {
     window.dispatchEvent(new Event('beforeinstallprompt'));
     const html = render(<InstallBanner />);
     expect(html).toContain('تثبيت');
-    expect(html).toContain('تراتيل');
+    expect(html).toContain('إسلام وجدة');
   });
 
   it('hides after «لاحقاً» and stays hidden', async () => {

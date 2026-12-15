@@ -97,7 +97,7 @@ export function HifzReminderRow() {
   if (support === 'ios-install') {
     return (
       <p class="hifz-remind hint">
-        <Icon name="bell" size={16} /> ليصلك تذكير يومي بالحفظ على آيفون، أضف تراتيل إلى الشاشة الرئيسية من زر المشاركة في
+        <Icon name="bell" size={16} /> ليصلك تذكير يومي بالحفظ على آيفون، أضف إسلام وجدة إلى الشاشة الرئيسية من زر المشاركة في
         سفاري، ثم افتحه من أيقونته.
       </p>
     );

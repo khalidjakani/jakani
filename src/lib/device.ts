@@ -29,7 +29,7 @@ export async function copyText(text: string, label = 'تم النسخ'): Promise
   }
 }
 
-export async function shareText(text: string, title = 'تراتيل'): Promise<void> {
+export async function shareText(text: string, title = 'إسلام وجدة'): Promise<void> {
   const url = location.origin;
   if (navigator.share) {
     try {
