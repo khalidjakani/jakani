@@ -1,0 +1,17 @@
+/* Amiri (the app's text face). woff2 only — every browser that supports the
+   features we use already supports woff2, and the .woff fallbacks cost ~270 KB. */
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/amiri-arabic-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/amiri-arabic-700.woff2') format('woff2');
+}

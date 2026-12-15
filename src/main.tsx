@@ -1,8 +1,7 @@
 import '@fontsource-variable/readex-pro/wght.css';
 import '@fontsource-variable/reem-kufi/wght.css';
 // Aref Ruqaa (the wordmark) is declared in index.html so the launch screen can use it.
-import '@fontsource/amiri/arabic-400.css';
-import '@fontsource/amiri/arabic-700.css';
+import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
