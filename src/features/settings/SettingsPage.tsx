@@ -724,6 +724,7 @@ function AboutSection() {
 
       <p class="set-made">
         من تطوير{' '}
+        <img class="credit-mark" src="/img/brand/emblem.webp" alt="" width={18} height={18} />
         <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer">
           <b>khalid jakani</b>
         </a>

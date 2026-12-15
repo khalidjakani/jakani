@@ -55,7 +55,7 @@
   color: var(--accent);
 }
 
-/* Brand: the mihrab mark and the mosque's two-line wordmark */
+/* Brand: the emblem and the mosque's two-line wordmark */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -1159,4 +1159,25 @@ html.modal-open .toaster {
   .install-btn {
     margin-inline-start: auto;
   }
+}
+
+/* The emblem as an image tile (brand + credits) */
+.mark-img {
+  display: block;
+  border-radius: 22%;
+  object-fit: cover;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    0 0 14px rgba(240, 185, 74, 0.22);
+}
+
+/* The emblem inline in the credits, before the developer's name */
+.credit-mark {
+  display: inline-block;
+  height: 1.25em;
+  width: 1.25em;
+  vertical-align: -0.28em;
+  border-radius: 22%;
+  margin-inline-end: 0.28em;
+  object-fit: cover;
 }

@@ -6,6 +6,7 @@ export function SiteFooter() {
     <footer class="site-footer">
       <p class="site-footer-made">
         من تطوير{' '}
+        <img class="credit-mark" src="/img/brand/emblem.webp" alt="" width={18} height={18} />
         <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer">
           <b>{AUTHOR_NAME}</b>
         </a>

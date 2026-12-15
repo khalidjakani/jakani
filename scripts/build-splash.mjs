@@ -16,9 +16,12 @@ const OUT = join(ROOT, 'public', 'splash');
 const indexPath = join(ROOT, 'index.html');
 const index = readFileSync(indexPath, 'utf8');
 
+const EMBLEM = `data:image/webp;base64,${readFileSync(join(ROOT, 'public', 'img', 'brand', 'emblem.webp')).toString('base64')}`;
+
 // The launch screen's own CSS and markup, so the images match it exactly.
 const css = index.match(/<style>([\s\S]*?)<\/style>/)[1].replace(/@font-face\s*{[^}]*}/g, '');
-const markup = index.match(/<div id="splash"[\s\S]*?<\/p>\s*<\/div>\s*<\/div>/)[0];
+const markup = index.match(/<div id="splash"[\s\S]*?<\/p>\s*<\/div>\s*<\/div>/)[0]
+  .replaceAll('src="/img/brand/emblem.webp"', `src="${EMBLEM}"`);
 
 const font = (path) => `data:font/woff2;base64,${readFileSync(join(ROOT, path)).toString('base64')}`;
 const RUQAA = font('public/fonts/aref-ruqaa-arabic-700.woff2');
@@ -53,11 +56,11 @@ const page = (w, h) => `<!doctype html><html lang="ar" dir="rtl"><head><style>
 ${css}
 html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden}
 #splash *{animation:none!important}
-#splash .sp-name,#splash .sp-tag{opacity:1}
+#splash .sp-name,#splash .sp-city,#splash .sp-tag{opacity:1}
 </style></head><body>${markup}</body></html>`;
 
 mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : undefined);
 const links = [];
 for (const [w, h, dpr] of DEVICES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });

@@ -74,8 +74,8 @@
       }
 
       /* ── Launch screen ─────────────────────────────────────────────────────
-         Shown when the installed app starts (or with ?splash). Same blue as the
-         manifest background, so the system splash hands over without a jump. */
+         Shown when the installed app starts (or with ?splash). Same dark ground
+         as the emblem, so the system splash hands over without a jump. */
       #splash {
         --u: min(1vw, 0.56vh);
         --ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -87,8 +87,8 @@
         overflow: hidden;
         color: #fbf6ea;
         background:
-          radial-gradient(70% 42% at 50% 43%, rgba(110, 150, 255, 0.24), transparent 72%),
-          linear-gradient(165deg, #2459d6 0%, #1f4cbf 46%, #163a92 100%);
+          radial-gradient(72% 44% at 50% 40%, rgba(240, 185, 74, 0.14), transparent 70%),
+          linear-gradient(168deg, #122a1e 0%, #071710 48%, #040d08 100%);
         transition: opacity 420ms var(--ease);
         -webkit-tap-highlight-color: transparent;
         user-select: none;
@@ -112,18 +112,7 @@
         height: 100%;
         overflow: visible;
       }
-      /* Echoes of the arch, rippling outwards: the mihrab as a doorway. */
-      #splash .sp-echo {
-        transform-origin: 50% 53%;
-        animation: sp-ring 1500ms var(--ease) both;
-      }
-      #splash .sp-echo path {
-        fill: none;
-        stroke: #fbf6ea;
-        stroke-width: 1.1px;
-        vector-effect: non-scaling-stroke;
-        animation: sp-fade 900ms var(--ease) both;
-      }
+      /* The emblem basks in a soft halo. */
       #splash .sp-glow {
         position: absolute;
         left: 50%;
@@ -135,7 +124,12 @@
         background: radial-gradient(closest-side, rgba(240, 185, 74, 0.34), transparent);
         animation: sp-fade 1400ms 260ms var(--ease) both;
       }
-      #splash .sp-logo {
+      #splash .sp-emblem {
+        position: relative;
+        border-radius: 24%;
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.5),
+          0 0 90px rgba(240, 185, 74, 0.35);
         animation: sp-rise 640ms var(--ease) both;
       }
       #splash .sp-name {
@@ -199,11 +193,6 @@
       @keyframes sp-fade {
         from {
           opacity: 0;
-        }
-      }
-      @keyframes sp-ring {
-        from {
-          transform: scale(0.9);
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -287,19 +276,8 @@
     <div id="splash" aria-hidden="true">
       <div class="sp-lockup">
         <div class="sp-mark">
-          <svg class="sp-echo" viewBox="0 0 64 64">
-            <path d="M11 240V30C11 18.5 20.5 10.8 32 4.5C43.5 10.8 53 18.5 53 30V240" transform="matrix(1.5 0 0 1.5 -16 -17)" stroke-opacity="0.16" style="animation-delay: 80ms" />
-            <path d="M11 240V30C11 18.5 20.5 10.8 32 4.5C43.5 10.8 53 18.5 53 30V240" transform="matrix(2.1 0 0 2.1 -35.2 -37.4)" stroke-opacity="0.12" style="animation-delay: 150ms" />
-            <path d="M11 240V30C11 18.5 20.5 10.8 32 4.5C43.5 10.8 53 18.5 53 30V240" transform="matrix(2.8 0 0 2.8 -57.6 -61.2)" stroke-opacity="0.09" style="animation-delay: 220ms" />
-            <path d="M11 240V30C11 18.5 20.5 10.8 32 4.5C43.5 10.8 53 18.5 53 30V240" transform="matrix(3.7 0 0 3.7 -86.4 -91.8)" stroke-opacity="0.065" style="animation-delay: 290ms" />
-            <path d="M11 240V30C11 18.5 20.5 10.8 32 4.5C43.5 10.8 53 18.5 53 30V240" transform="matrix(4.9 0 0 4.9 -124.8 -132.6)" stroke-opacity="0.045" style="animation-delay: 360ms" />
-          </svg>
           <span class="sp-glow"></span>
-          <svg class="sp-logo" viewBox="0 0 64 64">
-            <path d="M26.91 16.91H37.09V27.09H26.91Z M32 14.8L39.2 22L32 29.2L24.8 22Z" fill="#f0b94a" />
-            <path d="M11 59V30C11 18.5 20.5 10.8 32 4.5C43.5 10.8 53 18.5 53 30V59" fill="none" stroke="#fbf6ea" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M32 54C26.6 49.6 20.6 47.9 15 48.3V41.8C20.7 41.3 26.8 43.1 32 47.2C37.2 43.1 43.3 41.3 49 41.8V48.3C43.4 47.9 37.4 49.6 32 54Z" fill="#fbf6ea" />
-          </svg>
+          <img class="sp-emblem" src="/img/brand/emblem.webp" alt="" width="290" height="290" fetchpriority="high" />
         </div>
         <p class="sp-name">جامع باب سيدي عبد الوهاب</p>
         <p class="sp-city">و ج د ة</p>
@@ -327,7 +305,7 @@
         var prev = [];
         for (var i = 0; i < metas.length; i++) {
           prev[i] = metas[i].getAttribute('content');
-          metas[i].setAttribute('content', '#2459d6');
+          metas[i].setAttribute('content', '#040d08');
         }
         var t0 = Date.now();
         var MIN = reduce ? 500 : 1500;
