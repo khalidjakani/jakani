@@ -30,7 +30,7 @@ const PAGE = 50;
 const FIRST_PAINT = 12;
 const DEBOUNCE = 200;
 const RECENT_MAX = 8;
-const EXAMPLES = ['الصبر', 'رب اشرح لي صدري', '٢:٢٥٥', 'الكهف'];
+const EXAMPLES = ['الصبر', 'رب اشرح لي صدري', '2:255', 'الكهف'];
 
 const recent = persisted<string[]>('search:recent', []);
 
@@ -173,7 +173,7 @@ export default function SearchPage() {
             enterKeyHint="search"
             autoComplete="off"
             spellcheck={false}
-            placeholder="كلمة، آية، سورة، أو ٢:٢٥٥"
+            placeholder="كلمة، آية، سورة، أو 2:255"
             aria-label="ابحث في القرآن"
             value={q.value}
             onInput={(e) => (q.value = e.currentTarget.value)}

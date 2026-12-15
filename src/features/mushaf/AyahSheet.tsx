@@ -211,7 +211,7 @@ export function AyahSheet({ ayahKey, page, riwaya = 'hafs', word = null, onClose
             }}
           >
             <Icon name="repeatOne" size={18} />
-            <span>كرّر ٣ مرات</span>
+            <span>كرّر 3 مرات</span>
           </button>
           <button class="ayah-action" onClick={() => copyText(`﴿${text.value}﴾ ${ref}`, 'نُسخت الآية')}>
             <Icon name="copy" size={18} />

@@ -139,7 +139,7 @@ export default function PrayerPage() {
             <Icon name="mapPin" size={20} />
           </span>
           <p>
-            <strong>تُعرض مواقيت القاهرة افتراضيًا.</strong> حدِّد موقعك لتحصل على مواقيت دقيقة لمدينتك.
+            <strong>تُعرض مواقيت الدار البيضاء افتراضيًا.</strong> حدِّد موقعك لتحصل على مواقيت دقيقة لمدينتك.
           </p>
           <button class="btn" onClick={() => setSheet('location')} aria-haspopup="dialog">
             حدِّد موقعي

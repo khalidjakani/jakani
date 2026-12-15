@@ -221,7 +221,7 @@ describe('riyad in the reader', () => {
     const s = book.sections[0];
     expect(sectionLabel('riyad', s, 0)).toBe(abwab[0].t);
     expect([s.first, s.last, s.group]).toEqual([1, 12, 0]);
-    expect(rangeLabel(s)).toBe('الأحاديث ١–١٢');
+    expect(rangeLabel(s)).toBe('الأحاديث 1–12');
     const empty = book.sections[8]; // باب 9 has only al-Nawawi's words
     expect(empty.id).toBe(9);
     expect(empty.start).toBe(empty.end);

@@ -68,7 +68,7 @@ describe('downloading several surahs', () => {
     expect([1, 2, 3].map((s) => isDownloaded(r, s))).toEqual([true, false, true]);
     expect(batchDownload.value).toBeNull();
     const [text, action] = vi.mocked(toast).mock.calls.at(-1)!;
-    expect(text).toContain('تم تحميل ٢ من ٣');
+    expect(text).toContain('تم تحميل 2 من 3');
     expect(action?.label).toBe('أعد المحاولة');
 
     down = false;
@@ -103,6 +103,6 @@ describe('downloading several surahs', () => {
     await run;
     expect(batchDownload.value).toBeNull();
     expect([1, 2, 3].some((s) => isDownloaded(r, s))).toBe(false);
-    expect(vi.mocked(toast).mock.calls.at(-1)![0]).toContain('أُوقف التحميل بعد ٠ من ٣');
+    expect(vi.mocked(toast).mock.calls.at(-1)![0]).toContain('أُوقف التحميل بعد 0 من 3');
   });
 });

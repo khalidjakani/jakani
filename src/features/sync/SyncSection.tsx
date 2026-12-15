@@ -35,14 +35,14 @@ const pairLink = (code: string) => `${location.origin}/settings?pair=${code}#set
 
 const message = (err: unknown) => (err instanceof SyncError ? err.message : 'حدث خطأ غير متوقع. حاول مرة أخرى.');
 
-/** «الآن»، «منذ ٥ دقائق»، «منذ ساعتين»، or the time. */
+/** «الآن»، «منذ 5 دقائق»، «منذ ساعتين»، or the time. */
 function ago(at: number, now = Date.now()): string {
   const min = Math.floor((now - at) / 60_000);
   if (min < 1) return 'الآن';
   if (min < 60) return `منذ ${plural(min, 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة')}`;
   const h = Math.floor(min / 60);
   if (h < 24) return `منذ ${plural(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة')}`;
-  return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long' }).format(new Date(at));
+  return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' }).format(new Date(at));
 }
 
 async function copy(text: string, done: string): Promise<void> {

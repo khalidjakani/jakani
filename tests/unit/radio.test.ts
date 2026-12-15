@@ -60,7 +60,7 @@ describe('names and styles', () => {
     expect(cleanName('***قصص الأنبياء***')).toBe('قصص الأنبياء');
     expect(cleanName('شيخ أبو بكر الشاطري')).toBe('أبو بكر الشاطري');
     expect(cleanName('أذاعة محمد أبوسنينة')).toBe('إذاعة محمد أبوسنينة');
-    expect(cleanName('في ظلال السيرة النبوية - 400 حلقة')).toBe('في ظلال السيرة النبوية - ٤٠٠ حلقة');
+    expect(cleanName('في ظلال السيرة النبوية - 400 حلقة')).toBe('في ظلال السيرة النبوية - 400 حلقة');
   });
 
   it('reads the riwaya from the slug only when explicit', () => {

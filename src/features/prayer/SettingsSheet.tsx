@@ -9,7 +9,7 @@ import { notifyChoices } from '../notify/state';
 import { HIGH_LAT_RULES, type MethodKey, METHODS, PRAYER_NAMES, type PrayerKey, TIME_KEYS, ZERO_ADJUSTMENTS, methodForCountry, methodInfo } from './calc';
 import { DEFAULT_SETTINGS, type PrayerSettings, effectiveMethod, prayerLocation, prayerSettings, setPrayerSetting } from './prayer-state';
 
-/** "+٢ د" with the sign kept beside the number inside RTL text. */
+/** "+2 د" with the sign kept beside the number inside RTL text. */
 function Signed({ n, unit }: { n: number; unit: string }) {
   if (!n) return <>{arNum(0)}</>;
   return (
@@ -173,8 +173,8 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
           value={prefs.value.hour12 ? '12' : '24'}
           onChange={(v) => setPref('hour12', v === '12')}
           options={[
-            { value: '12', label: '١٢ ساعة' },
-            { value: '24', label: '٢٤ ساعة' },
+            { value: '12', label: '12 ساعة' },
+            { value: '24', label: '24 ساعة' },
           ]}
         />
       </section>

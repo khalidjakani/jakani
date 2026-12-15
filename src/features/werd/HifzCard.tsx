@@ -51,7 +51,7 @@ function daysLeft(seq: Seq, w: LineWeights, from: number, daily: number): number
   return n;
 }
 
-/** "نحو ٧ أسطر" */
+/** "نحو 7 أسطر" */
 function linesLabel(lines: number): string {
   const n = Math.max(1, Math.round(lines));
   if (n === 1) return 'نحو سطر واحد';
@@ -72,10 +72,10 @@ export function dailyLoad(daily: number, review: number): number {
   return daily * (1 + NEAR_DAYS) + review;
 }
 
-/** After «قبل»: «يومين», «٣ أيام». */
+/** After «قبل»: «يومين», «3 أيام». */
 const since = (n: number) => (n === 2 ? 'يومين' : countDays(n));
 
-/** "٥ صفحات" (15 lines a page), at least one. */
+/** "5 صفحات" (15 lines a page), at least one. */
 function pagesLabel(lines: number): string {
   const n = Math.max(1, Math.round(lines / 15));
   return n === 1 ? 'صفحة واحدة' : n === 2 ? 'صفحتين' : `${arNum(n)} ${n <= 10 ? 'صفحات' : 'صفحة'}`;

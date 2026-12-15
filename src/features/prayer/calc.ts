@@ -81,25 +81,25 @@ export interface MethodInfo {
 
 /** Calculation methods offered by adhan, with their Arabic names. */
 export const METHODS: MethodInfo[] = [
-  { key: 'Egyptian', name: 'الهيئة المصرية العامة للمساحة', detail: 'الفجر ١٩٫٥°، العشاء ١٧٫٥°' },
-  { key: 'UmmAlQura', name: 'تقويم أم القرى (مكة المكرمة)', detail: 'الفجر ١٨٫٥°، العشاء بعد المغرب بـ٩٠ دقيقة (١٢٠ في رمضان)' },
-  { key: 'MuslimWorldLeague', name: 'رابطة العالم الإسلامي', detail: 'الفجر ١٨°، العشاء ١٧°' },
-  { key: 'Karachi', name: 'جامعة العلوم الإسلامية بكراتشي', detail: 'الفجر ١٨°، العشاء ١٨°' },
-  { key: 'Dubai', name: 'الإمارات (دبي)', detail: 'الفجر ١٨٫٢°، العشاء ١٨٫٢°' },
-  { key: 'Kuwait', name: 'الكويت', detail: 'الفجر ١٨°، العشاء ١٧٫٥°' },
-  { key: 'Qatar', name: 'قطر', detail: 'الفجر ١٨°، العشاء بعد المغرب بـ٩٠ دقيقة' },
+  { key: 'Egyptian', name: 'الهيئة المصرية العامة للمساحة', detail: 'الفجر 19٫5°، العشاء 17٫5°' },
+  { key: 'UmmAlQura', name: 'تقويم أم القرى (مكة المكرمة)', detail: 'الفجر 18٫5°، العشاء بعد المغرب بـ90 دقيقة (120 في رمضان)' },
+  { key: 'MuslimWorldLeague', name: 'رابطة العالم الإسلامي', detail: 'الفجر 18°، العشاء 17°' },
+  { key: 'Karachi', name: 'جامعة العلوم الإسلامية بكراتشي', detail: 'الفجر 18°، العشاء 18°' },
+  { key: 'Dubai', name: 'الإمارات (دبي)', detail: 'الفجر 18٫2°، العشاء 18٫2°' },
+  { key: 'Kuwait', name: 'الكويت', detail: 'الفجر 18°، العشاء 17٫5°' },
+  { key: 'Qatar', name: 'قطر', detail: 'الفجر 18°، العشاء بعد المغرب بـ90 دقيقة' },
   { key: 'Turkey', name: 'رئاسة الشؤون الدينية التركية', detail: 'تقريب لطريقة ديانت، الأدق داخل تركيا' },
-  { key: 'Jordan', name: 'وزارة الأوقاف الأردنية', detail: 'الفجر ١٨°، العشاء ١٨°، المغرب بعد الغروب بخمس دقائق' },
-  { key: 'Morocco', name: 'وزارة الأوقاف المغربية', detail: 'الفجر ١٩°، العشاء ١٧°، الظهر والمغرب بعد خمس دقائق' },
-  { key: 'Algeria', name: 'وزارة الشؤون الدينية الجزائرية', detail: 'الفجر ١٨°، العشاء ١٧°' },
-  { key: 'Tunisia', name: 'تونس', detail: 'الفجر ١٨°، العشاء ١٨°' },
-  { key: 'Malaysia', name: 'ماليزيا (جاكيم)', detail: 'الفجر ٢٠°، العشاء ١٨°' },
-  { key: 'Indonesia', name: 'وزارة الشؤون الدينية الإندونيسية', detail: 'الفجر ٢٠°، العشاء ١٨°' },
-  { key: 'Singapore', name: 'سنغافورة (المجلس الإسلامي)', detail: 'الفجر ٢٠°، العشاء ١٨°' },
-  { key: 'Russia', name: 'الإدارة الدينية لمسلمي روسيا', detail: 'الفجر ١٦°، العشاء ١٥°' },
-  { key: 'MoonsightingCommittee', name: 'لجنة رؤية الهلال', detail: 'الفجر ١٨°، العشاء ١٨° مع تعديل موسمي' },
-  { key: 'NorthAmerica', name: 'الجمعية الإسلامية لأمريكا الشمالية', detail: 'الفجر ١٥°، العشاء ١٥°' },
-  { key: 'Tehran', name: 'معهد الجيوفيزياء بجامعة طهران', detail: 'الفجر ١٧٫٧°، العشاء ١٤°، المغرب ٤٫٥°' },
+  { key: 'Jordan', name: 'وزارة الأوقاف الأردنية', detail: 'الفجر 18°، العشاء 18°، المغرب بعد الغروب بخمس دقائق' },
+  { key: 'Morocco', name: 'وزارة الأوقاف المغربية', detail: 'الفجر 19°، العشاء 17°، الظهر والمغرب بعد خمس دقائق' },
+  { key: 'Algeria', name: 'وزارة الشؤون الدينية الجزائرية', detail: 'الفجر 18°، العشاء 17°' },
+  { key: 'Tunisia', name: 'تونس', detail: 'الفجر 18°، العشاء 18°' },
+  { key: 'Malaysia', name: 'ماليزيا (جاكيم)', detail: 'الفجر 20°، العشاء 18°' },
+  { key: 'Indonesia', name: 'وزارة الشؤون الدينية الإندونيسية', detail: 'الفجر 20°، العشاء 18°' },
+  { key: 'Singapore', name: 'سنغافورة (المجلس الإسلامي)', detail: 'الفجر 20°، العشاء 18°' },
+  { key: 'Russia', name: 'الإدارة الدينية لمسلمي روسيا', detail: 'الفجر 16°، العشاء 15°' },
+  { key: 'MoonsightingCommittee', name: 'لجنة رؤية الهلال', detail: 'الفجر 18°، العشاء 18° مع تعديل موسمي' },
+  { key: 'NorthAmerica', name: 'الجمعية الإسلامية لأمريكا الشمالية', detail: 'الفجر 15°، العشاء 15°' },
+  { key: 'Tehran', name: 'معهد الجيوفيزياء بجامعة طهران', detail: 'الفجر 17٫7°، العشاء 14°، المغرب 4٫5°' },
 ];
 
 export function methodInfo(key: MethodKey): MethodInfo {
@@ -399,13 +399,13 @@ export function monthTimes(place: Place, settings: CalcSettings, y: number, m: n
 
 const partsFmt = new Map<string, Intl.DateTimeFormat>();
 
-/** "٤:٤٨" + "ص" in the location's zone, split so the period can be styled. */
+/** "4:48" + "ص" in the location's zone, split so the period can be styled. */
 export function timeParts(date: Date, tz: string, hour12: boolean): { time: string; period: string } {
   if (!isValidDate(date)) return { time: '—', period: '' };
   const key = `${tz}|${hour12}`;
   let f = partsFmt.get(key);
   if (!f) {
-    f = new Intl.DateTimeFormat('ar-EG', {
+    f = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
       hour: 'numeric',
       minute: '2-digit',
       hour12,

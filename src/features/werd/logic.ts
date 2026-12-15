@@ -151,11 +151,11 @@ function noun(n: number, one: string, two: string, few: string, many: string): s
   return many;
 }
 
-/** Noun that follows a number: ٣ أيام، ١٥ يوماً. */
+/** Noun that follows a number: 3 أيام، 15 يوماً. */
 export const dayWord = (n: number) => noun(n, 'يوم', 'يومان', 'أيام', 'يوماً');
 export const pageWord = (n: number) => noun(n, 'صفحة', 'صفحتان', 'صفحات', 'صفحة');
 
-/** "صفحة واحدة"، "صفحتان"، "٥ صفحات"، "٢٠ صفحة" */
+/** "صفحة واحدة"، "صفحتان"، "5 صفحات"، "20 صفحة" */
 export function countPages(n: number): string {
   if (n === 1) return 'صفحة واحدة';
   if (n === 2) return 'صفحتان';
@@ -168,14 +168,14 @@ export function countDays(n: number): string {
   return `${arNum(n)} ${dayWord(n)}`;
 }
 
-const dateFmt = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+const dateFmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' });
 
 export function dayLabel(key: string): string {
   const [y, m, d] = key.split('-').map(Number);
   return dateFmt.format(new Date(y, m - 1, d));
 }
 
-/** 6.4 → "٦٫٤" (drops a trailing ".0"). */
+/** 6.4 → "6٫4" (drops a trailing ".0"). */
 export function arDecimal(n: number, digits = 1): string {
   const s = n.toFixed(digits).replace(/\.0+$/, '');
   return arNum(s).replace('.', '٫');

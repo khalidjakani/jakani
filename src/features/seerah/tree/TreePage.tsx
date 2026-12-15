@@ -43,7 +43,7 @@ function flip(s: Signal<Set<string>>, key: string) {
 
 const fathers = (n: number) => plural(n, 'أب واحد', 'أبوان', 'آباء', 'أبًا');
 
-/** «ج١ ص٢٣٧–٢٣٨ («نوح عليه السلام»)» or the place given by hand (a hadith book). */
+/** «ج1 ص237–238 («نوح عليه السلام»)» or the place given by hand (a hadith book). */
 function where(c: Cite): string {
   if (c.loc) return c.loc;
   const pages = c.pg ? `ص${c.pg.map((p) => arNum(p)).join('–')}` : '';

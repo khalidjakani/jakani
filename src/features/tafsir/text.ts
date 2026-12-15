@@ -5,7 +5,7 @@
 import { arNum } from '../../lib/arabic';
 import { chapter } from '../../quran/data';
 
-/** "﴿…﴾ [البقرة: ٢٥٥]" — the one citation format for copy and share. */
+/** "﴿…﴾ [البقرة: 255]" — the one citation format for copy and share. */
 export function ayahCitation(text: string, surah: number, ayah: number): string {
   return `﴿${text.trim()}﴾ [${chapter(surah).ar}: ${arNum(ayah)}]`;
 }

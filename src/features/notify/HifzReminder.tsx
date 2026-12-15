@@ -25,7 +25,7 @@ function clock(minutes: number): string {
   return timeOfDay(new Date(2000, 0, 1, Math.floor(minutes / 60), minutes % 60), undefined, prefs.value.hour12);
 }
 
-/** «بعد الفجر بنصف ساعة»، «الساعة ٩:٠٠ م». */
+/** «بعد الفجر بنصف ساعة»، «الساعة 9:00 م». */
 export function hifzAtLabel(at: HifzAt): string {
   if (typeof at === 'number') return `الساعة ${clock(at)}`;
   return `بعد أذان ${PRAYER_NAMES[at]} بنصف ساعة`;

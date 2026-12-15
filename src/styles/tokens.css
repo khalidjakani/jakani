@@ -14,16 +14,16 @@
   --font-quran: 'Uthmanic Hafs', 'Amiri', serif;
 
   /* Illumination colours */
-  --lapis: #26429b;
+  --lapis: #275f8c;
   --saffron: #d9a032;
   --vermilion: #c2412d;
   --ink: #1d1b2c;
 
-  --primary: #26429b;
-  --primary-strong: #1c3380;
-  --primary-soft: #e4e6f1;
-  --primary-ink: #1a2c6b;
-  --on-primary: #fffcf5;
+  --primary: #275f8c;
+  --primary-strong: #1d4867;
+  --primary-soft: #e1e8ee;
+  --primary-ink: #173f5c;
+  --on-primary: #f5f9fc;
   --accent: #8c5a0b;
   --accent-bright: #d9a032;
   --accent-soft: #f6e8c8;
@@ -53,7 +53,7 @@
   --shadow-sm: 0 1px 0 rgba(29, 27, 44, 0.04), 0 1px 3px rgba(29, 27, 44, 0.06);
   --shadow-md: 0 10px 24px -14px rgba(29, 27, 44, 0.28);
   --shadow-lg: 0 28px 56px -24px rgba(29, 27, 44, 0.38);
-  --ring: 0 0 0 3px rgba(38, 66, 155, 0.3);
+  --ring: 0 0 0 3px rgba(39, 95, 140, 0.3);
 
   --paper: #fffaee;
   --paper-ink: #1d1b2c;
@@ -88,11 +88,11 @@
 }
 
 [data-theme='dark'] {
-  --primary: #a3b5ff;
-  --primary-strong: #c3cfff;
-  --primary-soft: rgba(163, 181, 255, 0.14);
-  --primary-ink: #c9d3ff;
-  --on-primary: #10132e;
+  --primary: #8ab4da;
+  --primary-strong: #aecbe8;
+  --primary-soft: rgba(138, 180, 218, 0.16);
+  --primary-ink: #aecbe8;
+  --on-primary: #10222f;
   --accent: #ebbb5e;
   --accent-bright: #ebbb5e;
   --accent-soft: rgba(235, 187, 94, 0.14);
@@ -120,7 +120,7 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 12px 28px -14px rgba(0, 0, 0, 0.7);
   --shadow-lg: 0 28px 56px -20px rgba(0, 0, 0, 0.8);
-  --ring: 0 0 0 3px rgba(163, 181, 255, 0.38);
+  --ring: 0 0 0 3px rgba(138, 180, 218, 0.4);
 
   --paper: #1b1913;
   --paper-ink: #efe7d3;
@@ -134,11 +134,11 @@
 }
 
 [data-theme='amoled'] {
-  --primary: #a8b9ff;
-  --primary-strong: #c8d3ff;
-  --primary-soft: rgba(168, 185, 255, 0.12);
-  --primary-ink: #ccd6ff;
-  --on-primary: #0b0e26;
+  --primary: #8fb9dc;
+  --primary-strong: #b2d0e9;
+  --primary-soft: rgba(143, 185, 220, 0.13);
+  --primary-ink: #b2d0e9;
+  --on-primary: #0e2130;
   --accent: #f0c46a;
   --accent-bright: #f0c46a;
   --accent-soft: rgba(240, 196, 106, 0.12);
@@ -166,7 +166,7 @@
   --shadow-sm: none;
   --shadow-md: none;
   --shadow-lg: 0 0 0 1px #24242c;
-  --ring: 0 0 0 3px rgba(168, 185, 255, 0.38);
+  --ring: 0 0 0 3px rgba(143, 185, 220, 0.4);
 
   --paper: #000000;
   --paper-ink: #e9e2cf;
@@ -198,4 +198,70 @@
   font-family: 'Uthmanic Hafs';
   src: url('/fonts/UthmanicHafs.woff2') format('woff2');
   font-display: swap;
+}
+
+/* ── Accents (الإعدادات → المظهر → لون التطبيق). [data-accent] على <html>. */
+[data-accent='teal'] {
+  --primary: #0f6a66;
+  --primary-strong: #084e4b;
+  --primary-soft: #dfece9;
+  --primary-ink: #0b4b48;
+  --ring: 0 0 0 3px rgba(15, 106, 102, 0.3);
+}
+[data-accent='indigo'] {
+  --primary: #453d85;
+  --primary-strong: #2e2a5c;
+  --primary-soft: #e6e4ef;
+  --primary-ink: #2f2b5c;
+  --ring: 0 0 0 3px rgba(69, 61, 133, 0.3);
+}
+[data-accent='emerald'] {
+  --primary: #1e6f4f;
+  --primary-strong: #124b33;
+  --primary-soft: #e1ede7;
+  --primary-ink: #124b33;
+  --ring: 0 0 0 3px rgba(30, 111, 79, 0.3);
+}
+[data-accent='gold'] {
+  --primary: #8c5a0b;
+  --primary-strong: #5f3d06;
+  --primary-soft: #f3e8cd;
+  --primary-ink: #5f3d06;
+  --ring: 0 0 0 3px rgba(140, 90, 11, 0.3);
+}
+[data-theme='dark'][data-accent='teal'],
+[data-theme='amoled'][data-accent='teal'] {
+  --primary: #66cfc7;
+  --primary-strong: #97e0da;
+  --primary-soft: rgba(102, 207, 199, 0.15);
+  --primary-ink: #a9e6e0;
+  --on-primary: #052c2a;
+  --ring: 0 0 0 3px rgba(102, 207, 199, 0.4);
+}
+[data-theme='dark'][data-accent='indigo'],
+[data-theme='amoled'][data-accent='indigo'] {
+  --primary: #a9a5e4;
+  --primary-strong: #c8c5f2;
+  --primary-soft: rgba(169, 165, 228, 0.15);
+  --primary-ink: #c8c5f2;
+  --on-primary: #131033;
+  --ring: 0 0 0 3px rgba(169, 165, 228, 0.4);
+}
+[data-theme='dark'][data-accent='emerald'],
+[data-theme='amoled'][data-accent='emerald'] {
+  --primary: #6fd09c;
+  --primary-strong: #a3e5bd;
+  --primary-soft: rgba(111, 208, 156, 0.15);
+  --primary-ink: #abe7c1;
+  --on-primary: #062e1b;
+  --ring: 0 0 0 3px rgba(111, 208, 156, 0.4);
+}
+[data-theme='dark'][data-accent='gold'],
+[data-theme='amoled'][data-accent='gold'] {
+  --primary: #e6b23c;
+  --primary-strong: #f5d57e;
+  --primary-soft: rgba(230, 178, 60, 0.15);
+  --primary-ink: #f5d57e;
+  --on-primary: #382600;
+  --ring: 0 0 0 3px rgba(230, 178, 60, 0.4);
 }

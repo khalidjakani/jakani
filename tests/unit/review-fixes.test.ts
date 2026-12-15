@@ -36,9 +36,9 @@ describe('hadith text', () => {
 
   it('says how many numbers of a book have no text in the source', () => {
     const muslim = BOOKS.find((b) => b.slug === 'muslim')!;
-    expect(bookCount(muslim)).toBe('٧٥٦٣ حديثًا، منها ٢٠٣ بلا نص في المصدر');
+    expect(bookCount(muslim)).toBe('7563 حديثًا، منها 203 بلا نص في المصدر');
     const nawawi = BOOKS.find((b) => b.slug === 'nawawi')!;
-    expect(bookCount(nawawi)).toBe('٤٢ حديثًا');
+    expect(bookCount(nawawi)).toBe('42 حديثًا');
   });
 });
 

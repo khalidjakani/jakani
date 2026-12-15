@@ -1,7 +1,7 @@
 import { arNum } from './arabic';
 
 export function clock(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return '٠:٠٠';
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
   const s = Math.floor(seconds);
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
@@ -11,7 +11,7 @@ export function clock(seconds: number): string {
   return arNum(out);
 }
 
-/** Countdown "٢:٠٥:٠٩" from a number of seconds. */
+/** Countdown "2:05:09" from a number of seconds. */
 export function countdown(totalSeconds: number): string {
   const s = Math.max(0, Math.floor(totalSeconds));
   const h = Math.floor(s / 3600);
@@ -22,19 +22,19 @@ export function countdown(totalSeconds: number): string {
 
 const timeFmt = new Map<string, Intl.DateTimeFormat>();
 
-/** "٤:٤٨ ص" in a given IANA time zone (defaults to the device zone). */
+/** "4:48 ص" in a given IANA time zone (defaults to the device zone). */
 export function timeOfDay(date: Date, timeZone?: string, hour12 = true): string {
   const key = `${timeZone ?? ''}|${hour12}`;
   let f = timeFmt.get(key);
   if (!f) {
-    f = new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit', hour12, timeZone });
+    f = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { hour: 'numeric', minute: '2-digit', hour12, timeZone });
     timeFmt.set(key, f);
   }
   return f.format(date);
 }
 
 export function gregorianDate(date: Date, timeZone?: string): string {
-  return new Intl.DateTimeFormat('ar-EG', {
+  return new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -47,7 +47,7 @@ export function gregorianDate(date: Date, timeZone?: string): string {
 export function hijriDate(date: Date, adjustDays = 0, timeZone?: string): string {
   const d = new Date(date.getTime() + adjustDays * 86_400_000);
   try {
-    return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', {
+    return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',

@@ -1,6 +1,6 @@
 /**
  * Pure search helpers for the Quran search screen: index building, matching,
- * highlighting, reference parsing ("٢:٢٥٥", "البقرة 255") and surah-name lookup.
+ * highlighting, reference parsing ("2:255", "البقرة 255") and surah-name lookup.
  * No DOM access, so everything here is unit-tested.
  */
 import { normalizeArabic } from '../../lib/arabic';
@@ -169,7 +169,7 @@ export function highlight(text: string, terms: readonly string[]): Segment[] {
 
 // ── References & surah names ─────────────────────────────────────────────
 
-/** ٢٥٥ / ۲۵۵ → 255 (other characters untouched). */
+/** 255 / ۲۵۵ → 255 (other characters untouched). */
 export function toWesternDigits(s: string): string {
   return s
     .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
@@ -283,7 +283,7 @@ function valid(surah: number, ayah?: number): Reference | null {
 }
 
 /**
- * Understands "2:255", "٢:٢٥٥", "2 255", "البقرة ٢٥٥", "البقرة: 255",
+ * Understands "2:255", "2:255", "2 255", "البقرة 255", "البقرة: 255",
  * "سورة البقرة آية 255" and a bare surah number "36".
  * Returns null for anything else or for an ayah outside the surah.
  */

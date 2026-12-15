@@ -6,12 +6,12 @@ import { Sheet } from '../../ui/Sheet';
 import { PRAYER_NAMES, TIME_KEYS, monthTimes, timeParts, weekdayOf, ymdKey, zonedYMD } from './calc';
 import { calcSettings, prayerLocation } from './prayer-state';
 
-const monthFmt = new Intl.DateTimeFormat('ar-EG', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const weekdayFmt = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', timeZone: 'UTC' });
+const monthFmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const weekdayFmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday: 'long', timeZone: 'UTC' });
 
 function hijriMonth(y: number, m: number, d: number, adjust: number): { month: string; year: string } {
   try {
-    const parts = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', {
+    const parts = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', {
       month: 'long',
       year: 'numeric',
       timeZone: 'UTC',

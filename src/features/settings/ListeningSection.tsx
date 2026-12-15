@@ -12,7 +12,7 @@ import { Switch } from '../../ui/kit';
 import { toast } from '../../ui/toast';
 import { ChoiceGroup, type Ask } from './controls';
 
-/** 1.25 → "١٫٢٥×" */
+/** 1.25 → "1٫25×" */
 export function rateLabel(r: number): string {
   return `${arNum(String(r)).replace('.', '٫')}×`;
 }

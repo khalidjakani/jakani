@@ -27,7 +27,7 @@
   color: inherit;
 }
 
-/* Sticky header: title, "٥ من ٢٩", progress, reset */
+/* Sticky header: title, "5 من 29", progress, reset */
 .azkar-head {
   position: sticky;
   top: calc(var(--topbar-h) + var(--safe-t) + 8px);

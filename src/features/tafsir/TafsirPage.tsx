@@ -31,7 +31,7 @@ function lastSurah(): number {
 
 function pagesLabel(c: Chapter): string {
   const [a, b] = c.pages;
-  // Word joiners keep the range on one line («٢–٤٩» never breaks after the dash).
+  // Word joiners keep the range on one line («2–49» never breaks after the dash).
   return a === b ? `صفحة ${arNum(a)}` : `الصفحات ${arNum(a)}\u2060–\u2060${arNum(b)}`;
 }
 

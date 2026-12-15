@@ -28,7 +28,7 @@ export const HIJRI_MONTHS = [
   'ذو الحجة',
 ];
 
-/** The four sacred months (التوبة ٣٦). */
+/** The four sacred months (التوبة 36). */
 const SACRED = new Set([1, 7, 11, 12]);
 
 const fmt = (() => {

@@ -70,7 +70,7 @@ function tokenize(grade: string): Tok[] {
 /**
  * "Isnaad Hasan" → «إسناده حسن», "Sahih Isnaad" → «صحيح الإسناد»,
  * "Sahih - Agreed Upon" → «صحيح، متفق عليه», "Sahih Bukhari (98) Sahih Muslim (884)" →
- * «صحيح البخاري (٩٨)، صحيح مسلم (٨٨٤)». Returns null when a term is unknown.
+ * «صحيح البخاري (98)، صحيح مسلم (884)». Returns null when a term is unknown.
  */
 export function translateGrade(grade: string | null | undefined): string | null {
   if (!grade) return null;

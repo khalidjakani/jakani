@@ -45,12 +45,12 @@ const pages = (c: AchievementContext) => c.totals.pages;
 // Ids streak_7, streak_30 and azkar_100 match Taratil v3 so migrated badges stay earned.
 export const ACHIEVEMENTS: Achievement[] = [
   { id: 'first_page', title: 'البداية المباركة', desc: 'اقرأ أول صفحة في المصحف', icon: 'book', goal: 1, value: pages },
-  { id: 'pages_100', title: 'مئة صفحة', desc: 'اقرأ ١٠٠ صفحة من المصحف', icon: 'layers', goal: 100, value: pages },
-  { id: 'pages_1000', title: 'ألف صفحة', desc: 'اقرأ ١٠٠٠ صفحة من المصحف', icon: 'library', goal: 1000, value: pages },
+  { id: 'pages_100', title: 'مئة صفحة', desc: 'اقرأ 100 صفحة من المصحف', icon: 'layers', goal: 100, value: pages },
+  { id: 'pages_1000', title: 'ألف صفحة', desc: 'اقرأ 1000 صفحة من المصحف', icon: 'library', goal: 1000, value: pages },
   {
     id: 'day_20',
     title: 'همّة عالية',
-    desc: 'اقرأ ٢٠ صفحة في يوم واحد',
+    desc: 'اقرأ 20 صفحة في يوم واحد',
     icon: 'zap',
     goal: 20,
     value: (c) => c.totals.bestDay,
@@ -58,7 +58,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'streak_7',
     title: 'مواظب',
-    desc: 'حافظ على نشاطك ٧ أيام متتالية',
+    desc: 'حافظ على نشاطك 7 أيام متتالية',
     icon: 'flame',
     goal: 7,
     value: (c) => c.bestStreak,
@@ -66,7 +66,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'streak_30',
     title: 'صديق القرآن',
-    desc: 'حافظ على نشاطك ٣٠ يوماً متتالياً',
+    desc: 'حافظ على نشاطك 30 يوماً متتالياً',
     icon: 'calendar',
     goal: 30,
     value: (c) => c.bestStreak,
@@ -82,7 +82,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'azkar_100',
     title: 'ذاكر لله',
-    desc: 'اقرأ ١٠٠ ذكر',
+    desc: 'اقرأ 100 ذكر',
     icon: 'sun',
     goal: 100,
     value: (c) => c.stats.azkarTotal,
@@ -90,7 +90,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'azkar_1000',
     title: 'لسان رطب بذكر الله',
-    desc: 'اقرأ ١٠٠٠ ذكر',
+    desc: 'اقرأ 1000 ذكر',
     icon: 'star',
     goal: 1000,
     value: (c) => c.stats.azkarTotal,
@@ -98,7 +98,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'azkar_days_7',
     title: 'حصن يومي',
-    desc: 'أتمّ الأذكار في ٧ أيام مختلفة',
+    desc: 'أتمّ الأذكار في 7 أيام مختلفة',
     icon: 'moon',
     goal: 7,
     value: (c) => c.totals.azkarDays,
@@ -106,7 +106,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'tasbeeh_1000',
     title: 'ألف تسبيحة',
-    desc: 'سبّح ١٠٠٠ مرة بالسبحة',
+    desc: 'سبّح 1000 مرة بالسبحة',
     icon: 'beads',
     goal: 1000,
     value: (c) => c.stats.tasbeehTotal,
@@ -114,7 +114,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'surahs_10',
     title: 'مستمع منصت',
-    desc: 'استمع إلى ١٠ سور كاملة',
+    desc: 'استمع إلى 10 سور كاملة',
     icon: 'headphones',
     goal: 10,
     value: (c) => c.stats.surahsListened,

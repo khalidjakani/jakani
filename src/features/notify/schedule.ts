@@ -5,7 +5,7 @@
  * Two clocks are involved:
  * - prayer times belong to the prayer location (its own time zone);
  * - daily reminders (salawat, hadith, Friday, occasions) follow the clock on
- *   the device, so «١٠ صباحًا» means ten in the morning where the user is.
+ *   the device, so «10 صباحًا» means ten in the morning where the user is.
  */
 import { arNum } from '../../lib/arabic';
 import { pickDaily } from '../hadith/pick';

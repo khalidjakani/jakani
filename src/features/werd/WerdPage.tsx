@@ -106,7 +106,7 @@ function TodayCard() {
             <Icon name="flame" size={20} />
           </span>
           <span class="werd-streak-text">
-            {/* No «٠ يوم»: the Arabic zero is a dot, and a count of nothing says little. */}
+            {/* No «0 يوم»: the Arabic zero is a dot, and a count of nothing says little. */}
             <span class={`werd-streak-num${s > 0 ? '' : ' start'}`}>
               {s > 0 ? (
                 <>
@@ -227,7 +227,7 @@ function ChartCard() {
   const target = werdTarget.value;
   const total = data.reduce((s, d) => s + d.pages, 0);
   const met = data.filter((d) => d.pages >= target).length;
-  const label = n === 7 ? 'الصفحات المقروءة في آخر ٧ أيام' : 'الصفحات المقروءة في آخر ٣٠ يوماً';
+  const label = n === 7 ? 'الصفحات المقروءة في آخر 7 أيام' : 'الصفحات المقروءة في آخر 30 يوماً';
 
   return (
     <section class="card werd-card werd-chart" aria-labelledby="werd-chart-title">
@@ -240,8 +240,8 @@ function ChartCard() {
           value={range.value}
           onChange={(v) => (range.value = v)}
           options={[
-            { value: '7', label: '٧ أيام' },
-            { value: '30', label: '٣٠ يوماً' },
+            { value: '7', label: '7 أيام' },
+            { value: '30', label: '30 يوماً' },
           ]}
         />
       </header>

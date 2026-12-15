@@ -255,14 +255,14 @@ export function FullPlayer() {
               <button class="icon-btn" onClick={prev} aria-label="السورة السابقة">
                 <Icon name="prev" size={22} />
               </button>
-              <button class="icon-btn" onClick={() => skip(-10)} aria-label="رجوع ١٠ ثوانٍ">
-                <span class="skip-label ltr-num">-١٠</span>
+              <button class="icon-btn" onClick={() => skip(-10)} aria-label="رجوع 10 ثوانٍ">
+                <span class="skip-label ltr-num">-10</span>
               </button>
               <button class={`play-btn lg${status.value === 'loading' ? ' loading' : ''}`} onClick={toggle} aria-label={status.value === 'playing' ? 'إيقاف مؤقت' : 'تشغيل'}>
                 <Icon name={status.value === 'playing' ? 'pause' : 'play'} size={28} />
               </button>
-              <button class="icon-btn" onClick={() => skip(10)} aria-label="تقديم ١٠ ثوانٍ">
-                <span class="skip-label ltr-num">+١٠</span>
+              <button class="icon-btn" onClick={() => skip(10)} aria-label="تقديم 10 ثوانٍ">
+                <span class="skip-label ltr-num">+10</span>
               </button>
               <button class="icon-btn" onClick={next} aria-label="السورة التالية">
                 <Icon name="next" size={22} />

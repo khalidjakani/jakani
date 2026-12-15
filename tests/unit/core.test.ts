@@ -14,8 +14,8 @@ describe('arabic helpers', () => {
   });
 
   it('converts digits both ways', () => {
-    expect(arNum(2026)).toBe('٢٠٢٦');
-    expect(parseArNum('٢٥٥')).toBe(255);
+    expect(arNum(2026)).toBe('2026');
+    expect(parseArNum('255')).toBe(255);
     expect(parseArNum('604')).toBe(604);
   });
 

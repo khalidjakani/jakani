@@ -70,7 +70,7 @@ test.describe('حصن المسلم', () => {
     await expect(src.locator('summary')).toHaveText('التخريج');
     await src.locator('summary').click();
     await expect(src).toContainText('البخاري مع الفتح');
-    await expect(card.locator('.zekr-num')).toHaveText('١');
+    await expect(card.locator('.zekr-num')).toHaveText('1');
   });
 
   test('the quick index opens a daily chapter in one tap', async ({ page }) => {
@@ -433,18 +433,18 @@ test.describe('تسميع أكثر من سورة', () => {
     await expect(page.locator('.tz-title')).toHaveText('الناس، الفلق، الإخلاص');
     const next = page.getByRole('button', { name: 'أظهر التالية' });
     for (let i = 0; i < 7; i++) await next.click();
-    await expect(page.locator('.tf-count')).toContainText('٧');
+    await expect(page.locator('.tf-count')).toContainText('7');
     // The seventh ayah is the first of Al-Falaq.
-    const falaq1 = page.getByRole('button', { name: /سورة الفلق، الآية ١ ظاهرة/ });
+    const falaq1 = page.getByRole('button', { name: /سورة الفلق، الآية 1 ظاهرة/ });
     await expect(falaq1).toBeInViewport();
-    await expect(page.getByRole('button', { name: /سورة الفلق، الآية ٢ مخفية/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /سورة الفلق، الآية 2 مخفية/ })).toBeVisible();
     // Leaving and coming back carries on from the same place.
     await page.goto('/tafsir/tasmee');
-    await expect(page.getByRole('link', { name: /تابع تسميعك/ })).toContainText('كشفت ٧ من ١٥');
+    await expect(page.getByRole('link', { name: /تابع تسميعك/ })).toContainText('كشفت 7 من 15');
     await page.getByRole('link', { name: /تابع تسميعك/ }).click();
-    await expect(page.locator('.tf-count')).toContainText('٧');
+    await expect(page.locator('.tf-count')).toContainText('7');
     await page.getByRole('button', { name: 'إخفاء كل الآيات' }).click();
-    await expect(page.locator('.tf-count')).toContainText('٠');
+    await expect(page.locator('.tf-count')).toContainText('0');
   });
 
   test('picks the surahs from the tafsir page', async ({ page }) => {
@@ -452,7 +452,7 @@ test.describe('تسميع أكثر من سورة', () => {
     await page.getByRole('link', { name: 'سمّع أكثر من سورة' }).first().click();
     await expect(page).toHaveURL(/\/tafsir\/tasmee\?from=78$/);
     await page.getByLabel('وأنتهي بسورة').selectOption('80');
-    await expect(page.locator('.tz-preview')).toContainText('٣ سور');
+    await expect(page.locator('.tz-preview')).toContainText('3 سور');
     await page.getByRole('button', { name: 'ابدأ التسميع' }).click();
     await expect(page).toHaveURL(/\/tafsir\/tasmee\?r=78-80$/);
     await expect(page.locator('.tz-title')).toHaveText('النبأ، النازعات، عبس');
@@ -568,14 +568,14 @@ test.describe('رياض الصالحين', () => {
     await page.getByLabel(/رقم الحديث/).fill('681');
     await page.getByRole('button', { name: 'انتقال', exact: true }).click();
     const card = page.locator('#h-680');
-    await expect(card).toHaveAttribute('aria-label', 'رياض الصالحين، الحديث ٦٨١');
+    await expect(card).toHaveAttribute('aria-label', 'رياض الصالحين، الحديث 681');
     await expect(card).toContainText('دعه فإن الحياء من الإيمان');
     await expect(card).toBeInViewport();
     await expect(page.getByRole('heading', { name: 'كتاب الأدب' })).toBeVisible();
 
     // The text has no tashkeel; a query with it still matches.
     await page.getByRole('searchbox', { name: 'البحث في رياض الصالحين' }).fill('الْحَيَاءُ');
-    await expect(page.getByRole('status').filter({ hasText: /^(?:نتيجة واحدة|نتيجتان|[٠-٩]+ (?:نتائج|نتيجة)) لـ «الْحَيَاءُ»$/ })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('status').filter({ hasText: /^(?:نتيجة واحدة|نتيجتان|[0-9]+ (?:نتائج|نتيجة)) لـ «الْحَيَاءُ»$/ })).toBeVisible({ timeout: 20_000 });
     await expect(page.locator('.hadith-card mark').first()).toHaveText('الحياء');
   });
 
@@ -603,21 +603,21 @@ test.describe('رياض الصالحين', () => {
     await page.goto('/hadith/muslim');
     const intro = page.locator('#sec-head-0');
     await expect(intro).toContainText('المقدمة');
-    await expect(intro).toContainText('الأحاديث ١–٤');
+    await expect(intro).toContainText('الأحاديث 1–4');
     // Heading, then 1–2, the first hadith, 4, the next heading.
     const rows = page.locator('.hadith-list > *');
-    await expect(rows.nth(1)).toHaveText('الحديثان ١ و٢: نصّهما غير متوفر في المصدر.');
+    await expect(rows.nth(1)).toHaveText('الحديثان 1 و2: نصّهما غير متوفر في المصدر.');
     await expect(rows.nth(2)).toHaveAttribute('id', 'h-0');
-    await expect(rows.nth(3)).toHaveText('الحديث ٤: نصّه غير متوفر في المصدر.');
+    await expect(rows.nth(3)).toHaveText('الحديث 4: نصّه غير متوفر في المصدر.');
     await expect(rows.nth(4)).toHaveAttribute('id', 'sec-head-1');
 
     // A jump to an empty number lands on its row, without the «nearest hadith» toast.
     await page.getByRole('button', { name: 'انتقال إلى رقم' }).click();
-    await expect(page.getByText('رقم الحديث (من ١ إلى ٣٠)')).toBeVisible();
+    await expect(page.getByText('رقم الحديث (من 1 إلى 30)')).toBeVisible();
     await page.getByLabel(/رقم الحديث/).fill('13');
     await page.getByRole('button', { name: 'انتقال', exact: true }).click();
     const run = page.locator('#gap-12');
-    await expect(run).toHaveText('الأحاديث من ١٢ إلى ١٤ (٣ أحاديث): نصوصها غير متوفرة في المصدر.');
+    await expect(run).toHaveText('الأحاديث من 12 إلى 14 (3 أحاديث): نصوصها غير متوفرة في المصدر.');
     await expect(run).toHaveClass(/hd-flash/);
     await expect(run).toBeInViewport();
     await expect(page.getByText('وهذا أقرب حديث بعده')).toHaveCount(0);
@@ -653,7 +653,7 @@ test.describe('السيرة وقصص الأنبياء', () => {
     await expect(page).toHaveURL(/\/seerah\/qisas\/4$/);
     await expect(page.getByRole('heading', { level: 1, name: 'هود عليه السلام' })).toBeVisible({ timeout: 20_000 });
     await expect(page.locator('.sr-verse-text').first()).toBeVisible();
-    await expect(page.getByRole('link', { name: 'تفسير الفجر: ٦–٧' }).first()).toHaveAttribute('href', '/tafsir/89?a=6');
+    await expect(page.getByRole('link', { name: 'تفسير الفجر: 6–7' }).first()).toHaveAttribute('href', '/tafsir/89?a=6');
     await expect(page.locator('.sr-pager-link.is-next')).toContainText('صالح عليه السلام');
 
     await page.getByRole('navigation', { name: 'مسار الصفحة' }).getByRole('link', { name: 'قصص الأنبياء' }).click();
@@ -697,7 +697,7 @@ test.describe('شجرات النسب', () => {
     const panel = page.locator(`#${await sources.getAttribute('aria-controls')}`);
     await expect(panel).toContainText('مختلف فيه');
     await expect(panel.locator('.tr-quote').first()).toContainText('هود بن شالخ');
-    await expect(panel).toContainText('البداية والنهاية، ج١');
+    await expect(panel).toContainText('البداية والنهاية، ج1');
     const read = panel.getByRole('link', { name: 'اقرأ الموضع' });
     await expect(read).toHaveAttribute('href', /^\/seerah\/qisas\/4\?p=\d+$/);
     await read.click();
@@ -771,7 +771,7 @@ test.describe('سير الصحابة', () => {
     await expect(page).toHaveURL(/\/sahaba\/13$/);
     await expect(page.getByRole('heading', { level: 1, name: 'زيد بن حارثة' })).toBeVisible({ timeout: 20_000 });
     await expect(page.locator('.page-kicker')).toContainText('الطبقة الأولى');
-    await expect(page.getByRole('link', { name: 'تفسير الأحزاب: ٤٠' }).first()).toHaveAttribute('href', '/tafsir/33?a=40');
+    await expect(page.getByRole('link', { name: 'تفسير الأحزاب: 40' }).first()).toHaveAttribute('href', '/tafsir/33?a=40');
     await expect(page.locator('.sh-bayt').first()).toBeVisible();
     await expect(page.locator('.sr-pager-link.is-next')).toContainText('سالم مولى أبي حذيفة');
 
@@ -828,15 +828,15 @@ test.describe('تعلّم القرآن', () => {
     await page.getByRole('button', { name: 'ابدأ الدرس الأول' }).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/);
-    await expect(dialog).toContainText('الدرس ١ من');
+    await expect(dialog).toContainText('الدرس 1 من');
     await dialog.getByRole('button', { name: 'الدرس التالي' }).click();
-    await expect(dialog).toContainText('الدرس ٢ من');
+    await expect(dialog).toContainText('الدرس 2 من');
     await page.keyboard.press('Escape');
 
-    await expect(page.getByRole('button', { name: 'تابع: الدرس ٣' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'تابع: الدرس 3' })).toBeVisible();
     await expect(page.locator('.learn-lesson.seen')).toHaveCount(2);
     await page.reload();
-    await expect(page.getByRole('button', { name: 'تابع: الدرس ٣' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'تابع: الدرس 3' })).toBeVisible();
   });
 
   test('lists the short tajweed course with clean lesson labels', async ({ page }) => {
@@ -924,9 +924,9 @@ test.describe('تحميل عدة سور', () => {
     await page.goto('/listen');
     await page.getByRole('button', { name: 'حمّل المصحف كاملًا' }).click({ timeout: 20_000 });
     const whole = page.getByRole('dialog', { name: 'تحميل المصحف كاملًا' });
-    await expect(whole.locator('.bulk-facts')).toContainText('١١٤ سورة');
+    await expect(whole.locator('.bulk-facts')).toContainText('114 سورة');
     // 114 files of 2 KB each.
-    await expect(whole.locator('.bulk-facts')).toContainText('٢٢٨ ك.ب', { timeout: 20_000 });
+    await expect(whole.locator('.bulk-facts')).toContainText('228 ك.ب', { timeout: 20_000 });
     await expect(whole.getByText(/جارٍ الحساب/)).toHaveCount(0);
     await whole.getByRole('button', { name: 'إلغاء' }).click();
 
@@ -974,7 +974,7 @@ test.describe('طبعة المصحف', () => {
     const sheet = page.getByRole('dialog', { name: 'إعدادات القراءة' });
     const tajweed = sheet.getByRole('checkbox', { name: /^ألوان التجويد/ });
     await expect(tajweed).toBeVisible();
-    await sheet.getByRole('tab', { name: 'طبعة ١٤٠٥هـ' }).click();
+    await sheet.getByRole('tab', { name: 'طبعة 1405هـ' }).click();
     await expect(tajweed).toBeHidden();
     await page.keyboard.press('Escape');
 
@@ -992,11 +992,11 @@ test.describe('معاني الكلمات', () => {
     const pg = page.locator('.mp-page[data-page="582"]');
     await expect(pg).toHaveClass(/ready/, { timeout: 30_000 });
     // The page's ayat are listed in order for screen readers: the index of 78:25 is its data-v.
-    const vi = await pg.locator('.mp-ayat li').evaluateAll((lis) => lis.findIndex((li) => li.textContent!.trim().endsWith('﴿٢٥﴾')));
+    const vi = await pg.locator('.mp-ayat li').evaluateAll((lis) => lis.findIndex((li) => li.textContent!.trim().endsWith('﴿25﴾')));
     expect(vi).toBeGreaterThanOrEqual(0);
     // «وَغَسَّاقٗا», the ayah's last word.
     await pg.locator(`.mp-lines [data-v="${vi}"][data-w="-1"]`).click();
-    const sheet = page.getByRole('dialog', { name: /سورة النبأ، الآية ٢٥/ });
+    const sheet = page.getByRole('dialog', { name: /سورة النبأ، الآية 25/ });
     await expect(sheet.locator('.gh-hit')).toContainText('صديد أهل النار', { timeout: 15_000 });
     // The tapped word, letters only (the order of a letter's marks may differ between texts).
     const letters = (t: string | null) => (t ?? '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
@@ -1009,11 +1009,11 @@ test.describe('معاني الكلمات', () => {
     await page.goto('/mushaf/529');
     const pg = page.locator('.mp-page[data-page="529"]');
     await expect(pg).toHaveClass(/ready/, { timeout: 30_000 });
-    const vi = await pg.locator('.mp-ayat li').evaluateAll((lis) => lis.findIndex((li) => li.textContent!.trim().endsWith('﴿١٦﴾')));
+    const vi = await pg.locator('.mp-ayat li').evaluateAll((lis) => lis.findIndex((li) => li.textContent!.trim().endsWith('﴿16﴾')));
     expect(vi).toBeGreaterThanOrEqual(0);
     // «وَنُذُرِ», the last word of 54:16, in the refrain «فكيف كان عذابي ونذر».
     await pg.locator(`.mp-lines [data-v="${vi}"][data-w="-1"]`).click();
-    const sheet = page.getByRole('dialog', { name: /سورة القمر، الآية ١٦/ });
+    const sheet = page.getByRole('dialog', { name: /سورة القمر، الآية 16/ });
     const hit = sheet.locator('.gh-hit');
     await expect(hit).toContainText('جمع نذير', { timeout: 15_000 });
     await expect(hit.locator('.gh-book')).toHaveText('غريب ابن قتيبة');
@@ -1025,7 +1025,7 @@ test.describe('معاني الكلمات', () => {
     await page.goto('/search?q=' + encodeURIComponent('غساق'));
     const section = page.getByRole('region', { name: 'معاني الكلمات' });
     await expect(section.locator('.gh-res').first()).toBeVisible({ timeout: 20_000 });
-    await section.getByRole('link', { name: /سورة النبأ الآية ٢٥/ }).click();
+    await section.getByRole('link', { name: /سورة النبأ الآية 25/ }).click();
     await expect(page).toHaveURL(/\/tafsir\/78\?a=25/);
     const meanings = page.locator('#ayah-25 details.tf-gharib');
     await expect(meanings).toHaveAttribute('open', '');
@@ -1112,20 +1112,20 @@ test.describe('review fixes (December 2026)', () => {
     await expect(page.locator('.rd-live-grid')).toHaveCount(0);
   });
 
-  test('a streak of nothing invites a start instead of showing «٠ يوم»', async ({ page }) => {
+  test('a streak of nothing invites a start instead of showing «0 يوم»', async ({ page }) => {
     await page.goto('/werd');
     const streaks = page.locator('.werd-streaks');
     await expect(streaks).toContainText('ابدأ اليوم');
-    await expect(streaks).not.toContainText('٠');
+    await expect(streaks).not.toContainText('0');
   });
 
   test('the mushaf tab names the page in the address, and a phone shows the whole juz and hizb line', async ({ page }, info) => {
     await page.goto('/mushaf/50');
-    await expect(page).toHaveTitle('سورة آل عمران، صفحة ٥٠ — تراتيل');
+    await expect(page).toHaveTitle('سورة آل عمران، صفحة 50 — تراتيل');
     if (info.project.name !== 'mobile') return;
     await page.goto('/mushaf/530');
     const meta = page.locator('.mushaf-meta');
-    await expect(meta).toContainText('الجزء ٢٧، الحزب');
+    await expect(meta).toContainText('الجزء 27، الحزب');
     expect(await meta.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   });
 
@@ -1135,7 +1135,7 @@ test.describe('review fixes (December 2026)', () => {
     await expect(page.locator('h1')).toHaveText('الصفحة غير موجودة');
     await page.goto('/mushaf/50');
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).toHaveText('سورة آل عمران، صفحة ٥٠');
+    await expect(page.locator('h1')).toHaveText('سورة آل عمران، صفحة 50');
   });
 
   test('the home page heading names the app, not the date', async ({ page }) => {

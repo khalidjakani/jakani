@@ -91,12 +91,12 @@ describe('تسميع range: positions', () => {
 describe('تسميع range: wording', () => {
   it('names the range', () => {
     expect(rangeTitle(parseRange('67')!)).toBe('سورة الملك كاملة');
-    expect(rangeTitle(parseRange('78:1-16')!)).toBe('سورة النبأ: الآيات ١–١٦');
-    expect(rangeTitle(parseRange('2:255')!)).toBe('سورة البقرة: الآية ٢٥٥');
+    expect(rangeTitle(parseRange('78:1-16')!)).toBe('سورة النبأ: الآيات 1–16');
+    expect(rangeTitle(parseRange('2:255')!)).toBe('سورة البقرة: الآية 255');
     expect(rangeTitle(parseRange('114-113')!)).toBe('الناس، الفلق');
-    expect(rangeTitle(parseRange('114-113,112:1-2')!)).toBe('الناس، الفلق، الإخلاص (١–٢)');
+    expect(rangeTitle(parseRange('114-113,112:1-2')!)).toBe('الناس، الفلق، الإخلاص (1–2)');
     expect(rangeTitle(parseRange('114-78')!)).toBe('من سورة الناس إلى سورة النبأ');
-    expect(rangeTitle(parseRange('80:10-42,81-85,86:1-5')!)).toBe('من سورة عبس الآية ١٠ إلى سورة الطارق الآية ٥');
+    expect(rangeTitle(parseRange('80:10-42,81-85,86:1-5')!)).toBe('من سورة عبس الآية 10 إلى سورة الطارق الآية 5');
   });
 });
 

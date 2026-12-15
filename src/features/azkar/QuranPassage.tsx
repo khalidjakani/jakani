@@ -14,7 +14,7 @@ export function parsePassage(q: string): { surah: number; from: number; to: numb
   return { surah, from, to: to || from };
 }
 
-/** Plain text of a passage for copy/share, e.g. "﴿…﴾ [البقرة: ٢٥٥]". */
+/** Plain text of a passage for copy/share, e.g. "﴿…﴾ [البقرة: 255]". */
 export async function passageText(q: string, pre?: 'a' | 'b'): Promise<string> {
   const { surah, from, to } = parsePassage(q);
   const d = await surahText(surah);

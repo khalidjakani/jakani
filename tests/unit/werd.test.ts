@@ -154,10 +154,10 @@ describe('Arabic counting', () => {
   it('picks the right noun form', () => {
     expect(countPages(1)).toBe('صفحة واحدة');
     expect(countPages(2)).toBe('صفحتان');
-    expect(countPages(5)).toBe('٥ صفحات');
-    expect(countPages(11)).toBe('١١ صفحة');
-    expect(countPages(103)).toBe('١٠٣ صفحات');
-    expect(countDays(30)).toBe('٣٠ يوماً');
+    expect(countPages(5)).toBe('5 صفحات');
+    expect(countPages(11)).toBe('11 صفحة');
+    expect(countPages(103)).toBe('103 صفحات');
+    expect(countDays(30)).toBe('30 يوماً');
     expect(dayWord(7)).toBe('أيام');
   });
 });

@@ -294,7 +294,7 @@ export function segments(seq: Seq, from: number, to: number): { s: number; a1: n
   return parts;
 }
 
-/** "سورة النبأ: الآيات ١–١٦"، "سورة الناس كاملة"، "الناس، الفلق، الإخلاص (١–٢)" */
+/** "سورة النبأ: الآيات 1–16"، "سورة الناس كاملة"، "الناس، الفلق، الإخلاص (1–2)" */
 export function rangeLabel(seq: Seq, from: number, to: number): string {
   const parts = segments(seq, from, to);
   const full = (p: (typeof parts)[number]) => p.a1 === 1 && p.a2 === chapter(p.s).verses;

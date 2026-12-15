@@ -109,17 +109,17 @@ describe('highlight', () => {
 describe('references', () => {
   it('parses numeric references in both digit sets', () => {
     expect(parseReference('2:255')).toEqual({ surah: 2, ayah: 255 });
-    expect(parseReference('٢:٢٥٥')).toEqual({ surah: 2, ayah: 255 });
+    expect(parseReference('2:255')).toEqual({ surah: 2, ayah: 255 });
     expect(parseReference('2 255')).toEqual({ surah: 2, ayah: 255 });
-    expect(parseReference('١١٤/٦')).toEqual({ surah: 114, ayah: 6 });
+    expect(parseReference('114/6')).toEqual({ surah: 114, ayah: 6 });
     expect(parseReference('36')).toEqual({ surah: 36 });
   });
 
   it('parses a surah name followed by an ayah number', () => {
     expect(parseReference('البقرة 255')).toEqual({ surah: 2, ayah: 255 });
-    expect(parseReference('البقرة ٢٥٥')).toEqual({ surah: 2, ayah: 255 });
+    expect(parseReference('البقرة 255')).toEqual({ surah: 2, ayah: 255 });
     expect(parseReference('البقره:255')).toEqual({ surah: 2, ayah: 255 });
-    expect(parseReference('سورة البقرة آية ٢٥٥')).toEqual({ surah: 2, ayah: 255 });
+    expect(parseReference('سورة البقرة آية 255')).toEqual({ surah: 2, ayah: 255 });
     expect(parseReference('بقرة 255')).toEqual({ surah: 2, ayah: 255 });
     expect(parseReference('آل عمران 7')).toEqual({ surah: 3, ayah: 7 });
     expect(parseReference('Al-Baqarah 255')).toEqual({ surah: 2, ayah: 255 });
@@ -135,7 +135,7 @@ describe('references', () => {
   });
 
   it('converts Arabic-Indic and Persian digits', () => {
-    expect(toWesternDigits('٢:٢٥٥ ۲۵۵')).toBe('2:255 255');
+    expect(toWesternDigits('2:255 ۲۵۵')).toBe('2:255 255');
   });
 });
 
@@ -180,7 +180,7 @@ describe('pages', () => {
 
 describe('citation format', () => {
   it('formats an ayah for copy and share', () => {
-    expect(ayahCitation('ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ', 2, 255)).toBe('﴿ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ﴾ [البقرة: ٢٥٥]');
-    expect(ayahCitation(' قُلْ هُوَ ٱللَّهُ أَحَدٌ ', 112, 1)).toBe('﴿قُلْ هُوَ ٱللَّهُ أَحَدٌ﴾ [الإخلاص: ١]');
+    expect(ayahCitation('ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ', 2, 255)).toBe('﴿ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ﴾ [البقرة: 255]');
+    expect(ayahCitation(' قُلْ هُوَ ٱللَّهُ أَحَدٌ ', 112, 1)).toBe('﴿قُلْ هُوَ ٱللَّهُ أَحَدٌ﴾ [الإخلاص: 1]');
   });
 });

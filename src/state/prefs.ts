@@ -4,6 +4,7 @@ import type { OtherRiwaya } from '../quran/data';
 
 /** 'prayer' = dark from Maghrib until Fajr at the prayer location, light otherwise. */
 export type Theme = 'prayer' | 'system' | 'light' | 'dark' | 'amoled';
+export type Accent = 'cool' | 'teal' | 'indigo' | 'emerald' | 'gold';
 export type Shape = 'rounded' | 'sharp' | 'minimal';
 export type MushafTone = 'paper' | 'white' | 'sepia';
 /** The narration the mushaf is read in: Hafs 'an 'Asim, or Warsh / Qalun 'an Nafi'. */
@@ -14,6 +15,8 @@ export type MushafEdition = '1421' | '1405';
 export interface Prefs {
   theme: Theme;
   shape: Shape;
+  /** App colour accent (Settings → المظهر). */
+  accent: Accent;
   /** UI text scale (0.85 – 1.3). */
   fontScale: number;
   /** Quran text scale in tafsir / player views (0.8 – 1.8). */
@@ -45,6 +48,7 @@ export interface Prefs {
 export const DEFAULT_PREFS: Prefs = {
   theme: 'prayer',
   shape: 'rounded',
+  accent: 'cool',
   fontScale: 1,
   quranScale: 1,
   haptics: true,
@@ -103,6 +107,7 @@ effect(() => {
   const theme = resolvedTheme.value;
   root.dataset.theme = theme;
   root.dataset.shape = prefs.value.shape;
+  root.dataset.accent = prefs.value.accent;
   root.style.setProperty('--font-scale', String(prefs.value.fontScale));
   root.style.setProperty('--quran-scale', String(prefs.value.quranScale));
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', THEME_COLOR[theme]));

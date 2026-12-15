@@ -906,3 +906,25 @@
   color: var(--danger, #c0442c);
   font-weight: 600;
 }
+
+/* Accent swatches (المظهر → لون التطبيق) */
+.sw-accent {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 66px;
+  border-radius: 12px;
+  border: 1px solid rgba(127, 127, 127, 0.22);
+}
+
+.sw-accent i {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 -7px 12px rgba(0, 0, 0, 0.22),
+    inset 0 5px 8px rgba(255, 255, 255, 0.35),
+    0 1px 3px rgba(0, 0, 0, 0.3);
+}

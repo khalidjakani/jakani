@@ -17,7 +17,7 @@ import { DENIED_TEXT, disablePush, enablePush, pushBusy, pushError, pushSupport,
 import { AT, type SalawatEvery, SALAWAT_TEXT, nextEvent } from './schedule';
 import { buildPrefs, notifyChoices, setChoice } from './state';
 
-/** «١٠:١٥ ص» for a time of day given in minutes. */
+/** «10:15 ص» for a time of day given in minutes. */
 function at(minutes: number): string {
   return timeOfDay(new Date(2000, 0, 1, Math.floor(minutes / 60), minutes % 60), undefined, prefs.value.hour12);
 }

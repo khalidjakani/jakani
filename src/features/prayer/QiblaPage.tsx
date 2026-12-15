@@ -20,7 +20,7 @@ const CARDINALS = [
   { deg: 180, label: 'ج' },
   { deg: 270, label: 'غ' },
 ];
-const kmFmt = new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 0 });
+const kmFmt = new Intl.NumberFormat('ar-EG-u-nu-latn', { maximumFractionDigits: 0 });
 const isTouch = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
 
 function polar(deg: number, r: number): [number, number] {
@@ -193,7 +193,7 @@ export default function QiblaPage() {
           )}
           {live && lowAccuracy.value && (
             <p class="qb-status warn" role="status">
-              دقة البوصلة منخفضة: حرّك الهاتف في الهواء على شكل الرقم ٨ لمعايرتها.
+              دقة البوصلة منخفضة: حرّك الهاتف في الهواء على شكل الرقم 8 لمعايرتها.
             </p>
           )}
         </section>

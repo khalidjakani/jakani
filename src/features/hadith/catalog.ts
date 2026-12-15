@@ -130,7 +130,7 @@ export const BOOKS: BookInfo[] = [
     group: 'other',
     local: '/data/riyad.json',
     credit: {
-      edition: 'بتحقيق شعيب الأرنؤوط، الطبعة الثالثة (١٤١٩هـ)',
+      edition: 'بتحقيق شعيب الأرنؤوط، الطبعة الثالثة (1419هـ)',
       source: 'OpenITI',
       sourceUrl: 'https://zenodo.org/records/17767721',
       license: 'CC BY-NC-SA 4.0',

@@ -6,7 +6,7 @@ interface Props {
   data: { key: string; pages: number }[];
   goal: number;
   today: string;
-  /** Accessible name of the chart, e.g. "الصفحات المقروءة في آخر ٧ أيام". */
+  /** Accessible name of the chart, e.g. "الصفحات المقروءة في آخر 7 أيام". */
   label: string;
 }
 
@@ -15,7 +15,7 @@ const TOP = 24;
 const BOTTOM = 30;
 const SIDE = 4;
 
-const weekday = new Intl.DateTimeFormat('ar-EG', { weekday: 'narrow' });
+const weekday = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday: 'narrow' });
 
 function dayDate(key: string): Date {
   const [y, m, d] = key.split('-').map(Number);

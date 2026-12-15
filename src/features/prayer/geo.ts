@@ -13,7 +13,7 @@ export interface PrayerLocation {
   lon: number;
   /** IANA time zone of the place. */
   tz: string;
-  source?: 'gps' | 'search' | 'legacy';
+  source?: 'gps' | 'search' | 'legacy' | 'auto';
 }
 
 export interface CityResult {

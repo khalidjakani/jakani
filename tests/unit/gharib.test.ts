@@ -206,6 +206,6 @@ describe('searching the meanings', () => {
     expect(keys('المغضوب عليهم')).toContain('1:7');
     expect(keys('المغضوب غساق')).toEqual([]);
     expect(keys('ب')).toEqual([]);
-    expect(keys('٢:٢٥٥')).toEqual([]);
+    expect(keys('2:255')).toEqual([]);
   });
 });

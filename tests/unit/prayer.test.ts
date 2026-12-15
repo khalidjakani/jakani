@@ -180,8 +180,8 @@ describe('helpers', () => {
     // Ministry of Habous timetable for Rabat, 31 Aug 2026 (GMT+1): Fajr 05:28, Maghrib 20:00.
     const rabat = { lat: 34.0209, lon: -6.8416, tz: 'Africa/Casablanca' };
     const day = computeDay(rabat, { ...EGYPTIAN, method: 'Morocco' }, { y: 2026, m: 8, d: 31 }, false);
-    expect(timeParts(day.times.fajr, rabat.tz, false).time).toMatch(/^٠?٥:٢٨$/);
-    expect(timeParts(day.times.maghrib, rabat.tz, false).time).toBe('٢٠:٠٠');
+    expect(timeParts(day.times.fajr, rabat.tz, false).time).toMatch(/^0?5:28$/);
+    expect(timeParts(day.times.maghrib, rabat.tz, false).time).toBe('20:00');
   });
 
   it('Jordan: Maghrib five minutes after sunset', () => {
@@ -194,7 +194,7 @@ describe('helpers', () => {
 
   it('formats times in the location zone with Arabic digits', () => {
     const fajr = computeDay(CAIRO, EGYPTIAN, DAY).times.fajr;
-    expect(timeParts(fajr, 'Africa/Cairo', true)).toEqual({ time: '٤:٤٨', period: 'ص' });
-    expect(timeParts(fajr, 'Africa/Cairo', false).time).toMatch(/^٠?٤:٤٨$/);
+    expect(timeParts(fajr, 'Africa/Cairo', true)).toEqual({ time: '4:48', period: 'ص' });
+    expect(timeParts(fajr, 'Africa/Cairo', false).time).toMatch(/^0?4:48$/);
   });
 });

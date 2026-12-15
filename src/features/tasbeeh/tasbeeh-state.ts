@@ -30,7 +30,7 @@ export const PRESETS: Preset[] = [
   { id: 'salat', label: 'اللهم صلِّ على محمد', text: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ' },
 ];
 
-/** تسبيح ما بعد الصلاة — صحيح مسلم (٥٩٧). */
+/** تسبيح ما بعد الصلاة — صحيح مسلم (597). */
 export const GUIDED_STEPS: { text: string; label: string; count: number }[] = [
   { label: 'سبحان الله', text: 'سُبْحَانَ اللَّهِ', count: 33 },
   { label: 'الحمد لله', text: 'الْحَمْدُ لِلَّهِ', count: 33 },

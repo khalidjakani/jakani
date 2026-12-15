@@ -24,20 +24,24 @@ export function stripDiacritics(text: string): string {
   return text.replace(DIACRITICS, '');
 }
 
-const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+/** Arabic-Indic (٠-٩) and Extended/Persian (۰-۹) digits; the app displays Western (French) digits. */
+const EASTERN = '٠١٢٣٤٥٦٧٨٩';
+const PERSIAN = '۰۱۲۳۴۵۶۷۸۹';
 
-/** 123 → ١٢٣ */
+/** Format a number for display: Western digits (French numerals) throughout. */
 export function arNum(n: number | string): string {
-  return String(n).replace(/\d/g, (d) => AR_DIGITS[Number(d)]);
+  return String(n);
 }
 
-/** ١٢٣ / 123 → 123 */
+/** Parse digits written either way (user input and legacy stored values). */
 export function parseArNum(s: string): number {
-  const western = s.replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d))).replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+  const western = String(s)
+    .replace(/[٠-٩]/g, (d) => String(EASTERN.indexOf(d)))
+    .replace(/[۰-۹]/g, (d) => String(PERSIAN.indexOf(d)));
   return Number.parseInt(western, 10);
 }
 
-/** Arabic count wording: ١ آية، ٢ آيتان، ٣ آيات، ١١ آية */
+/** Arabic count wording: 1 آية، 2 آيتان، 3 آيات، 11 آية */
 export function plural(n: number, one: string, two: string, few: string, many: string): string {
   if (n === 1) return one;
   if (n === 2) return two;

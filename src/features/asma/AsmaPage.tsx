@@ -98,13 +98,13 @@ export default function AsmaPage() {
         <ArchLattice scale={1.15} stroke="#d9a032" opacity={0.2} />
         <p class="asma-hero-kicker">قال رسول الله ﷺ:</p>
         <p class="asma-hadith">«إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا، مِائَةً إِلَّا وَاحِدًا، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ»</p>
-        <p class="asma-hadith-ref">رواه البخاري (٢٧٣٦) ومسلم (٢٦٧٧).</p>
+        <p class="asma-hadith-ref">رواه البخاري (2736) ومسلم (2677).</p>
         <label class="asma-search">
           <Icon name="search" size={18} />
           <input
             type="search"
             dir="rtl"
-            placeholder="ابحث: الرحمن، اللطيف، ٣٣…"
+            placeholder="ابحث: الرحمن، اللطيف، 33…"
             aria-label="ابحث في الأسماء"
             value={query.value}
             onInput={(e) => (query.value = (e.currentTarget as HTMLInputElement).value)}

@@ -61,7 +61,7 @@ describe('occasions', () => {
 
   it('counts the days to Arafah in the first ten of Dhu al-Hijjah', () => {
     const o = occasionsFor(find(hijri(12, 6))).find((x) => x.id === 'dhulhijjah');
-    expect(o?.text).toContain('ويوم عرفة بعد ٣ أيام');
+    expect(o?.text).toContain('ويوم عرفة بعد 3 أيام');
   });
 
   it('greets a new month, and says when it is a sacred one', () => {

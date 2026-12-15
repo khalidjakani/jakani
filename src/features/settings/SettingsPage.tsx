@@ -9,7 +9,7 @@ import { hijriDate, timeOfDay } from '../../lib/format';
 import { RIWAYAT, riwayaEdition } from '../../quran/data';
 import { CC_BY_NC_SA, QUTAYBA_SOURCE } from '../../quran/gharib';
 import { edition, EDITION_HINT, EDITIONS } from '../../quran/layout';
-import { DEFAULT_PREFS, prefs, setPref, type MushafEdition, type MushafTone, type Riwaya, type Shape, type Theme } from '../../state/prefs';
+import { DEFAULT_PREFS, prefs, setPref, type Accent, type MushafEdition, type MushafTone, type Riwaya, type Shape, type Theme } from '../../state/prefs';
 import { Icon, type IconName } from '../../ui/Icon';
 import { PageHeader, Switch } from '../../ui/kit';
 import { Mark } from '../../ui/Logo';
@@ -182,6 +182,22 @@ function ShapeArt({ s }: { s: Shape }) {
   );
 }
 
+const ACCENTS: { id: Accent; label: string; bg: string; dot: string }[] = [
+  { id: 'cool', label: 'أزرق بارد', bg: '#e1e8ee', dot: '#275f8c' },
+  { id: 'teal', label: 'فيروزي', bg: '#dfece9', dot: '#0f6a66' },
+  { id: 'indigo', label: 'نيلي', bg: '#e6e4ef', dot: '#453d85' },
+  { id: 'emerald', label: 'زمردي', bg: '#e1ede7', dot: '#1e6f4f' },
+  { id: 'gold', label: 'ذهبي', bg: '#f3e8cd', dot: '#8c5a0b' },
+];
+
+function AccentArt({ bg, dot }: { bg: string; dot: string }) {
+  return (
+    <span class="sw-accent" style={{ background: bg }}>
+      <i style={{ background: dot }} />
+    </span>
+  );
+}
+
 function AppearanceSection() {
   const p = prefs.value;
   return (
@@ -201,6 +217,18 @@ function AppearanceSection() {
             { value: 'dark', label: 'داكن', hint: 'مريح ليلاً', art: <ThemeArt t="dark" /> },
             { value: 'amoled', label: 'أسود', hint: 'يوفّر البطارية', art: <ThemeArt t="amoled" /> },
           ]}
+        />
+      </div>
+
+      <div class="set-block">
+        <ChoiceGroup<Accent>
+          name="set-accent"
+          legend="لون التطبيق"
+          variant="cards"
+          class="set-swatches set-accents"
+          value={p.accent}
+          onChange={(v) => setPref('accent', v)}
+          options={ACCENTS.map((a) => ({ value: a.id, label: a.label, art: <AccentArt bg={a.bg} dot={a.dot} /> }))}
         />
       </div>
 
@@ -405,8 +433,8 @@ function TimeSection() {
           value={p.hour12 ? '12' : '24'}
           onChange={(v) => setPref('hour12', v === '12')}
           options={[
-            { value: '12', label: '١٢ ساعة' },
-            { value: '24', label: '٢٤ ساعة' },
+            { value: '12', label: '12 ساعة' },
+            { value: '24', label: '24 ساعة' },
           ]}
         />
         <span class="set-clock-preview" aria-live="polite">

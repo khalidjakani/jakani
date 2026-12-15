@@ -120,7 +120,7 @@ function Poem({ lines, terms, id }: { lines: Bayt[]; terms: string[]; id: string
 function Credit({ ix }: { ix: SahabaIndex }) {
   return (
     <p class="sr-credit">
-      التراجم من «{ix.book}» للإمام أبي الفرج ابن الجوزي (ت ٥٩٧هـ)، {digits(ix.edition)}. النص بلفظ الكتاب دون تعليق، من{' '}
+      التراجم من «{ix.book}» للإمام أبي الفرج ابن الجوزي (ت 597هـ)، {digits(ix.edition)}. النص بلفظ الكتاب دون تعليق، من{' '}
       <a href={ix.source} target="_blank" rel="noopener noreferrer">
         مدوّنة OpenITI
       </a>{' '}

@@ -195,7 +195,7 @@ describe('numbers without text', () => {
     // 9–9.2 start Purification (it starts at 9 in the source); 11 and 13 are inside it.
     expect(book.gaps?.[2].opensSection).toBe(true);
     expect(book.gaps?.[3].opensSection).toBe(false);
-    expect(book.sections.map((s) => rangeLabel(s))).toEqual(['الأحاديث ١–٥', 'الأحاديث ٦–٨', 'الأحاديث ٩–١٣']);
+    expect(book.sections.map((s) => rangeLabel(s))).toEqual(['الأحاديث 1–5', 'الأحاديث 6–8', 'الأحاديث 9–13']);
   });
 
   it('keeps the range of a section when the source puts the run in none', () => {
@@ -209,7 +209,7 @@ describe('numbers without text', () => {
       hadiths: [entry(1, 1), entry(2, 1), entry(3, 1), entry(4, 0, ''), entry(5, 0, ''), entry(6, 2), entry(7, 2), entry(8, 2)],
     });
     expect(b.gaps?.map((g) => [g.from, g.to, g.before, g.opensSection])).toEqual([[4, 5, 3, false]]);
-    expect(b.sections.map((x) => rangeLabel(x))).toEqual(['الأحاديث ١–٣', 'الأحاديث ٦–٨']);
+    expect(b.sections.map((x) => rangeLabel(x))).toEqual(['الأحاديث 1–3', 'الأحاديث 6–8']);
   });
 
   it('finds the run that holds a number', () => {
@@ -221,10 +221,10 @@ describe('numbers without text', () => {
   });
 
   it('says which numbers have no text', () => {
-    expect(gapLabel({ from: 907, to: 907, count: 1 })).toBe('الحديث ٩٠٧: نصّه غير متوفر في المصدر.');
-    expect(gapLabel({ from: 391, to: 391.2, count: 2 })).toBe('الحديثان ٣٩١ و٣٩١٫٢: نصّهما غير متوفر في المصدر.');
-    expect(gapLabel({ from: 5, to: 14, count: 10 })).toBe('الأحاديث من ٥ إلى ١٤ (١٠ أحاديث): نصوصها غير متوفرة في المصدر.');
-    expect(gapLabel({ from: 3857, to: 3938, count: 82 })).toContain('(٨٢ حديثًا)');
+    expect(gapLabel({ from: 907, to: 907, count: 1 })).toBe('الحديث 907: نصّه غير متوفر في المصدر.');
+    expect(gapLabel({ from: 391, to: 391.2, count: 2 })).toBe('الحديثان 391 و391٫2: نصّهما غير متوفر في المصدر.');
+    expect(gapLabel({ from: 5, to: 14, count: 10 })).toBe('الأحاديث من 5 إلى 14 (10 أحاديث): نصوصها غير متوفرة في المصدر.');
+    expect(gapLabel({ from: 3857, to: 3938, count: 82 })).toContain('(82 حديثًا)');
   });
 });
 
@@ -244,8 +244,8 @@ describe('grades', () => {
   });
 
   it('translates book references with numbers', () => {
-    expect(translateGrade('Sahih Bukhari (1023) Sahih Muslim (894)')).toBe('صحيح البخاري (١٠٢٣)، صحيح مسلم (٨٩٤)');
-    expect(translateGrade('Sahih Muslim (715 After 1928)')).toBe('صحيح مسلم (٧١٥ بعد ١٩٢٨)');
+    expect(translateGrade('Sahih Bukhari (1023) Sahih Muslim (894)')).toBe('صحيح البخاري (1023)، صحيح مسلم (894)');
+    expect(translateGrade('Sahih Muslim (715 After 1928)')).toBe('صحيح مسلم (715 بعد 1928)');
   });
 
   it('drops empty or unknown grades instead of showing English', () => {

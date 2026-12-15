@@ -52,12 +52,12 @@ export function asmaKey(s: string): string {
 
 /**
  * Names matching the query, best first: the exact name, then names that start
- * with it, then names that contain it. A number (١٢ or 12) finds that entry.
+ * with it, then names that contain it. A number (12 or 12) finds that entry.
  */
 export function searchAsma(names: AsmaName[], query: string): AsmaName[] {
   const q = query.trim();
   if (!q) return names;
-  if (/^[0-9٠-٩۰-۹]+$/.test(q)) {
+  if (/^[0-90-9۰-۹]+$/.test(q)) {
     const n = parseArNum(q);
     return names.filter((x) => x.n === n);
   }

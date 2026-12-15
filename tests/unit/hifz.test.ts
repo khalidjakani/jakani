@@ -186,10 +186,10 @@ describe('wording', () => {
     const back = sequence(114, 78);
     expect(rangeLabel(back, 0, 6)).toBe('سورة الناس كاملة');
     expect(rangeLabel(back, 0, 11)).toBe('الناس، الفلق');
-    expect(rangeLabel(back, 0, 13)).toBe('الناس، الفلق، الإخلاص (١–٢)');
+    expect(rangeLabel(back, 0, 13)).toBe('الناس، الفلق، الإخلاص (1–2)');
     const fwd = sequence(2, 2);
-    expect(rangeLabel(fwd, 0, 16)).toBe('سورة البقرة: الآيات ١–١٦');
-    expect(rangeLabel(fwd, 281, 282)).toBe('سورة البقرة: الآية ٢٨٢');
+    expect(rangeLabel(fwd, 0, 16)).toBe('سورة البقرة: الآيات 1–16');
+    expect(rangeLabel(fwd, 281, 282)).toBe('سورة البقرة: الآية 282');
   });
 
   it('names scopes', () => {

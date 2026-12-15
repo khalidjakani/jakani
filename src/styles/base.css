@@ -159,7 +159,7 @@ ol {
   }
 }
 
-/* Clock values (٠:١١) must keep their left-to-right order inside Arabic text. */
+/* Clock values (0:11) must keep their left-to-right order inside Arabic text. */
 .ltr-num,
 time {
   direction: ltr;

@@ -124,7 +124,7 @@ function partLabel(p: Part): string {
 }
 
 /**
- * "سورة الملك كاملة"، "سورة النبأ: الآيات ١–١٦"، "الناس، الفلق"،
+ * "سورة الملك كاملة"، "سورة النبأ: الآيات 1–16"، "الناس، الفلق"،
  * and for longer ranges "من سورة الناس إلى سورة النبأ".
  */
 export function rangeTitle(parts: readonly Part[]): string {

@@ -33,12 +33,12 @@ export interface PrayerSettings {
 }
 
 export const DEFAULT_LOCATION: PrayerLocation = {
-  name: 'القاهرة',
-  country: 'مصر',
-  countryCode: 'EG',
-  lat: 30.0444,
-  lon: 31.2357,
-  tz: 'Africa/Cairo',
+  name: 'الدار البيضاء',
+  country: 'المغرب',
+  countryCode: 'MA',
+  lat: 33.5731,
+  lon: -7.5898,
+  tz: 'Africa/Casablanca',
 };
 
 export const DEFAULT_SETTINGS: PrayerSettings = {

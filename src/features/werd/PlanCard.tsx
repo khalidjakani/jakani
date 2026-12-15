@@ -114,7 +114,7 @@ function PlanSetup() {
         class="werd-from"
         value={from.value}
         options={[
-          { value: 'start', label: 'من أول المصحف', hint: 'سورة الفاتحة، صفحة ١' },
+          { value: 'start', label: 'من أول المصحف', hint: 'سورة الفاتحة، صفحة 1' },
           {
             value: 'last',
             label: 'من حيث توقفت',

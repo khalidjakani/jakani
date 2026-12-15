@@ -79,7 +79,7 @@ describe('searchAsma', () => {
   });
 
   it('finds a name by its number and returns everything for an empty query', () => {
-    expect(searchAsma(names, '٣٣').map((x) => x.n)).toEqual([33]);
+    expect(searchAsma(names, '33').map((x) => x.n)).toEqual([33]);
     expect(searchAsma(names, '100').map((x) => x.n)).toEqual([100]);
     expect(searchAsma(names, '  ')).toHaveLength(100);
     expect(searchAsma(names, 'شيء لا يوجد')).toEqual([]);

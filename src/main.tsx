@@ -33,6 +33,10 @@ if (localStorage.getItem('taratil:notify')?.includes('"on":true')) {
 }
 
 
+// First visit: guess the visitor's place from their IP so prayer times are right
+// without a permission prompt (skipped once they pick a place).
+void import('./features/prayer/auto-location').then((m) => m.autoDetectLocation());
+
 // Linked to other devices: sync now and whenever the app comes back.
 const syncLink = localStorage.getItem('taratil:sync');
 if (syncLink && syncLink !== 'null') {

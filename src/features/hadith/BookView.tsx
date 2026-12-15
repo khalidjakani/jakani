@@ -200,7 +200,7 @@ function Reader({ book }: { book: Book }) {
   };
 
   const raw = input.value.trim();
-  const numericQuery = /^[\d٠-٩۰-۹]+$/.test(raw) ? parseArNum(raw) : null;
+  const numericQuery = /^[\d0-9۰-۹]+$/.test(raw) ? parseArNum(raw) : null;
 
   // Debounced search (a bare number is offered as a jump instead)
   useEffect(() => {

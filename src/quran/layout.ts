@@ -16,12 +16,12 @@ export const edition = computed<MushafEdition>(() =>
 );
 
 export const EDITIONS: { id: MushafEdition; label: string }[] = [
-  { id: '1421', label: 'طبعة ١٤٢١هـ' },
-  { id: '1405', label: 'طبعة ١٤٠٥هـ' },
+  { id: '1421', label: 'طبعة 1421هـ' },
+  { id: '1405', label: 'طبعة 1405هـ' },
 ];
 
 export const EDITION_HINT =
-  'كلتاهما من طبعات مجمع الملك فهد بالمدينة النبوية، وتختلف بينهما مواضع بعض الصفحات. ألوان التجويد في طبعة ١٤٢١هـ.';
+  'كلتاهما من طبعات مجمع الملك فهد بالمدينة النبوية، وتختلف بينهما مواضع بعض الصفحات. ألوان التجويد في طبعة 1421هـ.';
 
 /** Where the 1405 print differs from the 1421 one (built by scripts/build-mushaf-1405.mjs). */
 const OLD = diff1405 as unknown as {
