@@ -4,6 +4,7 @@ import { clearDownloads } from '../../audio/offline';
 import { stop } from '../../audio/player';
 import { arNum } from '../../lib/arabic';
 import { bytes } from '../../lib/format';
+import { cancelOfflinePack, packState, warmOfflinePack } from '../../lib/offlinepack';
 import { Icon } from '../../ui/Icon';
 import { Progress } from '../../ui/kit';
 import { Sheet } from '../../ui/Sheet';
@@ -124,9 +125,50 @@ export function DataSection({ ask }: { ask: Ask }) {
   };
 
   const u = usage.value;
+  const pack = packState.value;
 
   return (
     <>
+      <div class="set-block">
+        <h3 class="set-sub">العمل دون إنترنت</h3>
+        {pack.status === 'done' ? (
+          <>
+            <p class="setting-hint pack-done">
+              <Icon name="checkCircle" size={16} /> المصحف وخطوطه نزّلت على هذا الجهاز — اقرأ وتصفح بدون إنترنت، حتى
+              الصفحات التي لم تزرها.
+            </p>
+            <button class="btn btn-sm btn-ghost" onClick={() => void warmOfflinePack()}>
+              <Icon name="refresh" size={16} /> إعادة التحميل
+            </button>
+          </>
+        ) : pack.status === 'running' ? (
+          <>
+            <p class="setting-hint">جارٍ تنزيل المصحف وخطوطه ليقرأ بدون إنترنت… أبقِ التطبيق مفتوحاً حتى ينتهي.</p>
+            <Progress value={pack.done} max={pack.total} label="التقدم في التنزيل" />
+            <p class="setting-hint">
+              نُزِّل {arNum(pack.done)} من {arNum(pack.total)} ملفاً
+              {pack.failed > 0 && <> — تعذر تنزيل {arNum(pack.failed)}</>}
+            </p>
+            <button class="btn btn-sm btn-ghost" onClick={cancelOfflinePack}>
+              <Icon name="x" size={16} /> إيقاف
+            </button>
+          </>
+        ) : (
+          <>
+            <p class="setting-hint">
+              انضغط مرة واحدة وحمّل المصحف وخطوطه على هذا الجهاز — بعدها تقرأ جميع الصفحات وتبحث بدون إنترنت. بقية
+              الأقسام (الأذكار والتفسير والحديث) تُخزَّن تلقائياً عند أول زيارة.
+            </p>
+            {pack.status === 'error' && (
+              <p class="setting-hint pack-error">تعذر تنزيل {arNum(pack.failed)} ملفاً — تأكد من الاتصال ثم أعد المحاولة.</p>
+            )}
+            <button class="btn" onClick={() => void warmOfflinePack()}>
+              <Icon name="download" size={18} /> تحميل المصحف للعمل دون إنترنت
+            </button>
+          </>
+        )}
+      </div>
+
       <div class="set-block">
         <h3 class="set-sub">النسخ الاحتياطي</h3>
         <p class="setting-hint">احفظ تقدمك وعلاماتك وإعداداتك في ملف، واستعدها على هذا الجهاز أو غيره.</p>

@@ -882,3 +882,27 @@
     width: 100%;
   }
 }
+
+/* «العمل دون إنترنت» pack status */
+.pack-done {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--primary-ink);
+  font-weight: 600;
+}
+
+.pack-done .icon {
+  flex: none;
+  margin-top: 2px;
+}
+
+[data-theme='dark'] .pack-done,
+[data-theme='amoled'] .pack-done {
+  color: var(--primary);
+}
+
+.pack-error {
+  color: var(--danger, #c0442c);
+  font-weight: 600;
+}

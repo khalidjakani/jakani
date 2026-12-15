@@ -37,7 +37,11 @@ export default defineConfig({
   ],
   // The push server (push/, `npm run dev` there) behind the same path as on Vercel.
   server: { proxy: { '/api/push': 'http://127.0.0.1:8787', '/api/sync': 'http://127.0.0.1:8787' } },
-  preview: { proxy: { '/api/push': 'http://127.0.0.1:8787', '/api/sync': 'http://127.0.0.1:8787' } },
+  preview: {
+    proxy: { '/api/push': 'http://127.0.0.1:8787', '/api/sync': 'http://127.0.0.1:8787' },
+    // The sandbox preview proxy reaches vite preview under this host.
+    allowedHosts: ['5181-iepv9lwecionp76v7nb9u.e2b.app'],
+  },
   build: {
     target: 'es2022',
     cssCodeSplit: true,

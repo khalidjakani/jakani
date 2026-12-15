@@ -10,6 +10,7 @@ import { Brand } from '../ui/Logo';
 import { navigateAfterSheets, Sheet } from '../ui/Sheet';
 import { Toaster } from '../ui/toast';
 import { FullPlayer } from './FullPlayer';
+import { InstallBanner } from './InstallBanner';
 import { MiniPlayer } from './MiniPlayer';
 import { NAV, NAV_GROUPS, isActive } from './nav';
 import { SiteFooter } from './SiteFooter';
@@ -113,6 +114,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
       </header>
 
       <main id="main" class="main" tabIndex={-1}>
+        <InstallBanner />
         <UpdateBanner />
         {children}
         {!immersive && <SiteFooter />}
