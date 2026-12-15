@@ -55,7 +55,7 @@
   color: var(--accent);
 }
 
-/* Brand: the mark and a handwritten Ruqaa wordmark */
+/* Brand: the mihrab mark and the mosque's two-line wordmark */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -68,13 +68,27 @@
   flex: none;
 }
 
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  line-height: 1.18;
+}
+
 .brand-name {
-  font-family: var(--font-hand);
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.85rem;
-  line-height: 1;
-  padding-bottom: 6px;
-  letter-spacing: 0;
+  font-size: 1.02rem;
+  white-space: nowrap;
+}
+
+.brand-city {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.46em;
+  color: var(--accent);
+  padding-inline-start: 0.12em;
 }
 
 .hand {
@@ -106,7 +120,7 @@
 }
 
 .topbar .brand-name {
-  font-size: 1.6rem;
+  font-size: 0.86rem;
 }
 
 .topbar-actions {
@@ -292,7 +306,10 @@
   }
 
   .sidebar .brand-name {
-    font-size: clamp(1.6rem, 3.8vh, 2.1rem);
+    font-size: clamp(1.02rem, 2vh, 1.18rem);
+  }
+  .sidebar .brand-city {
+    font-size: 0.66rem;
   }
 
   .side-nav {

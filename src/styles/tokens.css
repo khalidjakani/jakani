@@ -2,16 +2,16 @@
    Concept: a living manuscript. Warm paper and ink, lapis and saffron as the
    two illumination colours, vermilion for the few things that are live.
    Type: Readex Pro (interface), Reem Kufi (titles), Aref Ruqaa (the brand's
-   handwritten touch), Amiri (hadith and long Naskh text). */
+   handwritten touch), Noto Naskh Arabic (hadith and long Naskh text). */
 :root {
   --font-scale: 1;
   --quran-scale: 1;
 
   --font-ui: 'Readex Pro Variable', 'Readex Pro', system-ui, 'Segoe UI', Tahoma, sans-serif;
   --font-display: 'Reem Kufi Variable', 'Reem Kufi', 'Readex Pro Variable', sans-serif;
-  --font-hand: 'Aref Ruqaa', 'Amiri', serif;
-  --font-naskh: 'Amiri', 'Readex Pro Variable', serif;
-  --font-quran: 'Uthmanic Hafs', 'Amiri', serif;
+  --font-hand: 'Aref Ruqaa', 'Noto Naskh Arabic', serif;
+  --font-naskh: 'Noto Naskh Arabic', 'Readex Pro Variable', serif;
+  --font-quran: 'Uthmanic Hafs', 'Noto Naskh Arabic', serif;
 
   /* Illumination colours */
   --lapis: #275f8c;

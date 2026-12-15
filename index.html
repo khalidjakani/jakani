@@ -59,8 +59,8 @@
     <link rel="preconnect" href="https://static.qurancdn.com" crossorigin />
     <link rel="preconnect" href="https://www.mp3quran.net" />
     <link rel="preload" href="/fonts/UthmanicHafs.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/amiri-arabic-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/noto-naskh-arabic-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/noto-naskh-arabic-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/aref-ruqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       /* The brand's handwritten face. Declared here (not in the bundle) so the
@@ -140,7 +140,18 @@
       }
       #splash .sp-name {
         margin: calc(var(--u) * -1) 0 0;
-        font: 700 min(calc(var(--u) * 16.5), 116px) / 1.2 'Aref Ruqaa', 'Amiri', serif;
+        font: 700 min(calc(var(--u) * 9.2), 72px) / 1.5 'Aref Ruqaa', 'Noto Naskh Arabic', serif;
+        text-align: center;
+        max-width: 88vw;
+        text-wrap: balance;
+        opacity: 0;
+      }
+      #splash .sp-city {
+        margin: calc(var(--u) * 0.6) 0 0;
+        font: 700 max(13px, min(calc(var(--u) * 3.4), 18px)) / 1 'Readex Pro Variable', system-ui, sans-serif;
+        letter-spacing: 0.6em;
+        text-indent: 0.6em;
+        color: #f0b94a;
         opacity: 0;
       }
       #splash .sp-tag {
@@ -162,8 +173,11 @@
       #splash.sp-text .sp-name {
         animation: sp-rise 620ms 60ms var(--ease) both;
       }
+      #splash.sp-text .sp-city {
+        animation: sp-rise 620ms 120ms var(--ease) both;
+      }
       #splash.sp-text .sp-tag {
-        animation: sp-rise 620ms 190ms var(--ease) both;
+        animation: sp-rise 620ms 230ms var(--ease) both;
       }
       #splash.sp-out {
         opacity: 0;
@@ -198,6 +212,7 @@
           animation: none !important;
         }
         #splash .sp-name,
+        #splash .sp-city,
         #splash .sp-tag {
           opacity: 1;
         }
@@ -255,7 +270,7 @@
           max-width: 46rem;
           margin: 0 auto;
           padding: 24px 18px 48px;
-          font: 1.05rem/1.9 'Amiri', 'Readex Pro', system-ui, serif;
+          font: 1.05rem/1.9 'Noto Naskh Arabic', 'Readex Pro', system-ui, serif;
           color: #1d1b26;
         }
         .seo-page a {
@@ -286,7 +301,8 @@
             <path d="M32 54C26.6 49.6 20.6 47.9 15 48.3V41.8C20.7 41.3 26.8 43.1 32 47.2C37.2 43.1 43.3 41.3 49 41.8V48.3C43.4 47.9 37.4 49.6 32 54Z" fill="#fbf6ea" />
           </svg>
         </div>
-        <p class="sp-name">إسلام وجدة</p>
+        <p class="sp-name">جامع باب سيدي عبد الوهاب</p>
+        <p class="sp-city">و ج د ة</p>
         <p class="sp-tag">المصحف<i></i>التلاوة<i></i>الأذكار</p>
       </div>
     </div>
@@ -340,7 +356,7 @@
           s.className += ' sp-text';
         }
         try {
-          document.fonts.load('700 48px "Aref Ruqaa"', 'إسلام وجدة').then(words, words);
+          document.fonts.load('700 48px "Aref Ruqaa"', 'جامع باب سيدي عبد الوهاب').then(words, words);
         } catch (e) {
           words();
         }

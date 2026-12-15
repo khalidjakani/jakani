@@ -25,12 +25,15 @@ export function Mark({ size = 32, star = 'var(--saffron)', class: cls }: { size?
   );
 }
 
-/** Mark + handwritten wordmark. */
+/** Mark + the mosque's wordmark: «جامع باب سيدي عبد الوهاب», with «وجدة» beneath. */
 export function Brand({ size = 34, href = '/', class: cls }: { size?: number; href?: string; class?: string }) {
   return (
-    <a href={href} class={`brand${cls ? ` ${cls}` : ''}`} aria-label="إسلام وجدة — الرئيسية">
+    <a href={href} class={`brand${cls ? ` ${cls}` : ''}`} aria-label="جامع باب سيدي عبد الوهاب — وجدة، الرئيسية">
       <Mark size={size} />
-      <span class="brand-name">إسلام وجدة</span>
+      <span class="brand-text">
+        <span class="brand-name">جامع باب سيدي عبد الوهاب</span>
+        <span class="brand-city">و ج د ة</span>
+      </span>
     </a>
   );
 }

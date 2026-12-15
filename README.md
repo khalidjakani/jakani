@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/icons/icon.svg" width="112" height="112" alt="Islam Oujda logo">
+  <img src="public/icons/icon.svg" width="112" height="112" alt="جامع باب سيدي عبد الوهاب — وجدة">
   <h1>إسلام وجدة · Islam Oujda</h1>
   <p>
     <a href="https://taratil-jakani.vercel.app/"><img src="https://img.shields.io/badge/Open_the_app-taratil--jakani.vercel.app-2f4fb0?style=for-the-badge" alt="Open the app"></a>

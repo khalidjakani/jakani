@@ -1,17 +1,33 @@
-/* Amiri (the app's text face). woff2 only — every browser that supports the
-   features we use already supports woff2, and the .woff fallbacks cost ~270 KB. */
+/* Noto Naskh Arabic — the app's reading face (clear, screen-hinted, classical).
+   woff2 only. */
 @font-face {
-  font-family: 'Amiri';
+  font-family: 'Noto Naskh Arabic';
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  src: url('/fonts/amiri-arabic-400.woff2') format('woff2');
+  src: url('/fonts/noto-naskh-arabic-400.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Amiri';
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('/fonts/noto-naskh-arabic-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/fonts/noto-naskh-arabic-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Naskh Arabic';
   font-style: normal;
   font-display: swap;
   font-weight: 700;
-  src: url('/fonts/amiri-arabic-700.woff2') format('woff2');
+  src: url('/fonts/noto-naskh-arabic-700.woff2') format('woff2');
 }
