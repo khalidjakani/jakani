@@ -1011,3 +1011,31 @@ input[type='range']::-moz-range-thumb {
 .lang-btn-text {
   line-height: 1;
 }
+
+
+/* 3D artwork on the 404 screen: slow drift, still when reduced motion is asked for */
+.nf-art {
+  max-width: 46rem;
+  margin: 8px auto 0;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  border: 1px solid color-mix(in srgb, var(--saffron) 35%, var(--border));
+  box-shadow: var(--shadow-md), 0 0 60px -18px rgba(240, 185, 74, 0.35);
+}
+.nf-art img {
+  display: block;
+  width: 100%;
+  height: clamp(140px, 24vw, 260px);
+  object-fit: cover;
+  object-position: 50% 32%;
+  animation: nf-drift 14s ease-in-out infinite alternate;
+}
+@keyframes nf-drift {
+  from { transform: scale(1.05) translate(1.5%, 0); }
+  to { transform: scale(1.16) translate(-2%, -6%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-art img {
+    animation: none;
+  }
+}

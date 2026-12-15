@@ -23,6 +23,7 @@ export default defineConfig({
           'icons/favicon.svg',
           'favicon.ico',
           'icons/icon-192.png',
+          'img/3d/*.webp',
           'fonts/*.woff2',
           'assets/readex-pro-arabic-wght-*.woff2',
           'assets/readex-pro-latin-wght-*.woff2',

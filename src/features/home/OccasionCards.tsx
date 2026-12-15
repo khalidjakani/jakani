@@ -2,13 +2,27 @@ import type { ComponentChildren } from 'preact';
 import { Icon } from '../../ui/Icon';
 import type { Occasion, Season } from './occasions';
 
+/**
+ * Hand-made 3D artwork shipped with the app (public/img/3d), precached by the
+ * service worker — the seasonal cards feel alive even with no connection.
+ */
+const ART: Record<string, { src: string; pos: string }> = {
+  ramadan: { src: '/img/3d/occasion-ramadan.webp', pos: 'ramadan' },
+  'ramadan-soon': { src: '/img/3d/occasion-ramadan.webp', pos: 'ramadan' },
+  friday: { src: '/img/3d/occasion-khatam.webp', pos: 'khatam' },
+  'eid-fitr': { src: '/img/3d/occasion-khatam.webp', pos: 'khatam' },
+  'eid-adha': { src: '/img/3d/occasion-khatam.webp', pos: 'khatam' },
+  arafah: { src: '/img/3d/occasion-khatam.webp', pos: 'khatam' },
+  dhulhijjah: { src: '/img/3d/occasion-khatam.webp', pos: 'khatam' },
+};
+
 /** Today's occasions (Friday, Ramadan, the Eids, a new month…) as small cards on Home. */
 export function OccasionCards({ list }: { list: Occasion[] }) {
   if (!list.length) return null;
   return (
     <div class="occasions">
       {list.map((o) => (
-        <section key={o.id} class={`occasion occasion-${o.id}`} aria-label={o.title}>
+        <section key={o.id} class={`occasion occasion-${o.id}${ART[o.id] ? ' has-art' : ''}`} aria-label={o.title}>
           <OccasionGlyph id={o.id} />
           <div class="occasion-text">
             {o.kicker && <p class="occasion-kicker">{o.kicker}</p>}
@@ -22,6 +36,11 @@ export function OccasionCards({ list }: { list: Occasion[] }) {
               ))}
             </div>
           </div>
+          {ART[o.id] && (
+            <span class={`occasion-art occ-art-${ART[o.id].pos}`} aria-hidden="true">
+              <img src={ART[o.id].src} alt="" width={236} height={296} loading="lazy" decoding="async" />
+            </span>
+          )}
         </section>
       ))}
     </div>

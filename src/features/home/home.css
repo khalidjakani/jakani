@@ -1049,3 +1049,54 @@
   background: var(--surface-2);
   color: var(--text);
 }
+
+/* ── 3D occasion artwork (shipped offline, gently alive) ─────────────────────── */
+.occasion.has-art {
+  border-color: color-mix(in srgb, var(--saffron) 38%, var(--border));
+  box-shadow:
+    var(--shadow-sm),
+    0 0 46px -14px rgba(240, 185, 74, 0.4);
+}
+
+.occasion-art {
+  flex: none;
+  align-self: stretch;
+  width: 118px;
+  min-height: 132px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(240, 185, 74, 0.35);
+}
+.occasion-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: occasion-breathe 10s ease-in-out infinite alternate;
+}
+.occ-art-ramadan img {
+  object-position: 8% 22%;
+}
+.occ-art-khatam img {
+  object-position: 50% 18%;
+}
+@keyframes occasion-breathe {
+  from {
+    transform: scale(1.03) translate(0, 0);
+  }
+  to {
+    transform: scale(1.14) translate(-2.5%, -3%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .occasion-art img {
+    animation: none;
+  }
+}
+@media (max-width: 420px) {
+  .occasion-art {
+    width: 96px;
+  }
+}

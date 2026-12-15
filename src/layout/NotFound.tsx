@@ -15,10 +15,15 @@ export function NotFound() {
     return () => robots.remove();
   }, []);
   return (
-    <Empty icon="info" title="الصفحة غير موجودة" heading>
-      <a class="btn" href="/">
-        العودة للرئيسية
-      </a>
-    </Empty>
+    <div class="nf-wrap">
+      <figure class="nf-art" aria-hidden="true">
+        <img src="/img/3d/occasion-khatam.webp" alt="" width={1200} height={470} loading="lazy" decoding="async" />
+      </figure>
+      <Empty icon="info" title="الصفحة غير موجودة" heading>
+        <a class="btn" href="/">
+          العودة للرئيسية
+        </a>
+      </Empty>
+    </div>
   );
 }
