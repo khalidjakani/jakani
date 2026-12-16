@@ -1,0 +1,27 @@
+{
+  "name": "نُور الأذكار — القرآن والأذكار والصلاة",
+  "short_name": "نُور الأذكار",
+  "description": "القرآن الكريم بخط عثماني مع ألوان التجويد، أذكار وأدعية بعدّاد، ومواقيت الصلاة لجميع البلدان — يعمل دون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf6ed",
+  "theme_color": "#12503e",
+  "icons": [
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

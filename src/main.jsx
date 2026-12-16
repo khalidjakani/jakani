@@ -6,10 +6,12 @@ import {
   BedDouble, AlarmClock, Landmark, Droplets, House, DoorOpen, UtensilsCrossed,
   Compass, Bell, Layers, ScrollText, BookMarked, CircleDot, Flower2, ShieldCheck,
   HandHeart, BookCheck, BookHeart, Quote, ArrowRight, Check, Minus, Eye, EyeOff,
-  Hash, Clock, Bold, Type, ListOrdered, Zap,
+  Hash, Clock, Bold, Type, ListOrdered, Zap, Palette, Download, Sun, MoonStar,
 } from 'lucide-react';
 import './style.css';
 import { categories, specials, hadiths, dailyVirtue } from './data/azkar.js';
+import { QuranIndex, SurahReader } from './quran.jsx';
+import { PrayerPage } from './prayer.jsx';
 
 /* ---------------- helpers ---------------- */
 const AR = '٠١٢٣٤٥٦٧٨٩';
@@ -67,6 +69,15 @@ const DEFAULT_SETTINGS = {
   gap: 0.5,
 };
 
+export const THEMES = [
+  ['green', 'زَيْتُونِي', '#12503e'],
+  ['teal', 'بَحْرِي', '#0e6b6b'],
+  ['blue', 'سَمَاوِي', '#1e4f8a'],
+  ['plum', 'بَنَفْسَجِي', '#5b3a70'],
+  ['rose', 'وَرْدِي', '#8a3a52'],
+  ['dark', 'لَيْلِي', '#101c17'],
+];
+
 /* ---------------- rosette ornament (original svg) ---------------- */
 const Rosette = ({ size = 46 }) => (
   <svg className="rosette" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
@@ -90,12 +101,14 @@ const Divider = () => (
 );
 
 /* ---------------- header ---------------- */
-function Header({ route, go, onSettings }) {
+function Header({ route, go, onSettings, onInstall, theme, setTheme }) {
   const links = [
-    { id: 'home', label: 'الْأَذْكَارُ' },
-    { id: 'specials', label: 'أَدْعِيَةٌ خَاصَّةٌ' },
+    { id: 'home', label: 'الْأَذْكَار' },
+    { id: 'quran', label: 'الْقُرْآن' },
+    { id: 'prayer', label: 'الصَّلَاة' },
+    { id: 'specials', label: 'دُعَاءٌ خَاصّ' },
     { id: 'hadith', label: 'الْحَدِيث' },
-    { id: 'favorites', label: 'الْمُفَضَّلَةُ' },
+    { id: 'favorites', label: 'الْمُفَضَّلَة' },
     { id: 'personal', label: 'أَذْكَارِي' },
   ];
   return (
@@ -105,21 +118,35 @@ function Header({ route, go, onSettings }) {
           <span className="brand-mark"><Rosette size={34} /></span>
           <span className="brand-text">
             <strong>نُورُ الْأَذْكَارِ</strong>
-            <small>الْأَذْكَارُ وَالْأَدْعِيَةُ</small>
+            <small>الْقُرْآنُ وَالْأَذْكَارُ وَالصَّلَاة</small>
           </span>
         </button>
-        <nav className="topnav">
+        <nav className="topnav" aria-label="التنقل الرئيسي">
           {links.map((l) => (
-            <button key={l.id} className={route.name === l.id ? 'active' : ''} onClick={() => go(l.id)}>
+            <button
+              key={l.id}
+              className={route.name === l.id || (l.id === 'quran' && route.name === 'surah') || (l.id === 'specials' && route.name === 'special') ? 'active' : ''}
+              onClick={() => go(l.id)}
+            >
               {l.label}
             </button>
           ))}
         </nav>
         <div className="top-actions">
+          <button
+            className="icon-btn"
+            onClick={() => setTheme(theme === 'dark' ? 'green' : 'dark')}
+            title="الوضع الليلي"
+          >
+            {theme === 'dark' ? <Sun size={18} /> : <MoonStar size={18} />}
+          </button>
+          <button className="icon-btn" onClick={onInstall} title="تثبيت التطبيق على الهاتف">
+            <Download size={18} />
+          </button>
           <button className="icon-btn" onClick={() => go('favorites')} title="أذكارِي المفضلة">
             <Heart size={18} />
           </button>
-          <button className="icon-btn" onClick={onSettings} title="إعدادات القراءة">
+          <button className="icon-btn" onClick={onSettings} title="الإعدادات">
             <Settings size={18} />
           </button>
         </div>
@@ -129,7 +156,7 @@ function Header({ route, go, onSettings }) {
 }
 
 /* ---------------- settings drawer ---------------- */
-function SettingsDrawer({ open, onClose, settings, setSettings }) {
+function SettingsDrawer({ open, onClose, settings, setSettings, theme, setTheme }) {
   const set = (k, v) => setSettings({ ...settings, [k]: v });
   const Toggle = ({ k, label, icon: I }) => (
     <button className={'toggle-row ' + (settings[k] ? 'on' : '')} onClick={() => set(k, !settings[k])}>
@@ -142,10 +169,24 @@ function SettingsDrawer({ open, onClose, settings, setSettings }) {
       {open && <div className="drawer-overlay" onClick={onClose} />}
       <aside className={'drawer ' + (open ? 'open' : '')}>
         <div className="drawer-head">
-          <h3><Settings size={18} /> إِعْدَادَاتُ الْقِرَاءَةِ</h3>
+          <h3><Settings size={18} /> الإِعْدَادَات</h3>
           <button className="icon-btn" onClick={onClose}><X size={18} /></button>
         </div>
         <div className="drawer-body">
+          <div className="theme-row">
+            <span className="theme-label"><Palette size={15} /> لَوْنُ الْوَاجِهَة</span>
+            <div className="theme-swatches">
+              {THEMES.map(([id, label, color]) => (
+                <button
+                  key={id}
+                  title={label}
+                  className={'swatch ' + (theme === id ? 'active' : '')}
+                  style={{ background: color }}
+                  onClick={() => setTheme(id)}
+                />
+              ))}
+            </div>
+          </div>
           <label className="slider-row">
             <span><Type size={15} /> حَجْمُ الْخَطِّ <b>{settings.fontSize}</b></span>
             <input type="range" min="18" max="46" value={settings.fontSize} onChange={(e) => set('fontSize', +e.target.value)} />
@@ -162,11 +203,11 @@ function SettingsDrawer({ open, onClose, settings, setSettings }) {
             <Toggle k="tashkeel" label="إِظْهَارُ التَّشْكِيل" icon={Eye} />
             <Toggle k="bold" label="خَطٌّ عَرِيض" icon={Bold} />
             <Toggle k="showRef" label="إِظْهَارُ الْمَرْجِع" icon={BookMarked} />
-            <Toggle k="autoAdvance" label="الِانْتِقَالُ لِلذِّكْرِ التَّالِي عِنْدَ الْإِتْمَام" icon={Zap} />
+            <Toggle k="autoAdvance" label="الِانْتِقَالُ لِلذِّكْرِ التَّالِي" icon={Zap} />
             <Toggle k="arabicNums" label="الْأَرْقَامُ الْعَرَبِيَّة" icon={Hash} />
           </div>
           <button className="reset-settings" onClick={() => setSettings({ ...DEFAULT_SETTINGS })}>
-            <RotateCcw size={15} /> اسْتِعْادَةُ الِاضْبِطَاتِ الِافْتِرَاضِيَّة
+            <RotateCcw size={15} /> اسْتِعْادَةُ الِاضْبِطَاتِ
           </button>
         </div>
       </aside>
@@ -262,7 +303,7 @@ function DhikrCard({ item, id, settings, progress, setProgress, favs, toggleFav,
   );
 }
 
-/* ---------------- shared list view (category / special / favorites) ---------------- */
+/* ---------------- shared reader view ---------------- */
 function ReaderView({ title, subtitle, items, audio, settings, progress, setProgress, favs, toggleFav, arabic, onBack, backLabel, emptyHint }) {
   const refs = useRef([]);
   const [playing, setPlaying] = useState(false);
@@ -324,6 +365,34 @@ function ReaderView({ title, subtitle, items, audio, settings, progress, setProg
   );
 }
 
+/* ---------------- FAQ (SEO) ---------------- */
+function Faq() {
+  const items = [
+    ['هل الموقع يعمل دون إنترنت؟', 'نعم — بعد أول زيارة يمكنك تثبيت التطبيق على هاتفك، ويعمل الأذكار ومواقيت الصلاة ونصوص القرآن دون إنترنت، مع إمكانية تحميل السور الصوتية للاستماع في أي وقت.'],
+    ['من أين نصوص الأذكار؟', 'النصوص من حصن المسلم للقحطاني ومن القرآن والسنة الصحيحة، مع تخريج مختصر لكل ذكر.'],
+    ['هل ألوان التجويد مضبوطة؟', 'نعم — يلوّن الموقع المدّ والغُنَّة والقَلْقَلَة والإخفاء والإدغام والإظهار بألوان واضحة قابلة للتبديل حسب حجم الخط.'],
+    ['كم قارئًا متوفرًا للاستماع؟', 'أكثر من 14 قارئًا عالميًا مثل محمود خليل الحصري، وماهر المعيقلي، وعبد الرحمن السديس، وياسر الدوسري، وعبد الباسط عبد الصمد وغيرهم.'],
+  ];
+  return (
+    <section className="faq" id="faq">
+      <div className="section-head">
+        <div className="section-title">
+          <span className="section-icon violet"><Quote size={19} /></span>
+          <h2>أَسْئِلَةٌ شَائِعَة</h2>
+        </div>
+      </div>
+      <div className="faq-grid">
+        {items.map(([q, a], i) => (
+          <details key={i} className="faq-item">
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /* ---------------- home ---------------- */
 function Home({ go, settings, arabic, query, setQuery }) {
   const q = normalize(query);
@@ -333,23 +402,25 @@ function Home({ go, settings, arabic, query, setQuery }) {
   return (
     <div className="home">
       <div className="quick-links">
-        <button onClick={() => go('favorites')}><Heart size={16} /> أَذْكَارِي الْمُفَضَّلَةُ</button>
-        <button onClick={() => go('personal')}><Plus size={16} /> أَذْكَارِي الْخَاصَّةُ</button>
+        <button onClick={() => go('quran')}><BookOpen size={16} /> اقْرَأِ الْقُرْآنَ الْكَرِيم</button>
+        <button onClick={() => go('prayer')}><Clock size={16} /> مَوَاقِيتُ الصَّلَاة</button>
+        <button onClick={() => go('favorites')}><Heart size={16} /> أَذْكَارِي الْمُفَضَّلَة</button>
+        <button onClick={() => go('personal')}><Plus size={16} /> أَذْكَارِي الْخَاصَّة</button>
       </div>
 
       <section className="hero">
         <div className="hero-ornament"><Rosette size={64} /></div>
         <h1>الْأَذْكَارُ وَالْأَدْعِيَةُ</h1>
         <p className="hero-lead">
-          احْصُنْ نَفْسَكَ وَيَوْمَكَ بِأَذْكَارٍ مِنَ الْقُرْآنِ وَالسُّنَّةِ، تَطْمَئِنُّ لَهَا الْقُلُوبُ وَتَتَيَسَّرُ بِهَا الْأُمُورُ.
-          اقْرَأْ بِهَدْوِءٍ، وَعُدَّ تَكْرَارَاتِكَ، وَاحْفَظْ تَقَدُّمَكَ فِي كُلِّ قِسْمٍ.
+          احْصُنْ نَفْسَكَ وَيَوْمَكَ بِأَذْكَارٍ مِنَ الْقُرْآنِ وَالسُّنَّةِ، اقْرَأِ الْقُرْآنَ بِخَطٍّ عُثْمَانِيٍّ مُلَوَّنٍ،
+          وَاسْتَمِعْ لِأَصْوَاتِ الْقُرَّاءِ الْمَشْهُورِينَ، وَاحْمِلْ كُلَّ شَيْءٍ لِتَعْمَلَ دُونَ إِنْتِرْنِت.
         </p>
         <div className="hero-chips">
           <button onClick={() => document.getElementById('cats')?.scrollIntoView({ behavior: 'smooth' })}>
             <BookOpen size={15} /> أَقْسَامُ الْأَذْكَارِ
           </button>
-          <button onClick={() => go('hadith')}><Feather size={15} /> مِنْ مَكْتَبَةِ الْحَدِيث
-          </button>
+          <button onClick={() => go('quran')}><Sparkles size={15} /> الْقُرْآنُ بِأَلْوَانِ التَّجْوِيد</button>
+          <button onClick={() => go('hadith')}><Feather size={15} /> مِنْ مَكْتَبَةِ الْحَدِيث</button>
         </div>
       </section>
 
@@ -417,7 +488,7 @@ function Home({ go, settings, arabic, query, setQuery }) {
         </div>
         {spec.length > 42 && (
           <button className="section-more solo" onClick={() => go('specials')}>
-            وَمِائَةِ دُعَاءٍ آخَرَ... عَرْضُ الْكُلِّ <ChevronLeft size={15} />
+            وَالْبَاقِي... عَرْضُ الْكُلِّ <ChevronLeft size={15} />
           </button>
         )}
       </section>
@@ -443,6 +514,7 @@ function Home({ go, settings, arabic, query, setQuery }) {
         </div>
       </section>
 
+      <Faq />
       <Divider />
     </div>
   );
@@ -459,11 +531,45 @@ function App() {
   const [query, setQuery] = useState('');
   const [pText, setPText] = useState('');
   const [pCount, setPCount] = useState(1);
+  const [theme, setTheme] = useState(() => load('noor:theme', 'green'));
+  const [installEvt, setInstallEvt] = useState(null);
+  const [toast, setToast] = useState('');
 
   useEffect(() => save('noor:settings', settings), [settings]);
   useEffect(() => save('noor:progress', progress), [progress]);
   useEffect(() => save('noor:favs', favs), [favs]);
   useEffect(() => save('noor:personal', personal), [personal]);
+  useEffect(() => save('noor:theme', theme), [theme]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const entry = THEMES.find(([id]) => id === theme);
+    if (meta && entry) meta.setAttribute('content', entry[2]);
+  }, [theme]);
+
+  // PWA install prompt + service worker
+  useEffect(() => {
+    const onPrompt = (e) => {
+      e.preventDefault();
+      setInstallEvt(e);
+    };
+    window.addEventListener('beforeinstallprompt', onPrompt);
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+    return () => window.removeEventListener('beforeinstallprompt', onPrompt);
+  }, []);
+
+  const onInstall = () => {
+    if (installEvt) {
+      installEvt.prompt();
+      setInstallEvt(null);
+    } else {
+      setToast('للتثبيت: افتح قائمة المتصفح ← "إضافة إلى الشاشة الرئيسية" — وسيعمل التطبيق دون إنترنت');
+      setTimeout(() => setToast(''), 5200);
+    }
+  };
 
   const go = useCallback((name, params = {}) => {
     setRoute({ name, params });
@@ -487,13 +593,35 @@ function App() {
 
   return (
     <div className="app" dir="rtl" lang="ar">
-      <Header route={route} go={go} onSettings={() => setDrawer(true)} />
-      <SettingsDrawer open={drawer} onClose={() => setDrawer(false)} settings={settings} setSettings={setSettings} />
+      <Header
+        route={route}
+        go={go}
+        onSettings={() => setDrawer(true)}
+        onInstall={onInstall}
+        theme={theme}
+        setTheme={setTheme}
+      />
+      <SettingsDrawer
+        open={drawer}
+        onClose={() => setDrawer(false)}
+        settings={settings}
+        setSettings={setSettings}
+        theme={theme}
+        setTheme={setTheme}
+      />
 
       <main className="content">
         {route.name === 'home' && (
           <Home go={go} settings={settings} arabic={arabic} query={query} setQuery={setQuery} />
         )}
+
+        {route.name === 'quran' && <QuranIndex go={go} arabic={arabic} />}
+
+        {route.name === 'surah' && (
+          <SurahReader go={go} settings={settings} arabic={arabic} n={+route.params.n} />
+        )}
+
+        {route.name === 'prayer' && <PrayerPage arabic={arabic} />}
 
         {route.name === 'category' && cat && (
           <ReaderView
@@ -567,7 +695,7 @@ function App() {
 
         {route.name === 'favorites' && (
           <ReaderView
-            title="أَذْكَارِي الْمُفَضَّلَةُ"
+            title="أَذْكَارِي الْمُفَضَّلَة"
             subtitle={favItems.length ? `${num(favItems.length, arabic)} ذِكْرًا مُحَفَظًا` : ''}
             items={favItems.map((f) => f.item)}
             settings={settings}
@@ -594,7 +722,7 @@ function App() {
           <div className="page">
             <div className="page-head">
               <button className="back-btn" onClick={() => go('home')}><ChevronLeft size={16} /> الرَّئِيسِيَّة</button>
-              <h1>أَذْكَارِي الْخَاصَّةُ</h1>
+              <h1>أَذْكَارِي الْخَاصَّة</h1>
               <p>أَضِفْ أَذْكَارَكَ وَأَدْعِيَتَكَ الْخَاصَّة وَعُدَّهَا كَمَا تُحِب</p>
             </div>
             <form
@@ -659,22 +787,29 @@ function App() {
       <footer className="footer">
         <Divider />
         <p>
-          نُورُ الْأَذْكَارِ — أَذْكَارٌ وَأَدْعِيَةٌ مِنَ الْقُرْآنِ وَالسُّنَّةِ الصَّحِيحَة، مَعَ عَدَّادٍ وَمُفَضَّلَةٍ وَإِعْدَادَاتِ قِرَاءَةٍ مُتَكَامِلَة.
+          نُورُ الْأَذْكَارِ — الْقُرْآنُ الْكَرِيمُ بِأَلْوَانِ التَّجْوِيد، وَالْأَذْكَارُ وَالْأَدْعِيَةُ، وَمَوَاقِيتُ الصَّلَاةِ لِكُلِّ بَلَد.
         </p>
         <p className="footer-src">
-          النُّصُوصُ مِنْ حِصْنِ الْمُسْلِمِ (القَحْطَانِي) وَمُصَدَّرَاتِ الْقُرْآنِ وَالسُّنَّة — أَجْمَعْنَاهَا بِتَرْتِيبٍ سَهْلٍ لِلْقِرَاءَة
+          النُّصُوصُ مِنَ الْقُرْآنِ الْكَرِيمِ وَحِصْنِ الْمُسْلِمِ وَالسُّنَّةِ الصَّحِيحَة — التَّرْجَمَاتُ وَالتِّلَاوَاتُ مِنْ مَصَادِرَ مَفْتُوحَةٍ مَعَ ذِكْرِ الْمَصْدَر
         </p>
+        <p className="copyright">© khalid jakani — جميع الحقوق محفوظة</p>
       </footer>
+
+      {toast && <div className="install-toast">{toast}</div>}
 
       <nav className="mobile-nav">
         {[
           ['home', BookOpen, 'الْأَذْكَار'],
-          ['specials', HandHeart, 'خَاصَّة'],
-          ['hadith', Feather, 'الْحَدِيث'],
+          ['quran', Sparkles, 'الْقُرْآن'],
+          ['prayer', Clock, 'الصَّلَاة'],
           ['favorites', Heart, 'الْمُفَضَّلَة'],
           ['personal', Star, 'أَذْكَارِي'],
         ].map(([id, I, label]) => (
-          <button key={id} className={route.name === id ? 'active' : ''} onClick={() => go(id)}>
+          <button
+            key={id}
+            className={route.name === id || (id === 'quran' && route.name === 'surah') ? 'active' : ''}
+            onClick={() => go(id)}
+          >
             <I size={19} />
             <span>{label}</span>
           </button>
