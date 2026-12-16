@@ -88,6 +88,12 @@ export function SurahReader({ go, settings, n }) {
   const [tafsirLoading, setTafsirLoading] = useState(false);
   const [sharedAyah, setSharedAyah] = useState(null);
   const [savedPos, setSavedPos] = useState(false);
+  const [activeAyah, setActiveAyah] = useState(-1);
+  const [follow, setFollow] = useState(true);
+  const [hifz, setHifz] = useState(false);
+  const [revealed, setRevealed] = useState({});
+  const [quiz, setQuiz] = useState(null);
+  const weightsRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [audioErr, setAudioErr] = useState(false);
   const [cur, setCur] = useState(0);
@@ -158,12 +164,78 @@ export function SurahReader({ go, settings, n }) {
     setCur(0);
     setDur(0);
     setAudioErr(false);
+    setActiveAyah(-1);
+    setRevealed({});
+    setQuiz(null);
     const el = audioRef.current;
     if (el) {
       el.pause();
       el.currentTime = 0;
     }
   }, [n, reciterId]);
+
+  // أوزان الآيات للمزامنة التقديرية مع الصوت
+  useEffect(() => {
+    if (!text) {
+      weightsRef.current = null;
+      return;
+    }
+    const w = [];
+    let acc = 0;
+    for (const t of text) {
+      acc += t.length;
+      w.push(acc);
+    }
+    weightsRef.current = w;
+  }, [text]);
+
+  // تلوين الآية الجارية أثناء التلاوة
+  const onTimeUpdateSync = (e) => {
+    const t = e.target.currentTime;
+    const d = e.target.duration;
+    setCur(t);
+    const w = weightsRef.current;
+    if (!w || !d || !isFinite(d)) return;
+    const frac = Math.min(0.999, t / d);
+    const totalW = w[w.length - 1];
+    let lo = 0;
+    let hi = w.length - 1;
+    const target = frac * totalW;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (w[mid] < target) lo = mid + 1;
+      else hi = mid;
+    }
+    setActiveAyah(lo);
+  };
+
+  // التمرير التلقائي للآية الجارية
+  useEffect(() => {
+    if (!follow || !playing || activeAyah < 0) return;
+    const el = document.getElementById(`ayah-${activeAyah + 1}`);
+    if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, [activeAyah, follow, playing]);
+
+  // اختبار الحفظ — فراغ من آية عشوائية مع بدائل
+  const startQuiz = () => {
+    if (!text || text.length < 4) return;
+    const i = 1 + Math.floor(Math.random() * (text.length - 2));
+    const words = text[i].split(/\s+/);
+    const cut = Math.max(1, Math.floor(words.length * 0.55));
+    const prompt = words.slice(0, cut).join(' ');
+    const correct = words.slice(cut).join(' ');
+    const decoys = [];
+    for (let k = 0; k < 3; k++) {
+      const j = 1 + Math.floor(Math.random() * (text.length - 2));
+      const w2 = text[j].split(/\s+/);
+      const c2 = Math.max(1, Math.floor(w2.length * 0.55));
+      decoys.push(w2.slice(c2).join(' '));
+    }
+    const options = [correct, ...decoys]
+      .map((t, idx) => ({ t, ok: idx === 0 }))
+      .sort(() => Math.random() - 0.5);
+    setQuiz({ i, prompt, options, picked: null, score: quiz ? quiz.score : 0 });
+  };
 
   // check if this surah audio is downloaded
   useEffect(() => {
@@ -334,6 +406,26 @@ export function SurahReader({ go, settings, n }) {
             {fmtTime(cur)} / {fmtTime(dur)}
           </span>
           <Volume2 size={16} className="sp-vol" />
+          <button
+            className={'tool-btn mini ' + (follow ? 'done' : '')}
+            onClick={() => setFollow(!follow)}
+            title="متابعة الآية الجارية بالتمرير"
+          >
+            مُتَابَعَة
+          </button>
+          <button
+            className={'tool-btn mini ' + (hifz ? 'done' : '')}
+            onClick={() => {
+              setHifz(!hifz);
+              setRevealed({});
+            }}
+            title="وضع الحفظ — إخفاء الآيات"
+          >
+            حِفْظ
+          </button>
+          <button className="tool-btn mini" onClick={startQuiz} title="اختبار الحفظ">
+            اخْتِبَار
+          </button>
           {!available && <small className="sp-note">هذه السورة غير متوفرة لهذا القارئ</small>}
         </div>
 
@@ -364,7 +456,16 @@ export function SurahReader({ go, settings, n }) {
           {text.map((t, i) => {
             const spans = colorize(t);
             return (
-              <article key={i} id={`ayah-${i + 1}`} className="ayah-block">
+              <article
+                key={i}
+                id={`ayah-${i + 1}`}
+                className={
+                  'ayah-block' +
+                  (activeAyah === i ? ' active' : '') +
+                  (hifz && !revealed[i] ? ' hifz-hidden' : '')
+                }
+                onClick={hifz && !revealed[i] ? () => setRevealed({ ...revealed, [i]: true }) : undefined}
+              >
                 <p
                   className="ayah-quran"
                   style={{ fontSize: settings.fontSize + 6, lineHeight: settings.lineHeight / 100 + 0.25 }}
@@ -430,7 +531,7 @@ export function SurahReader({ go, settings, n }) {
         ref={audioRef}
         preload="none"
         src={available ? audioUrl : undefined}
-        onTimeUpdate={(e) => setCur(e.target.currentTime)}
+        onTimeUpdate={onTimeUpdateSync}
         onLoadedMetadata={(e) => setDur(e.target.duration)}
         onEnded={onEnded}
         onError={() => {
@@ -438,6 +539,43 @@ export function SurahReader({ go, settings, n }) {
           setPlaying(false);
         }}
       />
+
+      {quiz && (
+        <div className="quiz-overlay" onClick={() => setQuiz(null)}>
+          <div className="quiz-modal" onClick={(e) => e.stopPropagation()}>
+            <h3>اِخْتِبَارُ الْحِفْظ</h3>
+            <p className="quiz-prompt" dir="rtl">
+              {quiz.prompt} ... <strong>؟</strong>
+            </p>
+            <div className="quiz-options">
+              {quiz.options.map((o, j) => (
+                <button
+                  key={j}
+                  className={
+                    'quiz-opt' +
+                    (quiz.picked != null && o.ok ? ' correct' : '') +
+                    (quiz.picked === j && !o.ok ? ' wrong' : '')
+                  }
+                  disabled={quiz.picked != null}
+                  onClick={() => {
+                    const score = quiz.score + (o.ok ? 1 : 0);
+                    setQuiz({ ...quiz, picked: j, score });
+                  }}
+                >
+                  {o.t}
+                </button>
+              ))}
+            </div>
+            <div className="quiz-foot">
+              <span>النَّتِيجَة: {quiz.score}</span>
+              <button className="primary-btn" onClick={startQuiz}>
+                آيَةٌ أُخْرَى
+              </button>
+              <button className="tool-btn" onClick={() => setQuiz(null)}>إِغْلَاق</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="surah-nav">
         {n > 1 && (

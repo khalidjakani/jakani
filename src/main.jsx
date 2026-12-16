@@ -16,6 +16,13 @@ import { KhatmahPage } from './khatmah.jsx';
 import { QuranSearch } from './qsearch.jsx';
 import { WarshPage } from './warsh.jsx';
 import { QiblaPage } from './qibla.jsx';
+import { MushafPage } from './mushaf.jsx';
+import { TasbihPage } from './tasbih.jsx';
+import { ZakatPage } from './zakat.jsx';
+import { CalendarPage } from './calendar.jsx';
+import { StatsPage } from './stats.jsx';
+import { OfflinePage } from './offline.jsx';
+import { todayPrayerTimes, PRAYER_LABELS } from './notifyPrayer.js';
 
 /* ---------------- helpers ---------------- */
 const AR = '٠١٢٣٤٥٦٧٨٩';
@@ -75,6 +82,7 @@ const DEFAULT_SETTINGS = {
   notify: false,
   notifyMorning: '06:00',
   notifyEvening: '17:30',
+  notifyPrayers: { fajr: true, dhuhr: true, asr: false, maghrib: true, isha: true },
 };
 
 export const THEMES = [
@@ -113,6 +121,7 @@ function Header({ route, go, onSettings, onInstall, theme, setTheme }) {
   const links = [
     { id: 'home', label: 'الْأَذْكَار' },
     { id: 'quran', label: 'الْقُرْآن' },
+    { id: 'mushaf', label: 'الْمُصْحَف' },
     { id: 'prayer', label: 'الصَّلَاة' },
     { id: 'qibla', label: 'الْقِبْلَة' },
     { id: 'khatmah', label: 'الْخَتْمَة' },
@@ -168,9 +177,18 @@ function Header({ route, go, onSettings, onInstall, theme, setTheme }) {
 
 /* ---------------- settings drawer ---------------- */
 function SettingsDrawer({ open, onClose, settings, setSettings, theme, setTheme }) {
-  const set = (k, v) => setSettings({ ...settings, [k]: v });
+  const getK = (k) =>
+    k.split('.').reduce((o, p) => (o ? o[p] : undefined), settings);
+  const set = (k, v) => {
+    if (k.includes('.')) {
+      const [parent, child] = k.split('.');
+      setSettings({ ...settings, [parent]: { ...settings[parent], [child]: v } });
+    } else {
+      setSettings({ ...settings, [k]: v });
+    }
+  };
   const Toggle = ({ k, label, icon: I }) => (
-    <button className={'toggle-row ' + (settings[k] ? 'on' : '')} onClick={() => set(k, !settings[k])}>
+    <button className={'toggle-row ' + (getK(k) ? 'on' : '')} onClick={() => set(k, !getK(k))}>
       <span>{I && <I size={16} />}{label}</span>
       <i className="switch" />
     </button>
@@ -237,6 +255,19 @@ function SettingsDrawer({ open, onClose, settings, setSettings, theme, setTheme 
                   onChange={(e) => set('notifyEvening', e.target.value)}
                 />
               </label>
+            </div>
+            <div className="prayer-notify">
+              <span className="theme-label"><Clock size={15} /> تَنْبِيهَاتُ الْأَوْقَات</span>
+              <div className="toggle-list">
+                {Object.entries(PRAYER_LABELS).map(([key, label]) => (
+                  <Toggle
+                    key={key}
+                    k={'notifyPrayers.' + key}
+                    label={'تنبيه ' + label}
+                    icon={Bell}
+                  />
+                ))}
+              </div>
             </div>
           </div>
           <label className="slider-row">
@@ -451,11 +482,17 @@ function Home({ go, settings, arabic, query, setQuery }) {
     <div className="home">
       <div className="quick-links">
         <button onClick={() => go('quran')}><BookOpen size={16} /> اقْرَأِ الْقُرْآنَ الْكَرِيم</button>
+        <button onClick={() => go('mushaf')}><BookOpen size={16} /> تَصَفَّحِ الْمُصْحَف</button>
         <button onClick={() => go('qsearch')}><Search size={16} /> الْبَحْثُ فِي الْآيَات</button>
         <button onClick={() => go('prayer')}><Clock size={16} /> مَوَاقِيتُ الصَّلَاة</button>
         <button onClick={() => go('qibla')}><Compass size={16} /> الْقِبْلَة وَالْمَسَاجِد</button>
         <button onClick={() => go('khatmah')}><BookMarked size={16} /> خَتْمَةُ الْقُرْآن</button>
+        <button onClick={() => go('tasbih')}><CircleDot size={16} /> عَدَّادُ التَّسْبِيح</button>
+        <button onClick={() => go('zakat')}><Hash size={16} /> حَاسِبَةُ الزَّكَاة</button>
+        <button onClick={() => go('calendar')}><Clock size={16} /> التَّقْوِيمُ الْهِجْرِي</button>
         <button onClick={() => go('warsh')}><Feather size={16} /> أَحْكَامُ وَرْش</button>
+        <button onClick={() => go('offline')}><Download size={16} /> تَحْمِيلُ الْقُرْآن</button>
+        <button onClick={() => go('stats')}><Star size={16} /> إِحْصَائِيَّاتِي</button>
         <button onClick={() => go('favorites')}><Heart size={16} /> أَذْكَارِي الْمُفَضَّلَة</button>
         <button onClick={() => go('personal')}><Plus size={16} /> أَذْكَارِي الْخَاصَّة</button>
       </div>
@@ -656,6 +693,57 @@ function App() {
     }
   };
 
+  // تسجيل الاستخدام اليومي (للسلاسل والإحصائيات)
+  useEffect(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    const usage = load('noor:usage', []);
+    if (!usage.includes(today)) {
+      usage.push(today);
+      save('noor:usage', usage.slice(-400));
+    }
+  }, []);
+
+  // تنبيهات مواقيت الصلاة
+  useEffect(() => {
+    const np = settings.notifyPrayers || {};
+    const anyOn = Object.values(np).some(Boolean);
+    if (!anyOn || !('Notification' in window)) return undefined;
+    Notification.requestPermission().catch(() => {});
+    const timers = [];
+    const show = (title, body) => {
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.ready
+            .then((reg) => reg.showNotification(title, { body, icon: 'icons/icon-512.png', tag: title }))
+            .catch(() => {});
+        } else {
+          new Notification(title, { body, icon: 'icons/icon-512.png' });
+        }
+      } catch { /* ignore */ }
+    };
+    const schedule = (date, title, body) => {
+      const id = setTimeout(() => {
+        show(title, body);
+        const t2 = todayPrayerTimes();
+        if (t2[title]) schedule(new Date(t2[title].getTime() + 86400000), title, body);
+      }, date - Date.now());
+      timers.push(id);
+    };
+    try {
+      const t = todayPrayerTimes();
+      for (const key of Object.keys(PRAYER_LABELS)) {
+        if (!np[key]) continue;
+        const at = t[key];
+        if (at && at.getTime() > Date.now()) {
+          schedule(at, key, `حَانَ وَقْتُ صَلَاةِ ${PRAYER_LABELS[key]} — نُورُ الْأَذْكَار`);
+        } else if (at) {
+          schedule(new Date(at.getTime() + 86400000), key, `حَانَ وَقْتُ صَلَاةِ ${PRAYER_LABELS[key]} — نُورُ الْأَذْكَار`);
+        }
+      }
+    } catch { /* ignore */ }
+    return () => timers.forEach((id) => clearTimeout(id));
+  }, [settings.notifyPrayers]);
+
   const go = useCallback((name, params = {}) => {
     setRoute({ name, params });
     window.scrollTo({ top: 0 });
@@ -715,6 +803,18 @@ function App() {
         {route.name === 'qsearch' && <QuranSearch go={go} />}
 
         {route.name === 'warsh' && <WarshPage go={go} />}
+
+        {route.name === 'mushaf' && <MushafPage go={go} />}
+
+        {route.name === 'tasbih' && <TasbihPage go={go} />}
+
+        {route.name === 'zakat' && <ZakatPage go={go} />}
+
+        {route.name === 'calendar' && <CalendarPage go={go} />}
+
+        {route.name === 'stats' && <StatsPage go={go} />}
+
+        {route.name === 'offline' && <OfflinePage go={go} />}
 
         {route.name === 'category' && cat && (
           <ReaderView

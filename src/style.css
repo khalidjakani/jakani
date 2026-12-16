@@ -2093,3 +2093,492 @@ html[data-tj='none'] .ayah-quran .tj-izhar { color: inherit; }
   font-size: 11.5px;
   color: var(--muted);
 }
+
+/* ============ tasbih, zakat, calendar, stats, offline, mushaf, quiz ============ */
+.tool-btn.mini { padding: 4px 9px; font-size: 10.5px; }
+
+.ayah-block.active {
+  background: rgba(212, 175, 55, 0.13);
+  border-radius: 14px;
+  box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.13);
+}
+
+.ayah-block.hifz-hidden .ayah-quran {
+  filter: blur(7px);
+  cursor: pointer;
+  user-select: none;
+  transition: filter 0.25s;
+}
+
+.ayah-block.hifz-hidden:hover .ayah-quran {
+  filter: blur(4px);
+}
+
+/* quiz modal */
+.quiz-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 25, 18, 0.55);
+  display: grid;
+  place-items: center;
+  z-index: 90;
+  padding: 16px;
+}
+
+.quiz-modal {
+  background: var(--paper);
+  border-radius: 20px;
+  padding: 22px;
+  width: min(480px, 94vw);
+  max-height: 88vh;
+  overflow: auto;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+}
+
+.quiz-modal h3 {
+  color: var(--green-700);
+  font-family: var(--font-ui);
+  margin-bottom: 11px;
+}
+
+.quiz-prompt {
+  font-family: var(--font-mushaf);
+  font-size: 22px;
+  line-height: 2.1;
+  background: rgba(18, 80, 62, 0.07);
+  border-radius: 13px;
+  padding: 13px 15px;
+  margin-bottom: 13px;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 8px;
+}
+
+.quiz-opt {
+  font-family: var(--font-mushaf);
+  font-size: 18px;
+  line-height: 1.9;
+  text-align: right;
+  padding: 11px 15px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.quiz-opt:hover:not(:disabled) { border-color: var(--green-700); }
+.quiz-opt.correct { border-color: var(--green-700); background: rgba(28, 124, 64, 0.14); }
+.quiz-opt.wrong { border-color: var(--red-500, #c0392b); background: rgba(192, 57, 43, 0.12); }
+
+.quiz-foot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+/* tasbih */
+.tasbih-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+.tasbih-target { display: flex; align-items: center; gap: 7px; margin-bottom: 16px; color: var(--muted); font-family: var(--font-ui); font-size: 12px; }
+.chip.small { padding: 5px 11px; font-size: 11.5px; }
+
+.tasbih-big {
+  position: relative;
+  width: min(300px, 80vw);
+  height: min(300px, 80vw);
+  margin: 10px auto 16px;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle at 35% 30%, var(--green-700), var(--green-900));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 18px 50px rgba(18, 80, 62, 0.35);
+  transition: transform 0.1s;
+}
+
+.tasbih-big:active { transform: scale(0.965); }
+
+.tasbih-ring { position: absolute; inset: 6%; width: 88%; height: 88%; }
+
+.tasbih-count {
+  font-family: var(--font-ui);
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.tasbih-phrase {
+  position: absolute;
+  bottom: 23%;
+  font-family: var(--font-mushaf);
+  font-size: 19px;
+  opacity: 0.92;
+}
+
+.tasbih-done {
+  text-align: center;
+  color: var(--green-700);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 11px;
+}
+
+.tasbih-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.tasbih-meta span { display: inline-flex; align-items: center; gap: 5px; }
+
+/* zakat */
+.zakat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.zakat-grid label {
+  display: grid;
+  gap: 5px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.zakat-grid input {
+  font-family: var(--font-ui);
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.zakat-result {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 13px;
+}
+
+.zakat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.zakat-row.total {
+  border-bottom: none;
+  font-size: 15.5px;
+  color: var(--green-700);
+  padding-top: 12px;
+}
+
+.zakat-row.total strong { font-size: 19px; }
+.zakat-note { display: flex; align-items: center; gap: 6px; color: var(--muted); font-family: var(--font-ui); font-size: 12px; }
+
+/* calendar */
+.cal-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 15px;
+  margin-bottom: 18px;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 11px;
+  font-family: var(--font-ui);
+}
+
+.cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1px;
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  background: var(--bg);
+  border: 1px solid transparent;
+}
+
+.cal-day b { font-size: 13px; }
+.cal-day small { font-size: 9px; color: var(--muted); }
+.cal-day.empty { background: transparent; }
+.cal-day.today { background: var(--green-700); color: #fff; border-color: var(--gold-500); }
+.cal-day.today small { color: rgba(255, 255, 255, 0.8); }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 15.5px;
+  color: var(--green-700);
+  margin: 18px 0 10px;
+}
+
+.occ-row, .virtue-row {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 11px 15px;
+  margin-bottom: 8px;
+  font-family: var(--font-ui);
+}
+
+.occ-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.occ-row strong { display: block; font-size: 13.5px; }
+.occ-row small { color: var(--muted); font-size: 11px; }
+.occ-days { color: var(--green-700); font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+.virtue-row strong { color: var(--gold-600, #b8942e); font-size: 13px; }
+.virtue-row p { color: var(--muted); font-size: 12.5px; line-height: 2; margin-top: 4px; }
+
+/* stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 11px;
+  margin-bottom: 8px;
+}
+
+.stat-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 16px;
+  text-align: center;
+  display: grid;
+  gap: 5px;
+  place-items: center;
+  color: var(--green-700);
+}
+
+.stat-card strong { font-family: var(--font-ui); font-size: 24px; color: var(--text); }
+.stat-card span { font-family: var(--font-ui); font-size: 11.5px; color: var(--muted); }
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.badge-card {
+  background: var(--paper);
+  border: 1.5px dashed var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  display: grid;
+  gap: 4px;
+  place-items: center;
+  color: var(--muted);
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+
+.badge-card.earned {
+  filter: none;
+  opacity: 1;
+  border: 1.5px solid var(--gold-500);
+  color: var(--green-700);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.badge-card strong { font-family: var(--font-ui); font-size: 12.5px; color: var(--text); }
+.badge-card small { font-family: var(--font-ui); font-size: 10.5px; }
+
+/* offline */
+.khatmah-actions .primary-btn,
+.khatmah-actions .tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 11px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+/* mushaf */
+.quran-links button.active {
+  background: var(--green-700);
+  color: #fff;
+  border-color: var(--green-700);
+}
+
+.page-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.page-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.page-jump input {
+  width: 74px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-ui);
+  text-align: center;
+}
+
+.mushaf-sheet {
+  background: var(--paper);
+  border: 1.5px solid var(--gold-500);
+  border-radius: 18px;
+  padding: 24px 22px;
+  margin-bottom: 17px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+}
+
+.mushaf-sheet section { margin-bottom: 18px; }
+
+.mushaf-surah-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(18, 80, 62, 0.09);
+  color: var(--green-700);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.mushaf-flow {
+  font-family: var(--font-mushaf);
+  font-size: 25px;
+  line-height: 2.45;
+  text-align: justify;
+}
+
+.ayah-mini {
+  color: var(--gold-600, #b8942e);
+  font-size: 0.8em;
+}
+
+.juz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.juz-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px 14px;
+  text-align: right;
+  font-family: var(--font-ui);
+  position: relative;
+}
+
+.juz-num {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green-700);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.juz-card strong { display: block; font-size: 13px; }
+.juz-card small { display: block; color: var(--muted); font-size: 10.5px; }
+.juz-ayahs { color: var(--gold-600, #b8942e) !important; }
+
+.juz-today {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  font-style: normal;
+  background: var(--gold-500);
+  color: #fff;
+  font-size: 9.5px;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.prayer-notify {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
