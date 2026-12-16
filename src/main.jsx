@@ -23,7 +23,7 @@ import { CalendarPage } from './calendar.jsx';
 import { StatsPage } from './stats.jsx';
 import { OfflinePage } from './offline.jsx';
 import { MosquesPage } from './mosques.jsx';
-import { TasbihIcon, MosqueIcon, KaabaIcon, MushafIcon, ZakatIcon, StatsIcon, QiblaIcon, HijriIcon } from './icons.jsx';
+import { TasbihIcon, MosqueIcon, KaabaIcon, MushafIcon, ZakatIcon, StatsIcon, QiblaIcon, HijriIcon, WhatsAppIcon } from './icons.jsx';
 import { todayPrayerTimes, PRAYER_LABELS } from './notifyPrayer.js';
 
 /* ---------------- helpers ---------------- */
@@ -990,7 +990,19 @@ function App() {
         <p className="footer-src">
           النَّصُّ الْقُرْآنِيُّ بِرِوَايَةِ وَرْشٍ عَنْ نَافِع — التِّلَاوَاتُ مِنْ مَصْدَرِ mp3quran الْمَفْتُوح — الْأَذْكَارُ مِنْ حِصْنِ الْمُسْلِمِ وَالسُّنَّةِ الصَّحِيحَة
         </p>
-        <p className="copyright">© khalid jakani — جميع الحقوق محفوظة</p>
+        <p className="copyright">
+          © khalid jakani — جميع الحقوق محفوظة
+          <a
+            className="wa-link"
+            href="https://wa.me/212659271604"
+            target="_blank"
+            rel="noreferrer"
+            title="تواصل معي عبر واتساب"
+            aria-label="تواصل عبر واتساب"
+          >
+            <WhatsAppIcon size={15} />
+          </a>
+        </p>
       </footer>
 
       {toast && <div className="install-toast">{toast}</div>}
