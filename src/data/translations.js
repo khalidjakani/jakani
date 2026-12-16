@@ -17,11 +17,40 @@ export const translationUrl = (edition, surah, min = true) =>
 // normalize chapter-file payloads of quran-api into { verse: text }
 export function normalizeTranslation(payload) {
   const out = {};
-  let rows = payload && (payload.quran || payload.data || payload);
-  if (rows && !Array.isArray(rows) && typeof rows === 'object') rows = Object.values(rows);
+  if (!payload || typeof payload !== 'object') return out;
+  // quran-api shape: { "chapter": [ { "chapter": 1, "verse": 1, "text": "..." } ] }
+  const list = Array.isArray(payload.chapter)
+    ? payload.chapter
+    : Array.isArray(payload.verses)
+      ? payload.verses
+      : null;
+  if (list) {
+    for (const row of list) {
+      if (row && (row.verse || row.ayah) && row.text != null) out[String(row.verse || row.ayah)] = row.text;
+    }
+    return out;
+  }
+  let rows = payload.quran || payload.data || payload.surahs || payload;
+  if (rows && !Array.isArray(rows) && typeof rows === 'object') {
+    // map form: { "1": "text" } or { "1": { "text": ... } } or { "1:1": "text" }
+    const mapped = {};
+    let mapHits = 0;
+    for (const [k, v] of Object.entries(rows)) {
+      if (typeof v === 'string') {
+        const parts = String(k).split(':');
+        mapped[parts[parts.length - 1]] = v;
+        mapHits++;
+      } else if (v && typeof v === 'object' && typeof v.text === 'string') {
+        mapped[String(v.verse ?? k)] = v.text;
+        mapHits++;
+      }
+    }
+    if (mapHits) return mapped;
+    rows = Object.values(rows);
+  }
   if (Array.isArray(rows)) {
     for (const row of rows) {
-      if (row && (row.verse || row.ayah) && row.text != null) out[row.verse || row.ayah] = row.text;
+      if (row && (row.verse || row.ayah) && row.text != null) out[String(row.verse || row.ayah)] = row.text;
     }
   }
   return out;

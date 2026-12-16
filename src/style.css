@@ -1684,3 +1684,412 @@ section { margin-top: 38px; }
 
 .sp-vol { color: var(--muted); flex: none; }
 .sp-note { width: 100%; color: var(--muted); font-size: 11px; }
+
+/* ============ new features: tafsir, share, khatmah, search, qibla, warsh ============ */
+.quran-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.quran-links button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--green-700);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.18s;
+}
+
+.quran-links button:hover {
+  background: var(--green-700);
+  color: #fff;
+  border-color: var(--green-700);
+}
+
+.ayah-tafsir {
+  margin-top: 7px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.95;
+  color: var(--muted);
+  background: rgba(212, 175, 55, 0.07);
+  border-right: 3px solid var(--gold-500);
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.tafsir-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--gold-600, #b8942e);
+  background: rgba(212, 175, 55, 0.15);
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-left: 7px;
+}
+
+.ayah-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 3px 10px;
+  transition: 0.18s;
+}
+
+.ayah-share:hover {
+  color: var(--green-700);
+  border-color: var(--green-700);
+}
+
+/* khatmah */
+.khatmah-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+
+.khatmah-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--green-700);
+  margin-bottom: 12px;
+}
+
+.khatmah-top strong { color: var(--text); font-size: 16px; }
+.khatmah-top .tool-btn { margin-right: auto; }
+
+.khatmah-form {
+  display: grid;
+  gap: 12px;
+}
+
+.khatmah-form label {
+  display: grid;
+  gap: 5px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.khatmah-form select,
+.khatmah-form input,
+.notify-times input,
+.tj-select {
+  font-family: var(--font-ui);
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.kp-bar {
+  height: 12px;
+  background: var(--bg);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.kp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-700), var(--gold-500));
+  border-radius: 999px;
+  transition: width 0.5s;
+}
+
+.kp-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.kp-meta span { display: inline-flex; align-items: center; gap: 5px; }
+
+.khatmah-pos {
+  margin-top: 13px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  line-height: 2;
+}
+
+.kp-ahead { color: var(--green-700); font-size: 12.5px; }
+.kp-behind { color: var(--amber-600, #b45309); font-size: 12.5px; }
+
+.khatmah-actions { margin-top: 13px; display: flex; gap: 9px; }
+
+.khatmah-tip {
+  background: rgba(212, 175, 55, 0.09);
+  border: 1px dashed var(--gold-500);
+  border-radius: 13px;
+  padding: 12px 15px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 2;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+/* search */
+.search-ref {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  margin-bottom: 5px;
+}
+
+.search-ref > button:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--green-700);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.jump-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--green-700);
+  color: #fff;
+  border-radius: 14px;
+  padding: 13px 16px;
+  margin-bottom: 15px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+
+.jump-card .primary-btn {
+  margin-right: auto;
+  background: #fff;
+  color: var(--green-700);
+}
+
+/* qibla & mosques */
+.qibla-page .primary-btn.wide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px;
+  font-size: 15px;
+}
+
+.qibla-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+.compass-wrap {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  flex: none;
+}
+
+.compass-dial {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--green-700);
+  border-radius: 50%;
+  transition: transform 0.4s;
+}
+
+.compass-dial .c-n, .compass-dial .c-e, .compass-dial .c-s, .compass-dial .c-w {
+  position: absolute;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.compass-dial .c-n { top: 6px; right: 50%; transform: translateX(50%); color: var(--red-500, #c0392b); }
+.compass-dial .c-s { bottom: 6px; right: 50%; transform: translateX(50%); }
+.compass-dial .c-e { right: 8px; top: 50%; transform: translateY(-50%); }
+.compass-dial .c-w { left: 8px; top: 50%; transform: translateY(-50%); }
+
+.compass-needle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--green-700);
+  transition: transform 0.4s;
+}
+
+.kaaba-dot {
+  position: absolute;
+  bottom: -7px;
+  right: 50%;
+  transform: translateX(50%);
+  font-size: 17px;
+}
+
+.qibla-info {
+  display: grid;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+}
+
+.qibla-info p { display: flex; align-items: center; gap: 7px; }
+.qibla-hint { color: var(--muted); font-size: 11.5px; line-height: 1.9; max-width: 300px; }
+
+.mosque-list h2 {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  margin: 18px 0 10px;
+}
+
+.mosque-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 11px 15px;
+  margin-bottom: 8px;
+  font-family: var(--font-ui);
+}
+
+.mosque-row strong { display: block; font-size: 13.5px; }
+.mosque-row small { color: var(--muted); font-size: 11px; }
+.mosque-row a.tool-btn { text-decoration: none; }
+
+/* warsh article */
+.warsh-article {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.warsh-article section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.warsh-article h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 15.5px;
+  color: var(--green-700);
+  margin-bottom: 10px;
+}
+
+.warsh-article p,
+.warsh-article li {
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  line-height: 2.15;
+  color: var(--text);
+}
+
+.warsh-article ul {
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+
+.warsh-article li {
+  background: rgba(18, 80, 62, 0.06);
+  border-radius: 11px;
+  padding: 9px 13px;
+}
+
+.warsh-note {
+  margin-top: 11px;
+  color: var(--muted) !important;
+  font-size: 12px !important;
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+}
+
+.warsh-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+/* tajweed palettes */
+html[data-tj='green'] .ayah-quran .tj-madd,
+html[data-tj='green'] .ayah-quran .tj-ghunnah,
+html[data-tj='green'] .ayah-quran .tj-qalqalah,
+html[data-tj='green'] .ayah-quran .tj-ikhfa,
+html[data-tj='green'] .ayah-quran .tj-idgham,
+html[data-tj='green'] .ayah-quran .tj-izhar { color: var(--green-700); }
+
+html[data-tj='gold'] .ayah-quran .tj-madd,
+html[data-tj='gold'] .ayah-quran .tj-ghunnah,
+html[data-tj='gold'] .ayah-quran .tj-qalqalah,
+html[data-tj='gold'] .ayah-quran .tj-ikhfa,
+html[data-tj='gold'] .ayah-quran .tj-idgham,
+html[data-tj='gold'] .ayah-quran .tj-izhar { color: var(--gold-500); }
+
+html[data-tj='none'] .ayah-quran .tj-madd,
+html[data-tj='none'] .ayah-quran .tj-ghunnah,
+html[data-tj='none'] .ayah-quran .tj-qalqalah,
+html[data-tj='none'] .ayah-quran .tj-ikhfa,
+html[data-tj='none'] .ayah-quran .tj-idgham,
+html[data-tj='none'] .ayah-quran .tj-izhar { color: inherit; }
+
+/* notify block in settings */
+.notify-block {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.notify-times {
+  display: flex;
+  gap: 12px;
+  margin-top: 9px;
+}
+
+.notify-times label {
+  display: grid;
+  gap: 5px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  color: var(--muted);
+}

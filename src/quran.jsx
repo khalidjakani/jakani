@@ -2,11 +2,15 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Search, Play, Pause, Download, Trash2, Loader2,
   ChevronLeft, Check, WifiOff, SkipBack, SkipForward, Volume2,
+  Share2, Bookmark,
 } from 'lucide-react';
 import { surahs } from './data/surahs.js';
 import { reciters, surahAudioUrl, hasSurah } from './data/reciters.js';
 import { translations, translationUrl, normalizeTranslation } from './data/translations.js';
+import { tafsirs } from './data/tafsirs.js';
 import { colorize, TJ_LABELS } from './tajweed.js';
+import { renderAyahCard, shareAyahCard } from './sharecard.js';
+import { loadKhatmah, saveKhatmah } from './khatmah.jsx';
 
 const load = (k, d) => {
   try {
@@ -45,6 +49,11 @@ export function QuranIndex({ go }) {
         <h1>الْقُرْآنُ الْكَرِيمُ</h1>
         <p>رواية ورش عن نافع — قِرَاءَةُ أَهْلِ الْمَغْرِبِ وَالْمَذْهَبِ الْمَالِكِي — بِخَطٍّ وَاضِحٍ مُبَسَّطٍ مَعَ أَلْوَانِ التَّجْوِيد، وَتِلَاوَاتٍ لِأَشْهَرِ الْقُرَّاء</p>
       </div>
+      <div className="quran-links">
+        <button onClick={() => go('qsearch')}><Search size={15} /> الْبَحْث فِي الْآيَات</button>
+        <button onClick={() => go('khatmah')}><Bookmark size={15} /> الْخَتْمَة</button>
+        <button onClick={() => go('warsh')}><ChevronLeft size={15} className="flip" /> أَحْكَامُ وَرْش</button>
+      </div>
       <div className="search-box">
         <Search size={18} />
         <input placeholder="ابحث باسم السورة أو رقمها..." value={q} onChange={(e) => setQ(e.target.value)} />
@@ -74,6 +83,11 @@ export function SurahReader({ go, settings, n }) {
   const [trCode, setTrCode] = useState(() => load('noor:tr', 'off'));
   const [trMap, setTrMap] = useState({});
   const [trLoading, setTrLoading] = useState(false);
+  const [tafsirCode, setTafsirCode] = useState(() => load('noor:tafsir', 'off'));
+  const [tafsirMap, setTafsirMap] = useState({});
+  const [tafsirLoading, setTafsirLoading] = useState(false);
+  const [sharedAyah, setSharedAyah] = useState(null);
+  const [savedPos, setSavedPos] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [audioErr, setAudioErr] = useState(false);
   const [cur, setCur] = useState(0);
@@ -83,11 +97,28 @@ export function SurahReader({ go, settings, n }) {
 
   const reciter = reciters.find((r) => r.id === reciterId) || reciters[0];
   const tr = translations.find((t) => t.code === trCode) || translations[0];
+  const tafsir = tafsirs.find((t) => t.code === tafsirCode) || tafsirs[0];
   const available = hasSurah(reciter, n);
   const audioUrl = surahAudioUrl(reciter, n);
 
   useEffect(() => save('noor:reciter', reciterId), [reciterId]);
   useEffect(() => save('noor:tr', trCode), [trCode]);
+  useEffect(() => save('noor:tafsir', tafsirCode), [tafsirCode]);
+
+  // load tafsir (lazy + cached)
+  useEffect(() => {
+    let alive = true;
+    setTafsirMap({});
+    if (!tafsir.edition) return undefined;
+    setTafsirLoading(true);
+    translationFetcher(tafsir.edition, n)
+      .then((map) => alive && setTafsirMap(map))
+      .catch(() => alive && setTafsirMap({}))
+      .finally(() => alive && setTafsirLoading(false));
+    return () => {
+      alive = false;
+    };
+  }, [tafsir.edition, n]);
 
   // load arabic text (cached by the service worker for offline use)
   useEffect(() => {
@@ -222,7 +253,31 @@ export function SurahReader({ go, settings, n }) {
               ))}
             </select>
           </label>
+          <label className="tool-field">
+            <span>التَّفْسِير</span>
+            <select value={tafsirCode} onChange={(e) => setTafsirCode(e.target.value)}>
+              {tafsirs.map((t) => (
+                <option key={t.code} value={t.code}>
+                  {t.name}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="tool-actions">
+            <button
+              className={'tool-btn ' + (savedPos ? 'done' : '')}
+              onClick={() => {
+                const k = loadKhatmah();
+                k.lastS = n;
+                k.lastA = 1;
+                saveKhatmah(k);
+                setSavedPos(true);
+                setTimeout(() => setSavedPos(false), 2200);
+              }}
+              title="حفظ السورة كموضع قراءة في الختمة"
+            >
+              <Bookmark size={15} /> {savedPos ? 'حُفِظ' : 'حِفْظُ الْمَوْضِع'}
+            </button>
             {dl === 'done' ? (
               <button className="tool-btn done" onClick={clearDownload} title="حذف التحميل">
                 <Check size={16} /> مُحَمَّل <Trash2 size={13} />
@@ -337,6 +392,28 @@ export function SurahReader({ go, settings, n }) {
                     {trLoading && !trMap[i + 1] ? '…' : trMap[i + 1] || ''}
                   </p>
                 )}
+                {tafsir.edition && (
+                  <p className="ayah-tafsir" dir="rtl">
+                    <span className="tafsir-tag">{tafsir.name}</span>
+                    {tafsirLoading && !tafsirMap[i + 1] ? '…' : tafsirMap[i + 1] || ''}
+                  </p>
+                )}
+                <button
+                  className="ayah-share"
+                  onClick={async () => {
+                    setSharedAyah(i + 1);
+                    const card = await renderAyahCard({
+                      ayahText: t,
+                      surahName: surah.name,
+                      ayahNo: i + 1,
+                    });
+                    await shareAyahCard(card);
+                    setTimeout(() => setSharedAyah(null), 2200);
+                  }}
+                  title="مشاركة الآية كبطاقة"
+                >
+                  <Share2 size={13} /> {sharedAyah === i + 1 ? 'جارٍ...' : 'مشاركة'}
+                </button>
               </article>
             );
           })}

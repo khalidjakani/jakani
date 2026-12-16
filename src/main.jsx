@@ -12,6 +12,10 @@ import './style.css';
 import { categories, specials, hadiths, dailyVirtue } from './data/azkar.js';
 import { QuranIndex, SurahReader } from './quran.jsx';
 import { PrayerPage } from './prayer.jsx';
+import { KhatmahPage } from './khatmah.jsx';
+import { QuranSearch } from './qsearch.jsx';
+import { WarshPage } from './warsh.jsx';
+import { QiblaPage } from './qibla.jsx';
 
 /* ---------------- helpers ---------------- */
 const AR = '٠١٢٣٤٥٦٧٨٩';
@@ -67,6 +71,10 @@ const DEFAULT_SETTINGS = {
   autoAdvance: true,
   arabicNums: true,
   gap: 0.5,
+  tajweed: 'multi',
+  notify: false,
+  notifyMorning: '06:00',
+  notifyEvening: '17:30',
 };
 
 export const THEMES = [
@@ -106,6 +114,9 @@ function Header({ route, go, onSettings, onInstall, theme, setTheme }) {
     { id: 'home', label: 'الْأَذْكَار' },
     { id: 'quran', label: 'الْقُرْآن' },
     { id: 'prayer', label: 'الصَّلَاة' },
+    { id: 'qibla', label: 'الْقِبْلَة' },
+    { id: 'khatmah', label: 'الْخَتْمَة' },
+    { id: 'warsh', label: 'وَرْش' },
     { id: 'specials', label: 'دُعَاءٌ خَاصّ' },
     { id: 'hadith', label: 'الْحَدِيث' },
     { id: 'favorites', label: 'الْمُفَضَّلَة' },
@@ -191,6 +202,43 @@ function SettingsDrawer({ open, onClose, settings, setSettings, theme, setTheme 
             <span><Type size={15} /> حَجْمُ الْخَطِّ <b>{settings.fontSize}</b></span>
             <input type="range" min="18" max="46" value={settings.fontSize} onChange={(e) => set('fontSize', +e.target.value)} />
           </label>
+          <div className="theme-row">
+            <span className="theme-label"><Palette size={15} /> أَلْوَانُ التَّجْوِيد</span>
+            <select
+              className="tj-select"
+              value={settings.tajweed}
+              onChange={(e) => set('tajweed', e.target.value)}
+            >
+              <option value="multi">مُلَوَّن (الافتراضي)</option>
+              <option value="green">أَخْضَر</option>
+              <option value="gold">ذَهَبِي</option>
+              <option value="none">بِدُون أَلْوَان</option>
+            </select>
+          </div>
+          <div className="notify-block">
+            <span className="theme-label"><Bell size={15} /> تَنْبِيهَاتُ الْأَذْكَار</span>
+            <div className="toggle-list">
+              <Toggle k="notify" label="تَنْبِيهُ الصَّبَاح وَالْمَسَاء" icon={Bell} />
+            </div>
+            <div className="notify-times">
+              <label>
+                الصَّبَاح
+                <input
+                  type="time"
+                  value={settings.notifyMorning}
+                  onChange={(e) => set('notifyMorning', e.target.value)}
+                />
+              </label>
+              <label>
+                الْمَسَاء
+                <input
+                  type="time"
+                  value={settings.notifyEvening}
+                  onChange={(e) => set('notifyEvening', e.target.value)}
+                />
+              </label>
+            </div>
+          </div>
           <label className="slider-row">
             <span><ListOrdered size={15} /> تَبَاعُدُ السُّطُور <b>{settings.lineHeight}%</b></span>
             <input type="range" min="120" max="220" step="10" value={settings.lineHeight} onChange={(e) => set('lineHeight', +e.target.value)} />
@@ -403,7 +451,11 @@ function Home({ go, settings, arabic, query, setQuery }) {
     <div className="home">
       <div className="quick-links">
         <button onClick={() => go('quran')}><BookOpen size={16} /> اقْرَأِ الْقُرْآنَ الْكَرِيم</button>
+        <button onClick={() => go('qsearch')}><Search size={16} /> الْبَحْثُ فِي الْآيَات</button>
         <button onClick={() => go('prayer')}><Clock size={16} /> مَوَاقِيتُ الصَّلَاة</button>
+        <button onClick={() => go('qibla')}><Compass size={16} /> الْقِبْلَة وَالْمَسَاجِد</button>
+        <button onClick={() => go('khatmah')}><BookMarked size={16} /> خَتْمَةُ الْقُرْآن</button>
+        <button onClick={() => go('warsh')}><Feather size={16} /> أَحْكَامُ وَرْش</button>
         <button onClick={() => go('favorites')}><Heart size={16} /> أَذْكَارِي الْمُفَضَّلَة</button>
         <button onClick={() => go('personal')}><Plus size={16} /> أَذْكَارِي الْخَاصَّة</button>
       </div>
@@ -543,10 +595,43 @@ function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-tj', settings.tajweed);
     const meta = document.querySelector('meta[name="theme-color"]');
     const entry = THEMES.find(([id]) => id === theme);
     if (meta && entry) meta.setAttribute('content', entry[2]);
-  }, [theme]);
+  }, [theme, settings.tajweed]);
+
+  // أذكار الصباح والمساء — تنبيهات المتصفح
+  useEffect(() => {
+    if (!settings.notify || !('Notification' in window)) return undefined;
+    Notification.requestPermission().catch(() => {});
+    const timers = [];
+    const show = (title, body) => {
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.ready
+            .then((reg) => reg.showNotification(title, { body, icon: 'icons/icon-512.png', tag: title }))
+            .catch(() => {});
+        } else {
+          new Notification(title, { body, icon: 'icons/icon-512.png' });
+        }
+      } catch { /* ignore */ }
+    };
+    const schedule = (hhmm, title, body) => {
+      const [h, m] = String(hhmm).split(':').map(Number);
+      const t = new Date();
+      t.setHours(h || 0, m || 0, 0, 0);
+      if (t <= new Date()) t.setDate(t.getDate() + 1);
+      const id = setTimeout(() => {
+        show(title, body);
+        schedule(hhmm, title, body);
+      }, t - Date.now());
+      timers.push(id);
+    };
+    schedule(settings.notifyMorning, 'أذكار الصباح', 'حَانَ وَقْتُ أَذْكَارِ الصَّبَاح — نُورُ الْأَذْكَار');
+    schedule(settings.notifyEvening, 'أذكار المساء', 'حَانَ وَقْتُ أَذْكَارِ الْمَسَاء — نُورُ الْأَذْكَار');
+    return () => timers.forEach((id) => clearTimeout(id));
+  }, [settings.notify, settings.notifyMorning, settings.notifyEvening]);
 
   // PWA install prompt + service worker
   useEffect(() => {
@@ -622,6 +707,14 @@ function App() {
         )}
 
         {route.name === 'prayer' && <PrayerPage arabic={arabic} />}
+
+        {route.name === 'qibla' && <QiblaPage go={go} />}
+
+        {route.name === 'khatmah' && <KhatmahPage go={go} />}
+
+        {route.name === 'qsearch' && <QuranSearch go={go} />}
+
+        {route.name === 'warsh' && <WarshPage go={go} />}
 
         {route.name === 'category' && cat && (
           <ReaderView
