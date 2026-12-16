@@ -18,7 +18,7 @@
   --radius: 16px;
   --font-ui: 'Tajawal', 'Segoe UI', 'Noto Kufi Arabic', sans-serif;
   --font-quran: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
-  --font-mushaf: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+  --font-mushaf: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
 
   /* tajweed palette */
   --tj-madd: #c0651c;
@@ -1620,3 +1620,67 @@ section { margin-top: 38px; }
   .quran-tools { flex-direction: column; align-items: stretch; }
   .tool-field select, .tool-field input { min-width: 0; width: 100%; }
 }
+
+/* ============ surah audio player (per-surah mp3) ============ */
+.surah-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 12px 14px;
+  flex-wrap: wrap;
+}
+
+.surah-player.playing {
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 3px var(--gold-100);
+}
+
+.sp-play {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green-800);
+  color: #fff;
+  transition: 0.18s;
+}
+
+.sp-play:hover:not(:disabled) { background: var(--green-900); }
+.sp-play:disabled { opacity: 0.5; cursor: default; }
+
+.sp-skip {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  color: var(--green-700);
+  background: var(--paper);
+}
+
+.sp-skip:disabled { opacity: 0.4; cursor: default; }
+
+.sp-seek {
+  flex: 1;
+  min-width: 120px;
+  accent-color: var(--green-700);
+}
+
+.sp-time {
+  font-size: 11.5px;
+  color: var(--muted);
+  direction: ltr;
+  font-family: var(--font-ui);
+  flex: none;
+}
+
+.sp-vol { color: var(--muted); flex: none; }
+.sp-note { width: 100%; color: var(--muted); font-size: 11px; }

@@ -9,7 +9,7 @@ const PRECACHE = [
   './index.html',
   './icons/icon-512.png',
   './manifest.webmanifest',
-  './quran/uthmani.json',
+  './quran/quran.json',
 ];
 
 self.addEventListener('install', (event) => {
@@ -41,7 +41,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  const isAudio = url.hostname === 'cdn.islamic.network' || url.hostname === 'everyayah.com';
+  const isAudio = url.hostname === 'cdn.islamic.network' || url.hostname === 'everyayah.com' || url.hostname === 'cdn.mp3quran.net' || url.hostname === 'download.quranicaudio.com';
   const isTranslation = url.hostname === 'cdn.jsdelivr.net';
   const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
 

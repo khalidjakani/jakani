@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
-  Search, Play, Pause, SkipBack, SkipForward, Download, Trash2, Loader2,
-  Volume2, ChevronLeft, BookOpen, Check, WifiOff,
+  Search, Play, Pause, Download, Trash2, Loader2,
+  ChevronLeft, Check, WifiOff, SkipBack, SkipForward, Volume2,
 } from 'lucide-react';
-import { surahs, globalAyah } from './data/surahs.js';
-import { reciters, altBitrates } from './data/reciters.js';
+import { surahs } from './data/surahs.js';
+import { reciters, surahAudioUrl, hasSurah } from './data/reciters.js';
 import { translations, translationUrl, normalizeTranslation } from './data/translations.js';
 import { colorize, TJ_LABELS } from './tajweed.js';
 
@@ -23,33 +23,27 @@ const save = (k, v) => {
 };
 
 const AUDIO_CACHE = 'noor-audio-v1';
-
-function audioUrls(reciter, g, surah, ayah) {
-  const primary = reciter.src(g, surah, ayah);
-  if (reciter.id === 'yasser') return [primary];
-  const list = [primary];
-  for (const b of altBitrates) {
-    if (b !== reciter.bitrate) list.push(`https://cdn.islamic.network/quran/audio/${b}/${reciter.id}/${g}.mp3`);
-  }
-  return list;
-}
+const fmtTime = (s) => {
+  if (!isFinite(s)) return '0:00';
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${m}:${String(sec).padStart(2, '0')}`;
+};
 
 /* ================= Quran index ================= */
-export function QuranIndex({ go, arabic }) {
+export function QuranIndex({ go }) {
   const [q, setQ] = useState('');
-  const filtered = useMemo(() => {
+  const filtered = surahs.filter((s) => {
     const n = q.trim();
-    if (!n) return surahs;
-    return surahs.filter(
-      (s) => s.name.includes(n) || s.t.toLowerCase().includes(n.toLowerCase()) || String(s.n) === n
-    );
-  }, [q]);
+    if (!n) return true;
+    return s.name.includes(n) || s.t.toLowerCase().includes(n.toLowerCase()) || String(s.n) === n;
+  });
 
   return (
     <div className="page">
       <div className="page-head">
         <h1>الْقُرْآنُ الْكَرِيمُ</h1>
-        <p>اقرأ بخط عثماني واضح مع ألوان التجويد، واستمع بأصوات أشهر القرّاء، وحمّل السور للاستماع دون إنترنت</p>
+        <p>رواية ورش عن نافع — قِرَاءَةُ أَهْلِ الْمَغْرِبِ وَالْمَذْهَبِ الْمَالِكِي — بِخَطٍّ وَاضِحٍ مُبَسَّطٍ مَعَ أَلْوَانِ التَّجْوِيد، وَتِلَاوَاتٍ لِأَشْهَرِ الْقُرَّاء</p>
       </div>
       <div className="search-box">
         <Search size={18} />
@@ -72,7 +66,7 @@ export function QuranIndex({ go, arabic }) {
 }
 
 /* ================= Surah reader ================= */
-export function SurahReader({ go, settings, arabic, n }) {
+export function SurahReader({ go, settings, n }) {
   const surah = surahs[n - 1];
   const [text, setText] = useState(null);
   const [err, setErr] = useState(false);
@@ -80,15 +74,17 @@ export function SurahReader({ go, settings, arabic, n }) {
   const [trCode, setTrCode] = useState(() => load('noor:tr', 'off'));
   const [trMap, setTrMap] = useState({});
   const [trLoading, setTrLoading] = useState(false);
-  const [playingIdx, setPlayingIdx] = useState(null); // 0-based ayah index
+  const [playing, setPlaying] = useState(false);
   const [audioErr, setAudioErr] = useState(false);
-  const [dl, setDl] = useState({ state: 'idle', done: 0, total: 0 }); // idle|working|done
+  const [cur, setCur] = useState(0);
+  const [dur, setDur] = useState(0);
+  const [dl, setDl] = useState('idle'); // idle | working | done
   const audioRef = useRef(null);
-  const urlIdx = useRef(0);
-  const listRef = useRef(null);
 
   const reciter = reciters.find((r) => r.id === reciterId) || reciters[0];
   const tr = translations.find((t) => t.code === trCode) || translations[0];
+  const available = hasSurah(reciter, n);
+  const audioUrl = surahAudioUrl(reciter, n);
 
   useEffect(() => save('noor:reciter', reciterId), [reciterId]);
   useEffect(() => save('noor:tr', trCode), [trCode]);
@@ -98,7 +94,7 @@ export function SurahReader({ go, settings, arabic, n }) {
     let alive = true;
     setText(null);
     setErr(false);
-    fetch('quran/uthmani.json')
+    fetch('quran/quran.json')
       .then((r) => {
         if (!r.ok) throw new Error('fail');
         return r.json();
@@ -125,105 +121,74 @@ export function SurahReader({ go, settings, arabic, n }) {
     };
   }, [tr.edition, n]);
 
-  // check if surah audio is already downloaded
+  // reset player state when surah / reciter changes
+  useEffect(() => {
+    setPlaying(false);
+    setCur(0);
+    setDur(0);
+    setAudioErr(false);
+    const el = audioRef.current;
+    if (el) {
+      el.pause();
+      el.currentTime = 0;
+    }
+  }, [n, reciterId]);
+
+  // check if this surah audio is downloaded
   useEffect(() => {
     let alive = true;
-    setDl({ state: 'idle', done: 0, total: 0 });
-    if (!window.caches || !text) return undefined;
+    setDl('idle');
+    if (!window.caches) return undefined;
     caches.open(AUDIO_CACHE).then(async (cache) => {
-      let done = 0;
-      for (let a = 1; a <= surah.a; a++) {
-        const u = audioUrls(reciter, globalAyah(n, a), n, a)[0];
-        if (await cache.match(u)) done++;
-      }
-      if (alive) setDl({ state: done >= surah.a ? 'done' : done > 0 ? 'working' : 'idle', done, total: surah.a });
+      const hit = await cache.match(audioUrl);
+      if (alive) setDl(hit ? 'done' : 'idle');
     });
     return () => {
       alive = false;
     };
-  }, [text, reciter, n, surah.a]);
+  }, [audioUrl]);
 
-  const playFrom = useCallback(
-    (idx) => {
-      if (!text) return;
-      setAudioErr(false);
-      urlIdx.current = 0;
-      setPlayingIdx(idx);
-    },
-    [text]
-  );
-
-  // wire the audio element whenever the playing ayah changes
-  useEffect(() => {
-    if (playingIdx == null || !text) return undefined;
+  const togglePlay = useCallback(() => {
     const el = audioRef.current;
-    if (!el) return undefined;
-    const g = globalAyah(n, playingIdx + 1);
-    const urls = audioUrls(reciter, g, n, playingIdx + 1);
-    const tryLoad = () => {
-      if (urlIdx.current >= urls.length) {
-        setAudioErr(true);
-        setPlayingIdx(null);
-        return;
-      }
-      el.src = urls[urlIdx.current++];
-      el.play().catch(() => tryLoad());
-    };
-    urlIdx.current = 0;
-    tryLoad();
-    const onEnd = () => {
-      if (playingIdx + 1 < surah.a) setPlayingIdx(playingIdx + 1);
-      else setPlayingIdx(null);
-    };
-    el.addEventListener('ended', onEnd);
-    return () => el.removeEventListener('ended', onEnd);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playingIdx, reciter, n]);
+    if (!el || !available) return;
+    if (playing) {
+      el.pause();
+      setPlaying(false);
+    } else {
+      setAudioErr(false);
+      if (!el.src) el.src = audioUrl;
+      el.play().then(() => setPlaying(true)).catch(() => setAudioErr(true));
+    }
+  }, [playing, available, audioUrl]);
+
+  const onEnded = () => {
+    setPlaying(false);
+    if (n < 114) go('surah', { n: n + 1 });
+  };
 
   const downloadSurah = async () => {
-    if (!window.caches) return;
-    setDl({ state: 'working', done: 0, total: surah.a });
+    if (!window.caches || !available) return;
+    setDl('working');
     try {
       const cache = await caches.open(AUDIO_CACHE);
-      let done = 0;
-      const queue = [];
-      for (let a = 1; a <= surah.a; a++) queue.push(a);
-      const worker = async () => {
-        while (queue.length) {
-          const a = queue.shift();
-          const u = audioUrls(reciter, globalAyah(n, a), n, a)[0];
-          try {
-            if (!(await cache.match(u))) {
-              const res = await fetch(u);
-              if (res.ok) await cache.put(u, res);
-            }
-            done++;
-            setDl({ state: 'working', done, total: surah.a });
-          } catch {
-            done++;
-            setDl({ state: 'working', done, total: surah.a });
-          }
-        }
-      };
-      await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
-      setDl({ state: 'done', done: surah.a, total: surah.a });
+      const existing = await cache.match(audioUrl);
+      if (!existing) {
+        const res = await fetch(audioUrl);
+        if (!res.ok) throw new Error('fail');
+        await cache.put(audioUrl, res);
+      }
+      setDl('done');
     } catch {
-      setDl({ state: 'idle', done: 0, total: surah.a });
+      setDl('idle');
     }
   };
 
   const clearDownload = async () => {
     if (!window.caches) return;
     const cache = await caches.open(AUDIO_CACHE);
-    for (let a = 1; a <= surah.a; a++) {
-      const u = audioUrls(reciter, globalAyah(n, a), n, a)[0];
-      const m = await cache.match(u);
-      if (m) await cache.delete(u);
-    }
-    setDl({ state: 'idle', done: 0, total: 0 });
+    await cache.delete(audioUrl);
+    setDl('idle');
   };
-
-  const pct = dl.total ? Math.round((dl.done / dl.total) * 100) : 0;
 
   return (
     <div className="reader-wrap quran-page">
@@ -233,12 +198,12 @@ export function SurahReader({ go, settings, arabic, n }) {
         </button>
         <h1>سُورَةُ {surah.name}</h1>
         <p className="reader-sub">
-          {surah.m === 1 ? 'مكية' : 'مدنية'} · {surah.a} آية · {surah.t}
+          {surah.m === 1 ? 'مكية' : 'مدنية'} · {surah.a} آية · رِوَايَةُ وَرْشٍ عَنْ نَافِع
         </p>
 
         <div className="quran-tools">
           <label className="tool-field">
-            <span>الْقَارِئ</span>
+            <span>الْقَارِئ (رواية ورش)</span>
             <select value={reciterId} onChange={(e) => setReciterId(e.target.value)}>
               {reciters.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -258,21 +223,65 @@ export function SurahReader({ go, settings, arabic, n }) {
             </select>
           </label>
           <div className="tool-actions">
-            {dl.state === 'done' ? (
+            {dl === 'done' ? (
               <button className="tool-btn done" onClick={clearDownload} title="حذف التحميل">
                 <Check size={16} /> مُحَمَّل <Trash2 size={13} />
               </button>
-            ) : dl.state === 'working' ? (
+            ) : dl === 'working' ? (
               <button className="tool-btn" disabled>
-                <Loader2 size={15} className="spin" /> {pct}%
+                <Loader2 size={15} className="spin" /> جارٍ التحميل
               </button>
             ) : (
-              <button className="tool-btn" onClick={downloadSurah} title="تحميل السورة للاستماع دون إنترنت">
+              <button className="tool-btn" onClick={downloadSurah} disabled={!available} title="تحميل السورة للاستماع دون إنترنت">
                 <Download size={16} /> تَحْمِيلُ السُّورَة
               </button>
             )}
           </div>
         </div>
+
+        {/* surah-level audio player */}
+        <div className={'surah-player ' + (playing ? 'playing' : '')}>
+          <button className="sp-play" onClick={togglePlay} disabled={!available}>
+            {playing ? <Pause size={22} /> : <Play size={22} />}
+          </button>
+          <button
+            className="sp-skip"
+            disabled={n <= 1}
+            onClick={() => go('surah', { n: n - 1 })}
+            title="السورة السابقة"
+          >
+            <SkipForward size={16} />
+          </button>
+          <button
+            className="sp-skip"
+            disabled={n >= 114}
+            onClick={() => go('surah', { n: n + 1 })}
+            title="السورة التالية"
+          >
+            <SkipBack size={16} />
+          </button>
+          <input
+            className="sp-seek"
+            type="range"
+            min="0"
+            max={dur || 0}
+            step="0.1"
+            value={cur}
+            onChange={(e) => {
+              const el = audioRef.current;
+              if (el) {
+                el.currentTime = +e.target.value;
+                setCur(+e.target.value);
+              }
+            }}
+          />
+          <span className="sp-time">
+            {fmtTime(cur)} / {fmtTime(dur)}
+          </span>
+          <Volume2 size={16} className="sp-vol" />
+          {!available && <small className="sp-note">هذه السورة غير متوفرة لهذا القارئ</small>}
+        </div>
+
         <div className="tajweed-legend">
           {Object.entries(TJ_LABELS).map(([c, label]) => (
             <span key={c} className={'tj-' + c}>{label}</span>
@@ -293,20 +302,14 @@ export function SurahReader({ go, settings, arabic, n }) {
         </div>
       )}
 
-      {n !== 9 && text && (
-        <div className="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-      )}
+      {n !== 9 && text && <div className="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>}
 
       {text && (
-        <div className="ayah-list" ref={listRef}>
+        <div className="ayah-list">
           {text.map((t, i) => {
             const spans = colorize(t);
             return (
-              <article
-                key={i}
-                id={`ayah-${i + 1}`}
-                className={'ayah-block ' + (playingIdx === i ? 'playing' : '')}
-              >
+              <article key={i} id={`ayah-${i + 1}`} className="ayah-block">
                 <p
                   className="ayah-quran"
                   style={{ fontSize: settings.fontSize + 6, lineHeight: settings.lineHeight / 100 + 0.25 }}
@@ -334,32 +337,6 @@ export function SurahReader({ go, settings, arabic, n }) {
                     {trLoading && !trMap[i + 1] ? '…' : trMap[i + 1] || ''}
                   </p>
                 )}
-                <div className="ayah-actions">
-                  <button onClick={() => (playingIdx === i ? (audioRef.current.pause(), setPlayingIdx(null)) : playFrom(i))}>
-                    {playingIdx === i ? <Pause size={14} /> : <Play size={14} />}
-                    {playingIdx === i ? 'إيقاف' : 'استماع'}
-                  </button>
-                  <button
-                    onClick={() => {
-                      const el = document.getElementById(`ayah-${i}`);
-                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                      if (i > 0) playFrom(i - 1);
-                    }}
-                    disabled={i === 0}
-                  >
-                    <SkipBack size={14} /> السابق
-                  </button>
-                  <button
-                    onClick={() => {
-                      const el = document.getElementById(`ayah-${i + 2}`);
-                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                      if (i + 1 < surah.a) playFrom(i + 1);
-                    }}
-                    disabled={i + 1 >= surah.a}
-                  >
-                    التالي <SkipForward size={14} />
-                  </button>
-                </div>
               </article>
             );
           })}
@@ -368,11 +345,22 @@ export function SurahReader({ go, settings, arabic, n }) {
 
       {audioErr && (
         <div className="audio-toast">
-          <Volume2 size={15} /> تعذّر تشغيل الصوت لهذا القارئ — جرّب قارئًا آخر أو تحقق من الاتصال
+          <Volume2 size={15} /> تعذّر تشغيل التلاوة — تحقق من الاتصال أو جرّب قارئًا آخر
         </div>
       )}
 
-      <audio ref={audioRef} preload="none" />
+      <audio
+        ref={audioRef}
+        preload="none"
+        src={available ? audioUrl : undefined}
+        onTimeUpdate={(e) => setCur(e.target.currentTime)}
+        onLoadedMetadata={(e) => setDur(e.target.duration)}
+        onEnded={onEnded}
+        onError={() => {
+          setAudioErr(true);
+          setPlaying(false);
+        }}
+      />
 
       <div className="surah-nav">
         {n > 1 && (
@@ -391,7 +379,6 @@ export function SurahReader({ go, settings, arabic, n }) {
 }
 
 async function translationFetcher(edition, surah) {
-  // try min.json then .json (fallback per quran-api docs)
   for (const min of [true, false]) {
     try {
       const res = await fetch(translationUrl(edition, surah, min));
