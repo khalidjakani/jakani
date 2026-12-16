@@ -2582,3 +2582,42 @@ html[data-tj='none'] .ayah-quran .tj-izhar { color: inherit; }
   margin-top: 12px;
   padding-top: 12px;
 }
+
+/* ============ mosques page + distinctive icons ============ */
+.mosque-controls {
+  display: grid;
+  gap: 11px;
+  margin-bottom: 15px;
+}
+
+.mosque-ic {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(18, 80, 62, 0.1);
+  color: var(--green-700);
+}
+
+.mosque-info { flex: 1; min-width: 0; }
+.mosque-info strong { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mosque-info small { color: var(--muted); font-size: 11px; }
+
+.mosque-row { gap: 11px; }
+
+.mosque-row .tool-btn {
+  text-decoration: none;
+  white-space: nowrap;
+  flex: none;
+}
+
+.page-head h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.quick-links button svg { flex: none; }

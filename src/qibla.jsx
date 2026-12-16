@@ -186,9 +186,14 @@ export function QiblaPage({ go }) {
         </div>
       )}
 
-      <button className="back-btn" onClick={() => go('home')}>
-        <ChevronLeft size={16} /> الْقَائِمَة الرَّئِيسِيَّة
-      </button>
+      <div className="warsh-actions">
+        <button className="primary-btn" onClick={() => go('mosques')}>
+          <MapPin size={16} /> الْمَسَاجِدُ الْقَرِيبَة (تفصيل)
+        </button>
+        <button className="back-btn" onClick={() => go('home')}>
+          <ChevronLeft size={16} /> الْقَائِمَة الرَّئِيسِيَّة
+        </button>
+      </div>
     </div>
   );
 }

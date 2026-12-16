@@ -22,6 +22,8 @@ import { ZakatPage } from './zakat.jsx';
 import { CalendarPage } from './calendar.jsx';
 import { StatsPage } from './stats.jsx';
 import { OfflinePage } from './offline.jsx';
+import { MosquesPage } from './mosques.jsx';
+import { TasbihIcon, MosqueIcon, KaabaIcon, MushafIcon, ZakatIcon, StatsIcon, QiblaIcon, HijriIcon } from './icons.jsx';
 import { todayPrayerTimes, PRAYER_LABELS } from './notifyPrayer.js';
 
 /* ---------------- helpers ---------------- */
@@ -481,20 +483,21 @@ function Home({ go, settings, arabic, query, setQuery }) {
   return (
     <div className="home">
       <div className="quick-links">
-        <button onClick={() => go('quran')}><BookOpen size={16} /> اقْرَأِ الْقُرْآنَ الْكَرِيم</button>
-        <button onClick={() => go('mushaf')}><BookOpen size={16} /> تَصَفَّحِ الْمُصْحَف</button>
-        <button onClick={() => go('qsearch')}><Search size={16} /> الْبَحْثُ فِي الْآيَات</button>
-        <button onClick={() => go('prayer')}><Clock size={16} /> مَوَاقِيتُ الصَّلَاة</button>
-        <button onClick={() => go('qibla')}><Compass size={16} /> الْقِبْلَة وَالْمَسَاجِد</button>
-        <button onClick={() => go('khatmah')}><BookMarked size={16} /> خَتْمَةُ الْقُرْآن</button>
-        <button onClick={() => go('tasbih')}><CircleDot size={16} /> عَدَّادُ التَّسْبِيح</button>
-        <button onClick={() => go('zakat')}><Hash size={16} /> حَاسِبَةُ الزَّكَاة</button>
-        <button onClick={() => go('calendar')}><Clock size={16} /> التَّقْوِيمُ الْهِجْرِي</button>
-        <button onClick={() => go('warsh')}><Feather size={16} /> أَحْكَامُ وَرْش</button>
-        <button onClick={() => go('offline')}><Download size={16} /> تَحْمِيلُ الْقُرْآن</button>
-        <button onClick={() => go('stats')}><Star size={16} /> إِحْصَائِيَّاتِي</button>
-        <button onClick={() => go('favorites')}><Heart size={16} /> أَذْكَارِي الْمُفَضَّلَة</button>
-        <button onClick={() => go('personal')}><Plus size={16} /> أَذْكَارِي الْخَاصَّة</button>
+        <button onClick={() => go('quran')}><BookOpen size={19} /> اقْرَأِ الْقُرْآنَ الْكَرِيم</button>
+        <button onClick={() => go('mushaf')}><MushafIcon size={19} /> تَصَفَّحِ الْمُصْحَف</button>
+        <button onClick={() => go('qsearch')}><Search size={19} /> الْبَحْثُ فِي الْآيَات</button>
+        <button onClick={() => go('prayer')}><Clock size={19} /> مَوَاقِيتُ الصَّلَاة</button>
+        <button onClick={() => go('qibla')}><QiblaIcon size={19} /> اتِّجَاهُ الْقِبْلَة</button>
+        <button onClick={() => go('mosques')}><MosqueIcon size={19} /> الْمَسَاجِدُ الْقَرِيبَة</button>
+        <button onClick={() => go('khatmah')}><BookMarked size={19} /> خَتْمَةُ الْقُرْآن</button>
+        <button onClick={() => go('tasbih')}><TasbihIcon size={19} /> عَدَّادُ التَّسْبِيح</button>
+        <button onClick={() => go('zakat')}><ZakatIcon size={19} /> حَاسِبَةُ الزَّكَاة</button>
+        <button onClick={() => go('calendar')}><HijriIcon size={19} /> التَّقْوِيمُ الْهِجْرِي</button>
+        <button onClick={() => go('warsh')}><Feather size={19} /> أَحْكَامُ وَرْش</button>
+        <button onClick={() => go('offline')}><Download size={19} /> تَحْمِيلُ الْقُرْآن</button>
+        <button onClick={() => go('stats')}><StatsIcon size={19} /> إِحْصَائِيَّاتِي</button>
+        <button onClick={() => go('favorites')}><Heart size={19} /> أَذْكَارِي الْمُفَضَّلَة</button>
+        <button onClick={() => go('personal')}><Plus size={19} /> أَذْكَارِي الْخَاصَّة</button>
       </div>
 
       <section className="hero">
@@ -797,6 +800,8 @@ function App() {
         {route.name === 'prayer' && <PrayerPage arabic={arabic} />}
 
         {route.name === 'qibla' && <QiblaPage go={go} />}
+
+        {route.name === 'mosques' && <MosquesPage go={go} />}
 
         {route.name === 'khatmah' && <KhatmahPage go={go} />}
 
