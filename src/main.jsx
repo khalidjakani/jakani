@@ -474,6 +474,44 @@ function Faq() {
   );
 }
 
+const HOME_GROUPS = [
+  {
+    title: 'الْقُرْآنُ الْكَرِيم',
+    items: [
+      { go: 'quran', label: 'اقْرَأِ الْقُرْآن', icon: BookOpen, tone: 't-green' },
+      { go: 'mushaf', label: 'تَصَفَّحِ الْمُصْحَف', icon: MushafIcon, tone: 't-gold' },
+      { go: 'qsearch', label: 'الْبَحْثُ فِي الْآيَات', icon: Search, tone: 't-teal' },
+      { go: 'khatmah', label: 'خَتْمَةُ الْقُرْآن', icon: BookMarked, tone: 't-plum' },
+      { go: 'warsh', label: 'أَحْكَامُ وَرْش', icon: Feather, tone: 't-blue' },
+      { go: 'offline', label: 'تَحْمِيلُ الْقُرْآن', icon: Download, tone: 't-rose' },
+    ],
+  },
+  {
+    title: 'الصَّلَاة وَالْعِبَادَة',
+    items: [
+      { go: 'prayer', label: 'مَوَاقِيتُ الصَّلَاة', icon: Clock, tone: 't-green' },
+      { go: 'qibla', label: 'اتِّجَاهُ الْقِبْلَة', icon: QiblaIcon, tone: 't-teal' },
+      { go: 'mosques', label: 'الْمَسَاجِدُ الْقَرِيبَة', icon: MosqueIcon, tone: 't-gold' },
+      { go: 'calendar', label: 'التَّقْوِيمُ الْهِجْرِي', icon: HijriIcon, tone: 't-plum' },
+    ],
+  },
+  {
+    title: 'أَدَوَات',
+    items: [
+      { go: 'tasbih', label: 'عَدَّادُ التَّسْبِيح', icon: TasbihIcon, tone: 't-gold' },
+      { go: 'zakat', label: 'حَاسِبَةُ الزَّكَاة', icon: ZakatIcon, tone: 't-green' },
+      { go: 'stats', label: 'إِحْصَائِيَّاتِي', icon: StatsIcon, tone: 't-blue' },
+    ],
+  },
+  {
+    title: 'شَخْصِيّ',
+    items: [
+      { go: 'favorites', label: 'أَذْكَارِي الْمُفَضَّلَة', icon: Heart, tone: 't-rose' },
+      { go: 'personal', label: 'أَذْكَارِي الْخَاصَّة', icon: Plus, tone: 't-teal' },
+    ],
+  },
+];
+
 /* ---------------- home ---------------- */
 function Home({ go, settings, arabic, query, setQuery }) {
   const q = normalize(query);
@@ -482,24 +520,6 @@ function Home({ go, settings, arabic, query, setQuery }) {
 
   return (
     <div className="home">
-      <div className="quick-links">
-        <button onClick={() => go('quran')}><BookOpen size={19} /> اقْرَأِ الْقُرْآنَ الْكَرِيم</button>
-        <button onClick={() => go('mushaf')}><MushafIcon size={19} /> تَصَفَّحِ الْمُصْحَف</button>
-        <button onClick={() => go('qsearch')}><Search size={19} /> الْبَحْثُ فِي الْآيَات</button>
-        <button onClick={() => go('prayer')}><Clock size={19} /> مَوَاقِيتُ الصَّلَاة</button>
-        <button onClick={() => go('qibla')}><QiblaIcon size={19} /> اتِّجَاهُ الْقِبْلَة</button>
-        <button onClick={() => go('mosques')}><MosqueIcon size={19} /> الْمَسَاجِدُ الْقَرِيبَة</button>
-        <button onClick={() => go('khatmah')}><BookMarked size={19} /> خَتْمَةُ الْقُرْآن</button>
-        <button onClick={() => go('tasbih')}><TasbihIcon size={19} /> عَدَّادُ التَّسْبِيح</button>
-        <button onClick={() => go('zakat')}><ZakatIcon size={19} /> حَاسِبَةُ الزَّكَاة</button>
-        <button onClick={() => go('calendar')}><HijriIcon size={19} /> التَّقْوِيمُ الْهِجْرِي</button>
-        <button onClick={() => go('warsh')}><Feather size={19} /> أَحْكَامُ وَرْش</button>
-        <button onClick={() => go('offline')}><Download size={19} /> تَحْمِيلُ الْقُرْآن</button>
-        <button onClick={() => go('stats')}><StatsIcon size={19} /> إِحْصَائِيَّاتِي</button>
-        <button onClick={() => go('favorites')}><Heart size={19} /> أَذْكَارِي الْمُفَضَّلَة</button>
-        <button onClick={() => go('personal')}><Plus size={19} /> أَذْكَارِي الْخَاصَّة</button>
-      </div>
-
       <section className="hero">
         <div className="hero-ornament"><Rosette size={64} /></div>
         <h1>الْأَذْكَارُ وَالْأَدْعِيَةُ</h1>
@@ -515,6 +535,28 @@ function Home({ go, settings, arabic, query, setQuery }) {
           <button onClick={() => go('hadith')}><Feather size={15} /> مِنْ مَكْتَبَةِ الْحَدِيث</button>
         </div>
       </section>
+
+      {HOME_GROUPS.map((g) => (
+        <section className="feature-section" key={g.title}>
+          <h2 className="feature-title">
+            <span className="ft-ornament" aria-hidden="true" />
+            {g.title}
+          </h2>
+          <div className="feature-grid">
+            {g.items.map((it) => {
+              const I = it.icon;
+              return (
+                <button key={it.go} className="feature-card" onClick={() => go(it.go)}>
+                  <span className={'feature-ic ' + it.tone}>
+                    <I size={23} />
+                  </span>
+                  <span className="feature-label">{it.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ))}
 
       <section className="virtue-card">
         <div className="virtue-head">
