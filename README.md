@@ -21,6 +21,30 @@ npm run build      # بناء الإنتاج
 npm run build:data # إعادة توليد بيانات الأذكار
 ```
 
+## النشر على Cloudflare Pages
+
+المشروع جاهز للنشر مباشرة (Vite + ملفات ثابتة):
+
+**الطريقة الأولى — الربط مع Git (موصى بها):**
+1. افتح [Cloudflare Dashboard](https://dash.cloudflare.com) ← **Workers & Pages** ← **Create** ← تبويب **Pages** ← **Connect to Git**.
+2. اختر المستودع `noor-al-azkar` من GitHub.
+3. إعدادات البناء:
+   - **Framework preset:** Vite
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+   - **Node version:** 20 (متغيّر البيئة `NODE_VERSION`)
+4. اضغط **Save and Deploy** — ستحصل على رابط `https://noor-al-azkar.pages.dev`.
+5. من تبويب **Custom domains** في مشروع Pages يمكنك ربط نطاقك الخاص.
+
+كل دفع إلى الفرع `main` ينشر تلقائيًا.
+
+**الطريقة الثانية — سطر الأوامر:**
+```bash
+npm run build
+npx wrangler login
+npx wrangler pages deploy dist
+```
+
 ## البيانات والمصادر
 
 - نصوص الأذكار والأدعية مأخوذة من **حِصْنِ الْمُسْلِمِ** (سعيد بن علي بن وهف القحطاني) عبر مجموعة
