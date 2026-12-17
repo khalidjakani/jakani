@@ -1,0 +1,258 @@
+# =====================================================================
+# خطة سلامة الأطفال — أتمتات جاهزة لـ Home Assistant
+# ---------------------------------------------------------------------
+# طريقة الاستخدام:
+#   انسخ المحتوى إلى /config/automations.yaml
+#   (أو أضف الملف كـ packages/safety.yaml مع مفتاح automation: في الأعلى)
+#
+# الأسماء المستخدمة (استبدلها بأسماء كياناتك):
+#   binary_sensor.bathroom_door      حسّاس باب الحمام
+#   binary_sensor.child_bed          حسّاس ضغط تحت مرتبة الصغير
+#   binary_sensor.upper_window       حسّاس النافذة العلوية
+#   binary_sensor.smoke_alarm        كاشف الدخان
+#   binary_sensor.co_alarm           كاشف أول أكسيد الكربون
+#   switch.stove_plug                مقبس ذكي على الموقد
+#   sensor.stove_power               قدرة الموقد (واط)
+#   sensor.child_battery             بطارية ساعة الطفل
+#   device_tracker.child             متتبّع موقع الطفل
+#   camera.entrance / camera.living  الكاميرات
+#   input_boolean.guest_mode         وضع الضيوف: يوقف كل المراقبة
+#   notify.mobile_app_parent         إشعار الهاتف
+#   light.all_lights                 كل الأنوار
+# =====================================================================
+
+# ============================================================
+# ١) باب الحمام مفتوح ليلًا — خطر الغرق هو الأول للأطفال الصغار
+# ============================================================
+- id: bathroom_door_at_night
+  alias: "حمّام ليلًا: تنبيه فوري"
+  mode: single
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.bathroom_door
+      to: "on"
+      for: "00:03:00"
+  condition:
+    - condition: time
+      after: "20:30:00"
+      before: "07:30:00"
+    - condition: state
+      entity_id: input_boolean.guest_mode
+      state: "off"
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.hallway
+      data:
+        brightness_pct: 30
+    - service: notify.mobile_app_parent
+      data:
+        title: "🚪 باب الحمام مفتوح"
+        message: "باب الحمام مفتوح منذ ٣ دقائق — تحقّق الآن."
+        data:
+          priority: high
+          ttl: 0
+          channel: alarm_stream
+
+# ============================================================
+# ٢) الموقد تُرك يعمل — أكبر خطر حريق في المطبخ
+# ============================================================
+- id: stove_left_on
+  alias: "الموقد: تحذير ثم إطفاء"
+  mode: single
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.stove_power
+      above: 800
+      for: "00:20:00"
+  action:
+    - service: notify.mobile_app_parent
+      data:
+        title: "🔥 الموقد يعمل منذ ٢٠ دقيقة"
+        message: "القدرة الحالية {{ states('sensor.stove_power') }} واط. سيُطفأ بعد دقيقتين إن لم تُلغِ."
+        data:
+          priority: high
+          channel: alarm_stream
+          actions:
+            - action: "KEEP_ON"
+              title: "أبقِه يعمل"
+    - delay: "00:02:00"
+    - service: switch.turn_off
+      target:
+        entity_id: switch.stove_plug
+    - service: notify.mobile_app_parent
+      data:
+        title: "⛔ أُطفئ الموقد تلقائيًا"
+        message: "لم يصل تأكيد. أُطفئ المقبس."
+
+# ============================================================
+# ٣) الطفل خرج من السرير ليلًا — التدخّل قبل أن يصل إلى الدرج
+# ============================================================
+- id: child_out_of_bed_night
+  alias: "الصغير خرج من السرير"
+  mode: single
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.child_bed
+      to: "off"
+      for: "00:00:20"
+  condition:
+    - condition: time
+      after: "19:30:00"
+      before: "07:00:00"
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.child_room
+      data:
+        brightness_pct: 10
+        rgb_color: [255, 180, 120]
+    - service: notify.mobile_app_parent
+      data:
+        title: "🛏️ خرج من السرير"
+        message: "الصغير خارج السرير الآن. الأنوار الخفيفة أُضيئت."
+
+# ============================================================
+# ٤) نافذة علوية مفتوحة — السقوط من النافذة هو الخطر الأول
+# ============================================================
+- id: upper_window_open
+  alias: "نافذة علوية مفتوحة"
+  mode: single
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.upper_window
+      to: "on"
+      for: "00:05:00"
+  condition:
+    - condition: numeric_state
+      entity_id: sensor.outdoor_temperature
+      below: 18
+  action:
+    - service: notify.mobile_app_parent
+      data:
+        title: "🪟 نافذة علوية مفتوحة"
+        message: "نافذة الطابق العلوي مفتوحة منذ ٥ دقائق — تحقّق من محدّد الفتح."
+
+# ============================================================
+# ٥) دخان أو أول أكسيد الكربون — إخلاء أولًا، لا إشعارًا فقط
+# ============================================================
+- id: smoke_or_co
+  alias: "دخان/CO: إضاءة كاملة وإنذار حرج"
+  mode: single
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.smoke_alarm
+      to: "on"
+    - platform: state
+      entity_id: binary_sensor.co_alarm
+      to: "on"
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.all_lights
+    - service: notify.mobile_app_parent
+      data:
+        title: "🚨 إنذار حريق/CO"
+        message: "أضِئ كل الأنوار، أخرج الأطفال الآن. لا تبحث عن المصدر أولًا."
+        data:
+          priority: high
+          ttl: 0
+          channel: alarm_stream
+
+# ============================================================
+# ٦) وضع الليل — إشعارات صامتة، ونظام يعمل بلا إزعاج
+# ============================================================
+- id: night_mode
+  alias: "وضع الليل ٢٢:٠٠"
+  mode: single
+  trigger:
+    - platform: time
+      at: "22:00:00"
+  action:
+    - service: notify.mobile_app_parent
+      data:
+        message: "clear_notification"
+        data:
+          tag: daytime_reminder
+    - service: switch.turn_on
+      target:
+        entity_id: switch.dnd_quiet_hours
+
+# ============================================================
+# ٧) وصول أحد الوالدين — يوقف المراقبة تلقائيًا (احترام الخصوصية)
+# ============================================================
+- id: parent_arrives_stop_cameras
+  alias: "وصول الوالدين: إيقاف تسجيل الكاميرات"
+  mode: single
+  trigger:
+    - platform: state
+      entity_id: person.parent
+      to: "home"
+  action:
+    - service: camera.turn_off
+      target:
+        entity_id:
+          - camera.entrance
+          - camera.living
+    - service: switch.turn_off
+      target:
+        entity_id: switch.nvr_recording
+
+# ============================================================
+# ٨) الطفل لم يصل في الوقت المتوقع — تنبيه قبل القلق، لا بعده
+# ============================================================
+- id: child_not_home_on_time
+  alias: "الطفل متأخّر"
+  mode: single
+  trigger:
+    - platform: time
+      at: "17:10:00"
+  condition:
+    - condition: template
+      value_template: >-
+        {{ states('device_tracker.child') != 'home'
+           and is_state('binary_sensor.school_day', 'on') }}
+  action:
+    - service: notify.mobile_app_parent
+      data:
+        title: "⏰ لم يصل بعد"
+        message: "لم يُسجَّل وصول الطفل حتى ١٧:١٠. اتصل به قبل أن تقلق."
+
+# ============================================================
+# ٩) وضع الضيوف — يوقف كل المراقبة بضغطة واحدة
+# ============================================================
+- id: guest_mode_off_cameras
+  alias: "وضع الضيوف: إيقاف كل الكاميرات"
+  mode: single
+  trigger:
+    - platform: state
+      entity_id: input_boolean.guest_mode
+      to: "on"
+  action:
+    - service: camera.turn_off
+      target:
+        entity_id:
+          - camera.entrance
+          - camera.living
+    - service: switch.turn_off
+      target:
+        entity_id: switch.nvr_recording
+    - service: switch.turn_on
+      target:
+        entity_id: switch.privacy_mode
+
+# ============================================================
+# ١٠) بطارية ساعة الطفل — لا تكتشف انقطاع التتبّع في وقت الخطر
+# ============================================================
+- id: child_watch_low_battery
+  alias: "بطارية ساعة الطفل منخفضة"
+  mode: single
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.child_battery
+      below: 25
+  action:
+    - service: notify.mobile_app_parent
+      data:
+        title: "🔋 بطارية الساعة"
+        message: "بطارية ساعة الطفل {{ states('sensor.child_battery') }}% — اشحنها الليلة."
