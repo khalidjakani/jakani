@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>مركبة التوصيل — أي واحدة تناسب 40,000 درهم؟</title>
+<style>
+  :root{--bg:#0c1210;--panel:#131e1a;--panel2:#0f1915;--line:#24382f;--ink:#e9f2ed;
+        --dim:#8fae9f;--ok:#3ddc97;--warn:#ffb454;--bad:#ff6b6b;--blue:#7aa7ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(900px 460px at 85% -10%,#16302a,var(--bg) 62%);
+       color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+       line-height:1.6;padding:18px}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{font-size:clamp(1.15rem,2.4vw,1.5rem);margin:0 0 4px}
+  .sub{color:var(--dim);font-size:.86rem;margin-bottom:16px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));
+        border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:14px}
+  .card h2{font-size:.86rem;color:var(--dim);margin:0 0 12px;font-weight:600}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
+  .opt{background:#0a1210;border:1px solid var(--line);border-radius:12px;padding:11px;cursor:pointer}
+  .opt.on{border-color:#2f5c48;background:#12241d;box-shadow:0 0 0 1px #2f5c48 inset}
+  .opt b{display:block;font-size:.9rem;margin-bottom:2px}
+  .opt small{color:var(--dim);font-size:.73rem;display:block;line-height:1.5}
+  .opt .pr{color:var(--ok);font-size:.8rem;margin-top:6px;font-variant-numeric:tabular-nums}
+  label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--dim);margin:11px 0 4px}
+  label b{color:var(--ink);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--ok)}
+  input[type=number]{width:100%;background:#0a1210;color:var(--ink);border:1px solid var(--line);
+                     border-radius:9px;padding:7px 9px;font-family:inherit}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:720px){.two{grid-template-columns:1fr}}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+  .kpi{background:#0a1210;border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+  .kpi span{display:block;font-size:.72rem;color:var(--dim)}
+  .kpi strong{font-size:1.14rem;font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:6px}
+  th,td{padding:6px;border-bottom:1px solid var(--line);text-align:right}
+  th{color:var(--dim);font-size:.72rem;font-weight:600}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+  .msg{margin-top:12px;padding:11px 13px;border-radius:11px;background:#0a1210;
+       border:1px solid var(--line);border-right:3px solid var(--ok);font-size:.85rem}
+  .msg.warn{border-right-color:var(--warn)}.msg.bad{border-right-color:var(--bad)}
+  .note{color:var(--dim);font-size:.77rem;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>مركبة التوصيل: أي واحدة تناسب رأس مالك؟</h1>
+  <div class="sub">الأرقام تقديرية للسوق المغربي — بدّلها بأسعارك. الحكم النهائي ليس الماركة، بل <b>تكلفة التوصيل الواحد</b>.</div>
+
+  <div class="card">
+    <h2>اختر المركبة</h2>
+    <div class="opts" id="opts"></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h2>ظروف عملك</h2>
+      <label>سعر اللتر <b><span id="v_fuel">13</span> د.م</b></label>
+      <input id="fuel" type="range" min="9" max="18" step="0.5" value="13" />
+      <label>مسافة يومية <b><span id="v_km">20</span> كم</b></label>
+      <input id="km" type="range" min="5" max="80" step="1" value="20" />
+      <label>توصيلات في اليوم <b><span id="v_del">20</span></b></label>
+      <input id="del" type="range" min="1" max="60" step="1" value="20" />
+      <label>ربح التوصيل الواحد <b><span id="v_marg">8</span> د.م</b></label>
+      <input id="marg" type="range" min="2" max="25" step="0.5" value="8" />
+      <label>أشهر الاستهلاك <b><span id="v_life">60</span></b></label>
+      <input id="life" type="range" min="12" max="120" step="6" value="60" />
+    </div>
+
+    <div class="card">
+      <h2>النتيجة لهذه المركبة</h2>
+      <div class="kpis">
+        <div class="kpi"><span>تكلفة التوصيل الواحد</span><strong id="o_unit">—</strong></div>
+        <div class="kpi"><span>ربح التوصيل الصافي</span><strong id="o_net">—</strong></div>
+        <div class="kpi"><span>صافي يومي</span><strong id="o_day">—</strong></div>
+        <div class="kpi"><span>صافي شهري</span><strong id="o_month">—</strong></div>
+        <div class="kpi"><span>هل تُغطّى التكلفة؟</span><strong id="o_cover">—</strong></div>
+        <div class="kpi"><span>نسبة من رأس المال</span><strong id="o_cap">—</strong></div>
+      </div>
+      <div class="msg" id="msg">—</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>المقارنة الكاملة (بنفس ظروفك)</h2>
+    <table>
+      <thead><tr>
+        <th>المركبة</th><th>الثمن</th><th>الحمولة</th><th>تكلفة/توصيل</th>
+        <th>توصيلات/يوم ممكنة</th><th>صافي شهري</th><th>الملاءمة</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="note">
+      التكلفة/توصيل = (وقود + صيانة + إطارات) ÷ التوصيلات + إطفاء ثمن المركبة ÷ توصيلات عمرها.
+      لا تشمل التأمين والضريبة — أضِفهما ذهنيًا (300–800 درهم سنويًا للدراجة، أكثر للسيارة).
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ثلاث قواعد قبل أن تشتري — أي ماركة</h2>
+    <p style="font-size:.86rem;margin:0">
+      <b>١) اشتري ما يعرفه كل ميكانيكي في الحي.</b> المركبة التي تحتاج قطعة غيار تُطلب من الدار البيضاء تعني أسبوعًا بلا عمل — وهذا أسوأ من ماركة أقل.
+      <b>٢) لا تتجاوز المركبة ٢٥% من رأس المال.</b> مركبة بـ 20,000 من 40,000 تعني أنك لا تملك مخزونًا لتبيعه.
+      <b>٣) الأوراق قبل الشكل:</b> البطاقة الرمادية باسم البائع، لا «كاغ» (رهن)، ولا مخالفات معلّقة. وإن كان مستعملًا: اطلب أن يشتغل أمامك من البارد.
+    </p>
+  </div>
+</div>
+
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const MAD = n => Math.round(n).toLocaleString("fr-MA") + " د.م";
+const CAPITAL = 40000;
+
+/* بيانات تقريبية للسوق المغربي */
+const VEHICLES = [
+  {id:"cart",   name:"عربة يدوية",  note:"بلا وقود · مدى 500 م",
+   price:2000,  cap:"6–8 قوارير", fuelL100:0,  maint:60,  tires:0,    maxDel:8,  icons:"🛒"},
+  {id:"bike",   name:"دراجة نارية (هوندا CG125 أو مثيل)", note:"قطع غيار في كل مكان",
+   price:9500,  cap:"3–4 قوارير", fuelL100:2.5, maint:200, tires:120, maxDel:18, icons:"🏍️"},
+  {id:"tri",    name:"ثلاثية العجلات (حمولة)", note:"10–20 قارورة · الأفضل للماء والغاز",
+   price:22000, cap:"10–20 قارورة", fuelL100:4.5, maint:400, tires:250, maxDel:35, icons:"🛺"},
+  {id:"van",    name:"سيارة نفعية مستعملة (كانغو/بارتنر)", note:"مناخة · لكنها تستهلك رأس المال",
+   price:45000, cap:"كبيرة", fuelL100:7, maint:650, tires:350, maxDel:45, icons:"🚐"}
+];
+
+let sel = "bike";
+
+function buildOpts(){
+  const wrap = el("opts");
+  wrap.innerHTML = "";
+  VEHICLES.forEach(v => {
+    const d = document.createElement("div");
+    d.className = "opt" + (v.id === sel ? " on" : "");
+    d.innerHTML = `<b>${v.icons} ${v.name}</b>
+      <small>${v.note} · حمولة: ${v.cap}</small>
+      <div class="pr">${MAD(v.price)}</div>`;
+    d.addEventListener("click", () => { sel = v.id; buildOpts(); update(); });
+    wrap.appendChild(d);
+  });
+}
+
+function calc(v, s){
+  const kmYear = s.km * 300;                                   // أيام عمل تقريبية
+  const fuelCost = (v.fuelL100 / 100) * kmYear * s.fuel;       // سنويًا
+  const maintCost = v.maint * 12 + v.tires * 2;
+  const amort = v.price / s.life * (v.price > 0 ? 12 : 0);      // شهريًا → سنويًا
+  const annualRun = fuelCost + maintCost + v.price / s.life * 12;
+  const deliveriesYear = s.del * s.days * 12;   // 12 شهرًا
+  const costPerDelivery = annualRun / Math.max(1, deliveriesYear);
+  const netPerDelivery = s.marg - costPerDelivery;
+  const dayNet = netPerDelivery * s.del;
+  return {costPerDelivery, netPerDelivery, dayNet, monthNet: dayNet * s.days, v};
+}
+
+function update(){
+  const s = {
+    fuel: +el("fuel").value, km: +el("km").value, del: +el("del").value,
+    marg: +el("marg").value, life: +el("life").value, days: 26
+  };
+  el("v_fuel").textContent = s.fuel;
+  el("v_km").textContent = s.km;
+  el("v_del").textContent = s.del;
+  el("v_marg").textContent = s.marg;
+  el("v_life").textContent = s.life;
+
+  const v = VEHICLES.find(x => x.id === sel);
+  const r = calc(v, s);
+
+  el("o_unit").textContent = r.costPerDelivery.toFixed(2) + " د.م";
+  el("o_net").innerHTML = `<span class="${r.netPerDelivery>0?'ok':'bad'}">${r.netPerDelivery.toFixed(2)} د.م</span>`;
+  el("o_day").innerHTML = `<span class="${r.dayNet>0?'ok':'bad'}">${MAD(r.dayNet)}</span>`;
+  el("o_month").innerHTML = `<span class="${r.monthNet>0?'ok':'bad'}">${MAD(r.monthNet)}</span>`;
+  el("o_cover").innerHTML = r.netPerDelivery > 0
+      ? `<span class="ok">نعم</span>` : `<span class="bad">لا</span>`;
+  el("o_cap").innerHTML = `<span class="${v.price/CAPITAL>0.25?'bad':'ok'}">${Math.round(v.price/CAPITAL*100)}%</span>`;
+
+  const msg = el("msg");
+  msg.className = "msg";
+  if (v.price > CAPITAL * 0.25){
+    msg.className += " bad";
+    msg.innerHTML = `هذه المركبة تلتهم <b>${Math.round(v.price/CAPITAL*100)}%</b> من رأس مالك (${MAD(v.price)}). القاعدة: لا تتجاوز 25% — وإلا لن يبقى لك مال لتشتري ما تبيعه.`;
+  } else if (r.netPerDelivery <= 0){
+    msg.className += " bad";
+    msg.innerHTML = `ربح التوصيل (${s.marg} د.م) لا يغطّي تكلفة المركبة (${r.costPerDelivery.toFixed(2)} د.م). ارفع السعر أو أنزل المسافة — أو لا تشترِ هذه المركبة لهذا العمل.`;
+  } else if (r.monthNet < 800){
+    msg.className += " warn";
+    msg.innerHTML = `صافي ${MAD(r.monthNet)} شهريًا — ضعيف. هذا البند يحتاج حجمًا أكبر (توصيلات أكثر) أو أن يُدمج مع بند آخر في نفس الرحلة.`;
+  } else {
+    msg.innerHTML = `صافي ${MAD(r.monthNet)} شهريًا من التوصيل وحده، بتكلفة ${r.costPerDelivery.toFixed(2)} د.م للتوصيل. ${v.id==='tri'?'الثلاثية هي الخيار العملي للماء والغاز في الأحياء الشعبية.':v.id==='bike'?'الدراجة النارية أفضل «أداة واحدة لكل شيء» إن كانت ميزانيتك محدودة.':''}`;
+  }
+
+  // جدول المقارنة
+  const tb = el("tbody");
+  tb.innerHTML = "";
+  VEHICLES.forEach(x => {
+    const rr = calc(x, s);
+    const feasible = Math.min(s.del, x.maxDel);
+    const netMonth = (s.marg - rr.costPerDelivery) * feasible * s.days;
+    const fit = x.price > CAPITAL*0.25 ? '<span class="bad">مكلفة جدًا لرأس مالك</span>'
+              : netMonth > 1500 ? '<span class="ok">ممتازة</span>'
+              : netMonth > 700 ? '<span class="warn">مقبولة</span>'
+              : '<span class="bad">ضعيفة</span>';
+    tb.innerHTML += `<tr>
+      <td>${x.icons} ${x.name}</td>
+      <td class="num">${MAD(x.price)}</td>
+      <td class="num" style="font-size:.72rem">${x.cap}</td>
+      <td class="num">${rr.costPerDelivery.toFixed(2)}</td>
+      <td class="num">${x.maxDel}</td>
+      <td class="num ${netMonth>0?'':'bad'}">${MAD(netMonth)}</td>
+      <td>${fit}</td>
+    </tr>`;
+  });
+}
+
+["fuel","km","del","marg","life"].forEach(id => el(id).addEventListener("input", update));
+buildOpts(); update();
+</script>
+</body>
+</html>
