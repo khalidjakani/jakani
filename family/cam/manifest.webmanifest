@@ -1,0 +1,21 @@
+{
+  "name": "عيون البيت",
+  "short_name": "عيون البيت",
+  "description": "عارض كاميرات محلي بلا حساب ولا سحابة",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1410",
+  "theme_color": "#0b1410",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230b1410'/%3E%3Ccircle cx='96' cy='96' r='52' fill='none' stroke='%233ddc97' stroke-width='10'/%3E%3Ccircle cx='96' cy='96' r='18' fill='%233ddc97'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
