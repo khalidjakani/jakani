@@ -15,10 +15,22 @@ energy-lab/
 ├── model/resonant_link.py      ← نموذج من المبادئ الأولى (بايثون قياسي، بلا اعتماديات)
 ├── bench/index.html            ← حاسبة تفاعلية + منحنى الكفاءة مقابل المسافة
 ├── measure/meter.py            ← مِسبار‑2: حاسبة عدم اليقين وكاشف خداع الذات
+├── solar-air/collector.py      ← شمس‑1: نموذج الجدار الشمسي الهوائي (48.9° شمالًا)
+├── solar-air/BUILD.md          ← شمس‑1: قائمة قص وقطع وخطوات بناء وقياس
 └── experiment/protocol.md      ← بروتوكول تجربة قابلة للبناء والتكذيب (+ data.csv)
 ```
 
-### 0) مِسبار‑2 : هل يستطيع جهازك أن يرى ما تدّعيه؟
+### 0) شمس‑1 : جدار شمسي هوائي (الاختراع الأول)
+
+```bash
+python3 solar-air/collector.py                 # جدول شهري لديربورغ/ألزاس
+python3 solar-air/collector.py --compare       # لماذا ميل 70° وليس 30°
+python3 solar-air/collector.py --area 4.5 --price 0.25
+```
+
+دليل البناء: `solar-air/BUILD.md` — 110 €، 1.5 m²، ~594 واط في ديسمبر.
+
+### 0.1) مِسبار‑2 : هل يستطيع جهازك أن يرى ما تدّعيه؟
 
 ```bash
 python3 measure/meter.py --table           # ماذا يستطيع كل جهاز أن يرى؟
