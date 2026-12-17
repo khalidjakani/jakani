@@ -1,0 +1,23 @@
+# =====================================================================
+# Cloudflare Tunnel لـ Home Assistant — وصول عن بعد بلا فتح منافذ
+# ---------------------------------------------------------------------
+# 1) في لوحة Cloudflare: Zero Trust → Networks → Tunnels → Create tunnel
+# 2) انسخ الـ token وثبّت cloudflared على الجهاز الذي يشغّل Home Assistant
+# 3) انسخ هذا الملف إلى:  /etc/cloudflared/config.yml  ثم:
+#       sudo cloudflared service install
+# ---------------------------------------------------------------------
+# لا تضع الـ token في مستودع Git. استخدم متغيّر بيئة أو ملفًا بصلاحية 600.
+# =====================================================================
+
+tunnel: REPLACE_WITH_TUNNEL_UUID
+credentials-file: /etc/cloudflared/REPLACE_WITH_TUNNEL_UUID.json
+
+ingress:
+  # Home Assistant على المنفذ المحلي 8123
+  - hostname: ha.example.com
+    service: http://localhost:8123
+    originRequest:
+      noTLSVerify: true
+
+  # كل ما لا يطابق شيئًا → رفض (لا تُترك بوابة مفتوحة)
+  - service: http_status:404
