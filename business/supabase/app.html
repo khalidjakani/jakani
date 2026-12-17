@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1410" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>حانوتي — إدارة المحل</title>
+<style>
+  :root{--bg:#0b1410;--panel:#131f1a;--line:#24382f;--ink:#e8f2ec;--dim:#8fae9f;
+        --ok:#3ddc97;--warn:#ffb454;--bad:#ff6b6b;--blue:#7aa7ff}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+       padding:calc(10px + env(safe-area-inset-top)) 12px calc(84px + env(safe-area-inset-bottom));}
+  .wrap{max-width:760px;margin:0 auto}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  header h1{font-size:1.05rem;margin:0;font-weight:600}
+  header .sp{flex:1}
+  .btn{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:11px;
+       padding:9px 13px;font-size:.86rem;font-family:inherit;cursor:pointer}
+  .btn:active{transform:scale(.97)}
+  .btn.p{background:#1d3a2e;border-color:#2f5c48}
+  .btn.w{background:#3a2a14;border-color:#5c4526;color:#ffd8a5}
+  .btn.ghost{background:transparent}
+  input,select,textarea{width:100%;background:#0a1210;color:var(--ink);border:1px solid var(--line);
+       border-radius:10px;padding:9px 10px;font-family:inherit;font-size:.92rem}
+  label{display:block;font-size:.78rem;color:var(--dim);margin:9px 0 4px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px}
+  .card h2{font-size:.82rem;color:var(--dim);margin:0 0 10px;font-weight:600}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+  .kpi{background:#0a1210;border:1px solid var(--line);border-radius:11px;padding:9px 10px}
+  .kpi span{display:block;font-size:.7rem;color:var(--dim)}
+  .kpi strong{font-size:1.06rem;font-variant-numeric:tabular-nums}
+  nav{position:fixed;inset-inline:0;bottom:0;display:flex;background:#0e1813;
+      border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+  nav button{flex:1;background:none;border:0;color:var(--dim);font-family:inherit;font-size:.7rem;
+             padding:9px 2px 8px;display:grid;gap:2px;justify-items:center;cursor:pointer}
+  nav button.on{color:var(--ok)}
+  nav button i{font-size:1.05rem;font-style:normal}
+  .prod{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
+        background:#0a1210;border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-bottom:7px}
+  .prod .nm{font-size:.88rem}
+  .prod .sub{color:var(--dim);font-size:.72rem}
+  .prod .act{display:flex;gap:6px;align-items:center}
+  .qtybtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel);
+          color:var(--ink);font-size:1rem;cursor:pointer}
+  .cart{position:fixed;inset-inline:0;bottom:calc(58px + env(safe-area-inset-bottom));
+        background:#12241d;border-top:1px solid #2f5c48;padding:9px 12px;display:none;
+        align-items:center;gap:9px;z-index:19}
+  .cart.on{display:flex}
+  .cart .tot{font-weight:600}
+  .cart .sp{flex:1}
+  table{width:100%;border-collapse:collapse;font-size:.8rem}
+  th,td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right}
+  th{color:var(--dim);font-size:.72rem;font-weight:600}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .msg{padding:9px 11px;border-radius:10px;font-size:.82rem;margin:8px 0;display:none}
+  .msg.on{display:block}
+  .msg.err{background:#3a1a1a;border:1px solid #6b2b2b;color:#ffc9c9}
+  .msg.ok{background:#14301f;border:1px solid #2f5c48;color:#c9f7e0}
+  .hidden{display:none!important}
+  .empty{color:var(--dim);font-size:.84rem;text-align:center;padding:18px}
+  .tag{font-size:.68rem;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ الإعداد ============ -->
+  <section id="setup">
+    <header><h1>حانوتي — الإعداد الأول</h1></header>
+    <div class="card">
+      <h2>١) اربط المشروع</h2>
+      <label>Supabase URL</label>
+      <input id="cfgUrl" placeholder="https://xxxx.supabase.co" dir="ltr" />
+      <label>anon key (public)</label>
+      <textarea id="cfgKey" rows="2" dir="ltr" placeholder="eyJhbGciOi..."></textarea>
+      <div style="margin-top:10px"><button class="btn p" id="saveCfg">حفظ</button></div>
+      <p style="color:var(--dim);font-size:.76rem;line-height:1.8;margin:10px 0 0">
+        تجد القيمتين في Supabase → Project Settings → API.
+        المفتاح «anon» مخصّص للاستعمال العلني، وحماية بياناتك تأتي من RLS لا من إخفاء المفتاح.
+        <b>لا تضع أبدًا مفتاح service_role هنا.</b>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ الدخول ============ -->
+  <section id="login" class="hidden">
+    <header><h1>حانوتي</h1><span class="sp"></span><button class="btn ghost" id="resetCfg">⚙︎</button></header>
+    <div class="card">
+      <h2>دخول</h2>
+      <label>البريد</label><input id="em" type="email" dir="ltr" />
+      <label>كلمة السر</label><input id="pw" type="password" dir="ltr" />
+      <div class="grid2" style="margin-top:10px">
+        <button class="btn p" id="doLogin">دخول</button>
+        <button class="btn" id="doSignup">حساب جديد</button>
+      </div>
+      <div class="msg" id="authMsg"></div>
+    </div>
+  </section>
+
+  <!-- ============ التطبيق ============ -->
+  <section id="app" class="hidden">
+    <header>
+      <h1>حانوتي</h1><span class="sp"></span>
+      <span class="tag" id="whoami"></span>
+      <button class="btn ghost" id="logout">خروج</button>
+    </header>
+    <div class="msg" id="msg"></div>
+
+    <!-- بيع -->
+    <div id="tab-sell">
+      <div class="card">
+        <h2>البيع — اضغط المنتج لإضافته</h2>
+        <input id="q" placeholder="ابحث عن منتج…" />
+        <div id="prodList" style="margin-top:9px"></div>
+      </div>
+    </div>
+
+    <!-- منتجات -->
+    <div id="tab-stock" class="hidden">
+      <div class="card">
+        <h2>منتج جديد</h2>
+        <label>الاسم</label><input id="pName" placeholder="ماء 5 لتر" />
+        <div class="row3">
+          <div><label>ثمن البيع</label><input id="pPrice" type="number" step="0.5" value="6" /></div>
+          <div><label>التكلفة</label><input id="pCost" type="number" step="0.5" value="3.5" /></div>
+          <div><label>المخزون</label><input id="pStock" type="number" step="1" value="20" /></div>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <button class="btn p" id="addProd">إضافة</button>
+          <button class="btn" id="refreshProd">تحديث القائمة</button>
+        </div>
+      </div>
+      <div class="card"><h2>المخزون</h2><div id="stockList"></div></div>
+    </div>
+
+    <!-- زبناء -->
+    <div id="tab-cust" class="hidden">
+      <div class="card">
+        <h2>زبون جديد</h2>
+        <div class="grid2">
+          <div><label>الاسم</label><input id="cName" /></div>
+          <div><label>الهاتف</label><input id="cPhone" dir="ltr" /></div>
+        </div>
+        <div style="margin-top:10px"><button class="btn p" id="addCust">إضافة</button></div>
+      </div>
+      <div class="card"><h2>الديون (الكريدي)</h2><div id="custList"></div></div>
+      <div class="card">
+        <h2>تسجيل تسديد</h2>
+        <label>الزبون</label><select id="payCust"></select>
+        <label>المبلغ</label><input id="payAmt" type="number" step="1" value="20" />
+        <div style="margin-top:10px"><button class="btn p" id="doPay">سجّل التسديد</button></div>
+      </div>
+    </div>
+
+    <!-- مصاريف وتقارير -->
+    <div id="tab-report" class="hidden">
+      <div class="card">
+        <h2>اليوم</h2>
+        <div class="kpis" id="kpiToday"></div>
+      </div>
+      <div class="card">
+        <h2>هذا الشهر</h2>
+        <div class="kpis" id="kpiMonth"></div>
+      </div>
+      <div class="card">
+        <h2>مصروف جديد</h2>
+        <div class="grid2">
+          <div><label>البند</label>
+            <select id="exCat">
+              <option>كراء</option><option>كهرباء وماء</option><option>نقل</option>
+              <option>شراء بضاعة</option><option>أخرى</option>
+            </select></div>
+          <div><label>المبلغ</label><input id="exAmt" type="number" step="1" value="100" /></div>
+        </div>
+        <div style="margin-top:10px"><button class="btn p" id="addExp">تسجيل المصروف</button></div>
+      </div>
+      <div class="card"><h2>مخزون ينفد</h2><div id="lowList"></div></div>
+    </div>
+
+    <!-- سلة -->
+    <div class="cart" id="cartBar">
+      <span class="tag" id="cartCount">0</span>
+      <span class="tot" id="cartTotal">0 د.م</span>
+      <span class="sp"></span>
+      <button class="btn" id="clearCart">مسح</button>
+      <button class="btn w" id="sellCredit">كريدي</button>
+      <button class="btn p" id="sellCash">بيع نقدًا</button>
+    </div>
+
+    <nav>
+      <button data-tab="sell" class="on"><i>🛒</i>بيع</button>
+      <button data-tab="stock"><i>📦</i>منتجات</button>
+      <button data-tab="cust"><i>👤</i>زبناء</button>
+      <button data-tab="report"><i>📊</i>تقارير</button>
+    </nav>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+/* =====================================================================
+   حانوتي — واجهة واحدة، بلا خادم خاص بك.
+   البيانات في مشروعك على Supabase، والحماية من RLS.
+   ===================================================================== */
+const el = id => document.getElementById(id);
+const MAD = n => Math.round(Number(n)||0).toLocaleString("fr-MA") + " د.م";
+let sb = null, cart = [], products = [], customers = [];
+
+/* ---------- رسائل ---------- */
+function msg(t, ok){
+  const m = el("msg");
+  m.textContent = t;
+  m.className = "msg on " + (ok ? "ok" : "err");
+  clearTimeout(msg._t);
+  msg._t = setTimeout(() => m.className = "msg", 4000);
+}
+function authMsg(t, ok){
+  const m = el("authMsg");
+  m.textContent = t;
+  m.className = "msg on " + (ok ? "ok" : "err");
+}
+
+/* ---------- الإعداد ---------- */
+function loadCfg(){
+  const url = localStorage.getItem("hanout.url");
+  const key = localStorage.getItem("hanout.key");
+  return url && key ? {url, key} : null;
+}
+function boot(){
+  const cfg = loadCfg();
+  if (!cfg){ el("setup").classList.remove("hidden"); return; }
+  el("setup").classList.add("hidden");
+  sb = window.supabase.createClient(cfg.url, cfg.key);
+  sb.auth.getSession().then(({data}) => {
+    if (data.session) enterApp(data.session); else showLogin();
+  });
+}
+function showLogin(){
+  el("login").classList.remove("hidden");
+  el("app").classList.add("hidden");
+}
+async function enterApp(session){
+  el("login").classList.add("hidden");
+  el("app").classList.remove("hidden");
+  el("whoami").textContent = session.user.email || "متصل";
+  await refreshAll();
+}
+
+/* ---------- مصادقة ---------- */
+el("saveCfg").addEventListener("click", () => {
+  const url = el("cfgUrl").value.trim().replace(/\/+$/,"");
+  const key = el("cfgKey").value.trim();
+  if (!url.startsWith("http") || key.length < 20) return authMsg("تأكد من القيمتين", false);
+  localStorage.setItem("hanout.url", url);
+  localStorage.setItem("hanout.key", key);
+  boot();
+});
+el("resetCfg").addEventListener("click", () => {
+  localStorage.removeItem("hanout.url"); localStorage.removeItem("hanout.key");
+  location.reload();
+});
+el("doLogin").addEventListener("click", async () => {
+  const {data, error} = await sb.auth.signInWithPassword({
+    email: el("em").value.trim(), password: el("pw").value
+  });
+  if (error) return authMsg(error.message, false);
+  enterApp(data.session);
+});
+el("doSignup").addEventListener("click", async () => {
+  const {data, error} = await sb.auth.signUp({
+    email: el("em").value.trim(), password: el("pw").value
+  });
+  if (error) return authMsg(error.message, false);
+  if (!data.session) return authMsg("أُنشئ الحساب — أكّد بريدك ثم سجّل الدخول.", true);
+  enterApp(data.session);
+});
+el("logout").addEventListener("click", async () => { await sb.auth.signOut(); location.reload(); });
+
+/* ---------- البيانات ---------- */
+async function refreshAll(){
+  await Promise.all([loadProducts(), loadCustomers(), loadReports()]);
+  renderCart();
+}
+async function loadProducts(){
+  const {data, error} = await sb.from("products").select("*").eq("active", true).order("name");
+  if (error) return msg("منتجات: " + error.message);
+  products = data || [];
+  renderProducts(); renderStock();
+}
+async function loadCustomers(){
+  const {data, error} = await sb.from("v_customer_balance").select("*").order("name");
+  if (error) return msg("زبناء: " + error.message);
+  customers = data || [];
+  renderCustomers();
+}
+async function loadReports(){
+  const t = await sb.from("v_today").select("*").maybeSingle();
+  const m = await sb.from("v_month_profit").select("*").maybeSingle();
+  const l = await sb.from("v_low_stock").select("*");
+
+  const today = t.data || {};
+  el("kpiToday").innerHTML = `
+    <div class="kpi"><span>عدد المبيعات</span><strong>${today.sales_count ?? 0}</strong></div>
+    <div class="kpi"><span>المدخول</span><strong>${MAD(today.revenue)}</strong></div>
+    <div class="kpi"><span>نقد في الصندوق</span><strong>${MAD(today.cash_in)}</strong></div>
+    <div class="kpi"><span>كريدي معطى</span><strong>${MAD(today.credit_given)}</strong></div>`;
+
+  const mo = m.data || {};
+  el("kpiMonth").innerHTML = `
+    <div class="kpi"><span>مبيعات الشهر</span><strong>${MAD(mo.revenue)}</strong></div>
+    <div class="kpi"><span>ربح الشهر (بعد المصاريف)</span><strong>${MAD(mo.profit)}</strong></div>`;
+
+  const low = l.data || [];
+  el("lowList").innerHTML = low.length
+    ? low.map(p => `<div class="prod"><div><div class="nm">${esc(p.name)}</div>
+        <div class="sub">بقي ${p.stock} ${esc(p.unit)}</div></div></div>`).join("")
+    : '<div class="empty">كل شيء متوفر 👍</div>';
+}
+
+/* ---------- عرض ---------- */
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderProducts(){
+  const q = (el("q").value || "").trim().toLowerCase();
+  const list = products.filter(p => !q || p.name.toLowerCase().includes(q));
+  el("prodList").innerHTML = list.length ? list.map(p => `
+    <div class="prod">
+      <div><div class="nm">${esc(p.name)}</div>
+        <div class="sub">${MAD(p.price)} · مخزون ${p.stock} ${esc(p.unit)}</div></div>
+      <div class="act"><button class="qtybtn" data-add="${p.id}">+</button></div>
+    </div>`).join("") : '<div class="empty">لا منتجات — أضفها من تبويب «منتجات»</div>';
+}
+function renderStock(){
+  el("stockList").innerHTML = products.length ? products.map(p => `
+    <div class="prod">
+      <div><div class="nm">${esc(p.name)}</div>
+        <div class="sub">بيع ${MAD(p.price)} · تكلفة ${MAD(p.cost)} · ربح ${MAD(p.price - p.cost)}</div></div>
+      <div class="act"><span class="tag">${p.stock} ${esc(p.unit)}</span></div>
+    </div>`).join("") : '<div class="empty">فارغ</div>';
+}
+function renderCustomers(){
+  el("custList").innerHTML = customers.length ? customers.map(c => `
+    <div class="prod">
+      <div><div class="nm">${esc(c.name)}</div>
+        <div class="sub">${esc(c.phone || "بلا هاتف")}</div></div>
+      <div class="act"><span class="tag" style="${Number(c.balance)>0?'color:#ffb454':''}">${MAD(c.balance)}</span></div>
+    </div>`).join("") : '<div class="empty">لا زبناء بعد</div>';
+
+  el("payCust").innerHTML = customers.map(c =>
+    `<option value="${c.id}">${esc(c.name)} — ${MAD(c.balance)}</option>`).join("");
+}
+function renderCart(){
+  const n = cart.reduce((a,i) => a + i.qty, 0);
+  const total = cart.reduce((a,i) => a + i.qty * i.price, 0);
+  el("cartCount").textContent = n;
+  el("cartTotal").textContent = MAD(total);
+  el("cartBar").classList.toggle("on", cart.length > 0);
+}
+
+/* ---------- أحداث البيع ---------- */
+el("q").addEventListener("input", renderProducts);
+document.addEventListener("click", e => {
+  const id = e.target.getAttribute && e.target.getAttribute("data-add");
+  if (!id) return;
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const line = cart.find(x => x.id === id);
+  if (line) line.qty += 1; else cart.push({id, qty: 1, price: Number(p.price), name: p.name});
+  renderCart();
+});
+el("clearCart").addEventListener("click", () => { cart = []; renderCart(); });
+
+async function submitSale(method){
+  if (!cart.length) return;
+  const items = cart.map(i => ({product_id: i.id, qty: i.qty, price: i.price}));
+  const isCredit = method === "credit";
+  const customer = isCredit ? (el("payCust").value || null) : null;
+  if (isCredit && !customer) return msg("الكريدي يحتاج زبونًا مسجّلًا — أضفه في تبويب «زبناء».");
+  const total = cart.reduce((a,i) => a + i.qty * i.price, 0);
+
+  const {error} = await sb.rpc("create_sale", {
+    p_items: items,
+    p_customer: customer,
+    p_paid: isCredit ? 0 : total,
+    p_method: isCredit ? "credit" : "cash",
+    p_note: null
+  });
+  if (error) return msg("فشل البيع: " + error.message);
+  msg(isCredit ? `سُجّل بيع بالكريدي: ${MAD(total)}` : `تم البيع: ${MAD(total)}`, true);
+  cart = [];
+  renderCart();
+  await refreshAll();
+}
+el("sellCash").addEventListener("click", () => submitSale("cash"));
+el("sellCredit").addEventListener("click", () => submitSale("credit"));
+
+/* ---------- إضافة بيانات ---------- */
+el("addProd").addEventListener("click", async () => {
+  const name = el("pName").value.trim();
+  if (!name) return msg("اكتب اسم المنتج");
+  const {error} = await sb.from("products").insert({
+    name, price: +el("pPrice").value, cost: +el("pCost").value, stock: +el("pStock").value
+  });
+  if (error) return msg("منتج: " + error.message);
+  el("pName").value = "";
+  msg("أُضيف المنتج", true);
+  await loadProducts();
+});
+el("refreshProd").addEventListener("click", loadProducts);
+
+el("addCust").addEventListener("click", async () => {
+  const name = el("cName").value.trim();
+  if (!name) return msg("اكتب اسم الزبون");
+  const {error} = await sb.from("customers").insert({name, phone: el("cPhone").value.trim() || null});
+  if (error) return msg("زبون: " + error.message);
+  el("cName").value = ""; el("cPhone").value = "";
+  msg("أُضيف الزبون", true);
+  await loadCustomers();
+});
+
+el("doPay").addEventListener("click", async () => {
+  const customer_id = el("payCust").value;
+  const amount = +el("payAmt").value;
+  if (!customer_id || !(amount > 0)) return msg("اختر زبونًا ومبلغًا صحيحًا");
+  const {error} = await sb.from("payments").insert({customer_id, amount});
+  if (error) return msg("تسديد: " + error.message);
+  msg(`سُجّل تسديد ${MAD(amount)}`, true);
+  await loadCustomers(); await loadReports();
+});
+
+el("addExp").addEventListener("click", async () => {
+  const amount = +el("exAmt").value;
+  if (!(amount > 0)) return msg("أدخل مبلغًا صحيحًا");
+  const {error} = await sb.from("expenses").insert({category: el("exCat").value, amount});
+  if (error) return msg("مصروف: " + error.message);
+  msg(`سُجّل مصروف ${MAD(amount)}`, true);
+  await loadReports();
+});
+
+/* ---------- التبويبات ---------- */
+document.querySelectorAll("nav button").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("nav button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    ["sell","stock","cust","report"].forEach(t =>
+      el("tab-"+t).classList.toggle("hidden", t !== b.dataset.tab));
+    if (b.dataset.tab === "report") loadReports();
+  });
+});
+
+boot();
+</script>
+</body>
+</html>
