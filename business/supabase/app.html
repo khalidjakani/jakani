@@ -182,6 +182,37 @@
       <div class="card"><h2>مخزون ينفد</h2><div id="lowList"></div></div>
     </div>
 
+    <!-- توصيل -->
+    <div id="tab-deliv" class="hidden">
+      <div class="card">
+        <h2>توصيل جديد</h2>
+        <div class="grid2">
+          <div><label>الاسم</label><input id="dName" placeholder="فاطمة" /></div>
+          <div><label>الهاتف</label><input id="dPhone" dir="ltr" placeholder="06…" /></div>
+        </div>
+        <div class="grid2">
+          <div><label>الحي</label><input id="dArea" placeholder="حي الوفاق" /></div>
+          <div><label>العنوان</label><input id="dAddr" placeholder="زنقة الإنس 12" /></div>
+        </div>
+        <div class="grid2">
+          <div><label>المنتج</label><select id="dProd"></select></div>
+          <div><label>الكمية</label><input id="dQty" type="number" step="1" value="1" /></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px">
+          <input type="checkbox" id="dPaid" style="width:18px;height:18px;flex:none" />
+          دُفع نقدًا الآن — وإلا يُسجَّل كريدي على الطلب
+        </label>
+        <div style="margin-top:10px"><button class="btn p" id="addDeliv">أنشئ التوصيل</button></div>
+        <p style="color:var(--dim);font-size:.74rem;line-height:1.8;margin:9px 0 0">
+          إنشاء التوصيل يُنشئ الفاتورة وينقص المخزون فورًا — فلا تبيع ما لم تعد تملكه.
+        </p>
+      </div>
+      <div class="card">
+        <h2>طلبات مفتوحة <span class="tag" id="delivCount">0</span></h2>
+        <div id="delivList"></div>
+      </div>
+    </div>
+
     <!-- سلة -->
     <div class="cart" id="cartBar">
       <span class="tag" id="cartCount">0</span>
@@ -196,6 +227,7 @@
       <button data-tab="sell" class="on"><i>🛒</i>بيع</button>
       <button data-tab="stock"><i>📦</i>منتجات</button>
       <button data-tab="cust"><i>👤</i>زبناء</button>
+      <button data-tab="deliv"><i>🛵</i>توصيل</button>
       <button data-tab="report"><i>📊</i>تقارير</button>
     </nav>
   </section>
@@ -285,6 +317,7 @@ el("logout").addEventListener("click", async () => { await sb.auth.signOut(); lo
 /* ---------- البيانات ---------- */
 async function refreshAll(){
   await Promise.all([loadProducts(), loadCustomers(), loadReports()]);
+  await loadDeliveries();
   renderCart();
 }
 async function loadProducts(){
@@ -444,14 +477,89 @@ el("addExp").addEventListener("click", async () => {
   await loadReports();
 });
 
+/* ---------- التوصيل ---------- */
+async function loadDeliveries(){
+  const {data, error} = await sb.from("v_deliveries_open").select("*");
+  if (error) return msg("توصيلات: " + error.message);
+  el("dProd").innerHTML = products.map(p =>
+    `<option value="${p.id}">${esc(p.name)} — ${MAD(p.price)}</option>`).join("");
+  renderDeliveries(data || []);
+}
+
+function renderDeliveries(list){
+  el("delivCount").textContent = list.length;
+  el("delivList").innerHTML = list.length ? list.map(d => {
+    const late = d.is_late ? `<span class="tag" style="color:#ffb454">متأخر ${d.late_minutes} د</span>` : "";
+    const unpaid = Number(d.amount) - Number(d.paid);
+    return `<div class="prod">
+      <div>
+        <div class="nm">${esc(d.contact_name || d.area || "زبون")} ${late}</div>
+        <div class="sub">${esc(d.address || "")}${d.phone ? " · " + esc(d.phone) : ""}</div>
+        <div class="sub">${MAD(d.amount)} · ${unpaid > 0 ? "غير مدفوع " + MAD(unpaid) : "مدفوع ✔"}</div>
+      </div>
+      <div class="act">
+        ${d.status === "pending" ? `<button class="btn" data-route="${d.id}">خرج</button>` : ""}
+        ${unpaid > 0 ? `<button class="btn w" data-paydel="${d.id}">تحصيل</button>` : ""}
+        <button class="btn p" data-done="${d.id}">تم</button>
+      </div>
+    </div>`;
+  }).join("") : '<div class="empty">لا توصيلات مفتوحة 👍</div>';
+}
+
+el("addDeliv").addEventListener("click", async () => {
+  const pid = el("dProd").value;
+  const qty = +el("dQty").value;
+  if (!pid) return msg("أضف منتجًا أولًا من تبويب «منتجات»");
+  if (!(qty > 0)) return msg("كمية غير صحيحة");
+  const p = products.find(x => x.id === pid);
+  const total = p ? qty * Number(p.price) : 0;
+  const paidNow = el("dPaid").checked;
+
+  const {error} = await sb.rpc("create_delivery", {
+    p_items: [{product_id: pid, qty}],
+    p_contact: el("dName").value.trim() || null,
+    p_phone:   el("dPhone").value.trim() || null,
+    p_address: el("dAddr").value.trim() || null,
+    p_area:    el("dArea").value.trim() || null,
+    p_customer: null,
+    p_paid: paidNow ? total : null,
+    p_scheduled: null,
+    p_note: null
+  });
+  if (error) return msg("توصيل: " + error.message);
+  msg(`توصيل جديد بـ ${MAD(total)} ${paidNow ? "(مدفوع)" : "(كريدي)"}`, true);
+  el("dName").value = ""; el("dPhone").value = ""; el("dAddr").value = ""; el("dQty").value = 1;
+  await Promise.all([loadProducts(), loadDeliveries(), loadReports()]);
+});
+
+document.addEventListener("click", async e => {
+  const t = e.target;
+  if (!t.getAttribute) return;
+
+  const route = t.getAttribute("data-route");
+  const done  = t.getAttribute("data-done");
+  const payd  = t.getAttribute("data-paydel");
+
+  if (route || done || payd) {
+    let error = null;
+    if (route) ({error} = await sb.rpc("set_delivery_status", {p_id: route, p_status: "on_route"}));
+    if (done)  ({error} = await sb.rpc("set_delivery_status", {p_id: done,  p_status: "delivered"}));
+    if (payd)  ({error} = await sb.rpc("pay_delivery", {p_id: payd, p_amount: null}));
+    if (error) return msg("تحديث: " + error.message);
+    msg(done ? "سُجّل التسليم" : payd ? "سُجّل التحصيل" : "الطلب على الطريق", true);
+    await Promise.all([loadDeliveries(), loadReports(), loadCustomers()]);
+  }
+});
+
 /* ---------- التبويبات ---------- */
 document.querySelectorAll("nav button").forEach(b => {
   b.addEventListener("click", () => {
     document.querySelectorAll("nav button").forEach(x => x.classList.remove("on"));
     b.classList.add("on");
-    ["sell","stock","cust","report"].forEach(t =>
+    ["sell","stock","cust","deliv","report"].forEach(t =>
       el("tab-"+t).classList.toggle("hidden", t !== b.dataset.tab));
     if (b.dataset.tab === "report") loadReports();
+    if (b.dataset.tab === "deliv") loadDeliveries();
   });
 });
 
