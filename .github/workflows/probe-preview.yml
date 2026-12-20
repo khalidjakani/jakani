@@ -1,0 +1,20 @@
+name: Probe preview URL
+
+on:
+  push:
+    paths:
+      - ".github/workflows/probe-preview.yml"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Curl the sandbox preview URL
+        run: |
+          URL="https://8080-ilxwau846s5zr85dzz6p4.e2b.app"
+          echo "Probing $URL from GitHub runner..."
+          CODE=$(curl -sS -o /tmp/body -w "%{http_code}" --max-time 25 "$URL" 2>/tmp/err || echo "000")
+          echo "HTTP_CODE=$CODE"
+          echo "--- error (if any) ---"; cat /tmp/err 2>/dev/null || true
+          echo "--- body (first 600 chars) ---"
+          head -c 600 /tmp/body 2>/dev/null || true
