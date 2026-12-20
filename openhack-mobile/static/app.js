@@ -113,6 +113,24 @@ function applyData(status, scans, findings, isStatic) {
   badge.classList.toggle("hidden", openCount === 0);
 }
 
+// بيانات حية عبر raw.githubusercontent (تعمل من أي استضافة ثابتة)
+const RAW_DATA_URL =
+  "https://raw.githubusercontent.com/khalidjakani/jakani/arena/7adad9bb-jakani/openhack-mobile/static/data.json";
+
+async function fetchStaticData() {
+  for (const url of [RAW_DATA_URL, "./data.json"]) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data && data.status) return data;
+    } catch (_) {
+      /* جرّب المصدر التالي */
+    }
+  }
+  return null;
+}
+
 async function loadAll(silent = false) {
   if (!silent) {
     state.loading = true;
@@ -126,13 +144,13 @@ async function loadAll(silent = false) {
     render();
     return;
   }
-  // النسخة المنشورة (Cloudflare): لا خادم مباشر — اقرأ ملف البيانات الثابت
+  // النسخة المنشورة (GitHub Pages / Cloudflare): لا خادم — اقرأ ملف البيانات
   if (state.static) {
-    try {
-      const data = await (await fetch("./data.json", { cache: "no-store" })).json();
+    const data = await fetchStaticData();
+    if (data) {
       applyData(data.status, data.scans, data.findings, true);
       state.loading = false;
-    } catch (e) {
+    } else {
       state.loading = false;
       state.online = false;
       $("#connDot").classList.add("off");
@@ -150,12 +168,12 @@ async function loadAll(silent = false) {
     applyData(status, scans, findings, false);
     state.loading = false;
   } catch (e) {
-    // لا خادم مباشر — جرّب ملف البيانات الثابت (نسخة Cloudflare)
-    try {
-      const data = await (await fetch("./data.json", { cache: "no-store" })).json();
+    // لا خادم مباشر — اقرأ البيانات من المصدر الثابت
+    const data = await fetchStaticData();
+    if (data) {
       applyData(data.status, data.scans, data.findings, true);
       state.loading = false;
-    } catch (e2) {
+    } else {
       state.loading = false;
       state.online = false;
       $("#connDot").classList.add("off");
