@@ -12,25 +12,25 @@ jobs:
       - name: Fetch preview
         id: fetch
         run: |
-          URL="https://8080-ilxwau846s5zr85dzz6p4.e2b.app"
-          CODE=$(curl -sS -o /tmp/body -w "%{http_code}" --max-time 25 "$URL" 2>/dev/null || echo 000)
+          URL="https://khalidjakani.github.io/jakani/openhack-mobile/"
+          CODE=$(curl -sSL -o /tmp/body -w "%{http_code}" --max-time 25 "$URL" 2>/dev/null || echo 000)
           BODY=$(head -c 300 /tmp/body | tr '\n' ' ' | tr -d '\r')
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
           echo "body=$BODY" >> "$GITHUB_OUTPUT"
           echo "::notice title=PreviewProbe::HTTP $CODE :: $BODY"
 
-      - name: "VERDICT: PUBLIC (works without token)"
+      - name: "VERDICT: PUBLIC (200 - app is live)"
         if: steps.fetch.outputs.code == '200'
-        run: echo "Public access confirmed"
+        run: echo "Live!"
 
-      - name: "VERDICT: PRIVATE (403 needs traffic access token)"
-        if: steps.fetch.outputs.code == '403' && contains(steps.fetch.outputs.body, 'traffic')
-        run: echo "Private sandbox traffic"
+      - name: "VERDICT: NOT FOUND (404)"
+        if: steps.fetch.outputs.code == '404'
+        run: echo "404"
 
-      - name: "VERDICT: BLOCKED 403 (other - IP/region or edge)"
-        if: steps.fetch.outputs.code == '403' && !contains(steps.fetch.outputs.body, 'traffic')
-        run: echo "Generic 403"
+      - name: "VERDICT: OTHER STATUS"
+        if: steps.fetch.outputs.code != '200' && steps.fetch.outputs.code != '404' && steps.fetch.outputs.code != '000'
+        run: echo "other"
 
-      - name: "VERDICT: NETWORK ERROR from runner"
+      - name: "VERDICT: NETWORK ERROR"
         if: steps.fetch.outputs.code == '000'
-        run: echo "Connection failed"
+        run: echo "net"
