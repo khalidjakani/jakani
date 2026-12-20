@@ -118,6 +118,14 @@ async function loadAll(silent = false) {
     state.loading = true;
     render();
   }
+  // نسخة ملف واحد (OpenHack-App.html): بيانات مضمّنة داخل الملف — تعمل فوراً
+  if (window.__EMBEDDED_DATA) {
+    const d = window.__EMBEDDED_DATA;
+    applyData(d.status, d.scans, d.findings, true);
+    state.loading = false;
+    render();
+    return;
+  }
   // النسخة المنشورة (Cloudflare): لا خادم مباشر — اقرأ ملف البيانات الثابت
   if (state.static) {
     try {
