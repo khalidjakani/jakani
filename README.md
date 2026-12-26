@@ -58,3 +58,10 @@ wrangler pages deploy .
 
 ## Contact
 hello@jakani.ai · Morocco 🇲🇦
+
+## AI assistant (chat widget)
+
+- Frontend: `assets/js/chat.js` (floating chat button, trilingual UI).
+- Backend: `src/worker.js` handles `POST /api/chat` using the **Workers AI** binding `AI` (configured in `wrangler.toml`). No API key is needed, but Workers AI must be enabled on the Cloudflare account and it has free-tier usage limits.
+- The model and the system prompt (company facts the assistant may use) are set at the top of `src/worker.js`.
+- Deploy: the site is served as a Worker (`wrangler deploy`), so the Cloudflare project must deploy the Worker, not Pages.
