@@ -1,0 +1,9 @@
+# Cloudflare Pages configuration for the JAKANI static site.
+# Deploy with:  wrangler pages deploy .
+# Or connect the GitHub repo in the Cloudflare Pages dashboard (no build command needed).
+
+name = "jakani"
+compatibility_date = "2024-09-23"
+
+# This is a plain static site: index.html at the repo root, no build step.
+pages_build_output_dir = "."

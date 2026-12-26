@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://khalidjakani.github.io/jakani/sitemap.xml
